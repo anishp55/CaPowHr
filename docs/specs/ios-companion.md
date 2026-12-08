@@ -267,7 +267,13 @@ anything.
 ## Plan
 - [ ] 1. Write failing tests for AC1–AC12 and AC19 in
       `CaPowHr Watch AppTests/IOSCompanionTests.swift`, with minimal stubs so
-      they compile. Push red; the owner locks them.
+      they compile, and push them red (noted in Deviations). Codex runs them
+      and pushes `docs/diag/ios-companion-red.log`. Claude checks the log
+      against the `CLAUDE.md` test-locking rules: the build passed, every
+      pre-existing test passed, each new test failed or passed exactly as
+      predicted, and nothing is left uncommitted. Only then does the owner
+      get the lock request: a plain-English rule per test, which tests pass
+      on stubs, and the commands.
 - [ ] 2. **Codex (Xcode):** make the iOS target a real app (HealthKit
       capability, Health usage strings, deployment target, `Shared/`
       membership, watch app embedded); add the iOS build to
