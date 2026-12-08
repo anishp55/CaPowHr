@@ -353,6 +353,17 @@ anything.
 - AC31 (iOS UI tests) is written after the screens, not before. The test
   target doesn't exist yet; its tests will be written and locked once Codex
   adds it.
+- Phone verify run (`docs/diag/ios-companion-phone-verify.log`, commit
+  1080f88): watch build, iOS build and 74 tests passed. All three simulator
+  scenarios stopped at install: the iOS `Info.plist` still had
+  `ITSWatchOnlyContainer` / `LSApplicationLaunchProhibited` (the old empty
+  shell), and the watch target has `WKWatchOnly = YES`. The fix is to make
+  the pair a real companion: the iOS plist loses both keys (and gains a
+  launch screen and scene manifest). The watch target drops `WKWatchOnly`
+  and sets `WKRunsIndependentlyOfCompanionApp = YES`, so the watch still
+  works with no phone (AC28), and
+  `WKCompanionAppBundleIdentifier = com.anishp55.CaPowHr`. This reverses the
+  watch-only packaging from 2026-09-03; record it in `decisions.md` (task 15).
 - AC11 adds two cases the AC text doesn't list: a gap of exactly 5 s still
   holds the watts (the limit is "more than 5 s"), and the best window is found
   inside a longer ride whatever the input order.
