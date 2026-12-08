@@ -1,0 +1,31 @@
+CaPowHr Debug device install
+Branch: feature/ios-companion
+Source commit: bf62f8cb045f6686a2b926414dd9b8927e3c974b
+Xcode: 27.2 (27B52)
+
+=== VERIFY SUMMARY ===
+finished: 2026-12-08 10:45:38 EST
+commit: bf62f8c (feature/ios-companion)
+fingerprint: ba48a4d982eab248f1c2e4ba7509b1a761004dc9
+build+typecheck: PASS (10s)
+ios build: PASS (8s)
+lint: SKIP (no linter configured)
+unit tests: PASS (35s) — 74 passed, 0 failed
+ui tests: SKIP (set VERIFY_UI=1)
+RESULT: PASS
+
+Verification watch simulator: CaPowHr Part A (watchOS 27.2), retained without erasing.
+
+iPhone 14 Pro (iAKP14), iOS 27.2.1 (24B156)
+- Ran the CaPowHr scheme (Debug) on iAKP14 in Xcode.
+- Xcode prompted for the phone to be unlocked, then reported Running CaPowHr on iAKP14.
+- Confirmed with devicectl that com.anishp55.CaPowHr is installed, version 3.0 (build 1).
+
+Apple Watch Series 12 (S12), watchOS 27.2.1 (24S132)
+- The iPhone Debug app embedded the watch app. The existing build number was also 1, so the embedded update could not be confirmed from the version alone.
+- Ran the CaPowHr Watch App scheme (Debug) on S12 in Xcode. While Xcode copied watchOS debugger symbols, verified the signature on that scheme's build and installed it in place with xcrun devicectl device install app.
+- The installation succeeded. A follow-up devicectl query confirmed com.anishp55.CaPowHr.watchkitapp, version 3.0 (build 1), at the new bundle location from the install receipt.
+- No uninstall or deletion of the previous watch app was performed. Ended the Xcode watch debugger session after installation, leaving the updated app installed.
+
+Signing and provisioning
+- Used the project's existing automatic signing configuration. There were no tracked Xcode project, signing, provisioning, or entitlement changes.
