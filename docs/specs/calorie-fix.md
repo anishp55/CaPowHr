@@ -107,6 +107,14 @@ only) lets all of this be verified in the simulator.
     methods the buttons call. At most once per launch. Verified by AC21
     running without anyone tapping.
 
+**Energy read permission**
+24. AC24: CaPowHr also requests **read** access to Active Energy and Basal
+    Energy (it already reads Heart Rate and writes Active Energy). Hypothesis:
+    without it, Apple's live data source collects no energy, which is why
+    Calorie Source = Apple Watch saved 0 kcal. Measured in the simulator before
+    and after (scripted ride with `-calorieSource appleWatch`) and recorded in
+    Deviations whatever the result; the device check is optional.
+
 **End-to-end**
 21. AC21 (simulator, Codex, no tapping after the one-time Health permission):
     `-virtualBikeWatts 150 -autoRideSeconds 180` saves a workout whose energy is
@@ -156,6 +164,7 @@ only) lets all of this be verified in the simulator.
 - **Risk paths touched (from CLAUDE.md):**
   - Persistence formats: `AppSettings.swift` (new raw value and new default).
   - Health data written: `HealthKitManager.swift`.
+  - Health permissions requested: `HealthKitManager.requestAuthorization` (AC24).
   - `WorkoutManager.swift`.
 
 ## Plan
@@ -169,6 +178,8 @@ only) lets all of this be verified in the simulator.
 - [x] 6. Virtual bike and scripted ride (AC18–AC19, AC23)
 - [x] 7. Codex: `scripts/verify.sh`, then the AC21 simulator runs, with logs saved
       to `docs/diag/calorie-fix-sim.log`
+- [ ] 7b. Energy read permission (AC24); Codex: before/after simulator runs,
+      log to `docs/diag/calorie-fix-ac24-sim.log`
 - [ ] 8. Owner: AC22 confirmation ride
 - [ ] 9. Docs: `decisions.md` (power owns cycling calories by default;
       supersedes the 2026-08-08 diagnosis), `ARCHITECTURE.md` (new types, the

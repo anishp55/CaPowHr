@@ -39,8 +39,13 @@ final class HealthKitManager: NSObject {
             return
         }
 
+        // Energy read access matches Apple's workout sample code: the live data
+        // source's active and basal energy estimates may not be collected without it
+        // (calorie-fix AC24).
         let typesToRead: Set<HKObjectType> = [
-            HKObjectType.quantityType(forIdentifier: .heartRate)!
+            HKObjectType.quantityType(forIdentifier: .heartRate)!,
+            HKObjectType.quantityType(forIdentifier: .activeEnergyBurned)!,
+            HKObjectType.quantityType(forIdentifier: .basalEnergyBurned)!
         ]
 
         let typesToWrite: Set<HKSampleType> = [
