@@ -84,9 +84,9 @@ context only. Read `CLAUDE.md`, `AGENTS.md` and `docs/specs/calorie-fix.md` too.
   simulator.
 - The simulator has no Bluetooth and invents HR and energy. Real BLE, the Move
   ring and real calorie values need the watch.
-- `docs/ios-companion-and-calories-fix` (the owner's original AI-generated
-  plan) had errors, e.g. the FTMS Expended Energy flag is **bit 8**, not bit 9.
-  Don't reuse it uncritically.
+- The owner's original AI-generated plan ("CaPowHr Companion iOS App &
+  Calorie Tracking Fix", not in the repo) had errors, e.g. the FTMS Expended
+  Energy flag is **bit 8**, not bit 9. Don't reuse it uncritically.
 
 ## Status when this brief was written
 - `feature/calorie-fix` (this branch's base): verify green 41/41, simulator
