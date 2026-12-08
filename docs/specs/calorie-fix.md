@@ -159,14 +159,14 @@ only) lets all of this be verified in the simulator.
   - `WorkoutManager.swift`.
 
 ## Plan
-- [ ] 1. Write failing tests for AC1–AC11 and AC18 in
+- [x] 1. Write failing tests for AC1–AC11 and AC18 in
       `CaPowHr Watch AppTests/CalorieFixTests.swift` (pure types only); Codex
       runs them to show they fail; owner locks them
-- [ ] 2. `PowerEnergyAccumulator` (AC4–AC8)
-- [ ] 3. `EnergyOwnership` power ownership (AC9–AC11)
-- [ ] 4. `CalorieSource.power`, default and copy (AC1–AC3)
-- [ ] 5. `WorkoutManager` / `HealthKitManager` wiring and DEBUG log (AC12–AC17, AC20)
-- [ ] 6. Virtual bike and scripted ride (AC18–AC19, AC23)
+- [x] 2. `PowerEnergyAccumulator` (AC4–AC8)
+- [x] 3. `EnergyOwnership` power ownership (AC9–AC11)
+- [x] 4. `CalorieSource.power`, default and copy (AC1–AC3)
+- [x] 5. `WorkoutManager` / `HealthKitManager` wiring and DEBUG log (AC12–AC17, AC20)
+- [x] 6. Virtual bike and scripted ride (AC18–AC19, AC23)
 - [x] 7. Codex: `scripts/verify.sh`, then the AC21 simulator runs, with logs saved
       to `docs/diag/calorie-fix-sim.log`
 - [ ] 8. Owner: AC22 confirmation ride
@@ -188,8 +188,9 @@ only) lets all of this be verified in the simulator.
 - AC23 (scripted ride) was added after the tests were locked, at the owner's
   request, so the simulator check needs no tapping. It's debug-only tooling with
   no unit tests; AC21 running unattended is its verification.
-- AC21 passed on CaPowHr Part A (watchOS 27.2). The 150 W rides saved 28.07 kcal
-  and 18.59 kcal. The simulator logged the first stop about 9 seconds after
-  its scheduled time and the second pause lasted about 31.5 seconds. Both saved
-  values were in range. At pause, the app flushed the preceding interval and
-  then wrote no energy until after resume.
+- AC21 passed in the watchOS 27.2 simulator (`docs/diag/calorie-fix-sim.log`).
+  Saved 28.07 kcal (target 26.9) and 18.59 kcal (target 17.9), both in range.
+  The overshoot is timing, not maths: the simulator's timers fired late, so the
+  rides were 187.9 s and ~125 s of pedalling, and 150 W × those times ÷ 1004
+  gives exactly the saved values. No energy was written during the pause, and
+  the final interval was written before the save (AC14, AC15).
