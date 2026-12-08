@@ -274,7 +274,7 @@ anything.
       predicted, and nothing is left uncommitted. Only then does the owner
       get the lock request: a plain-English rule per test, which tests pass
       on stubs, and the commands.
-- [ ] 2. **Codex (Xcode):** make the iOS target a real app (HealthKit
+- [x] 2. **Codex (Xcode):** make the iOS target a real app (HealthKit
       capability, Health usage strings, deployment target, `Shared/`
       membership, watch app embedded); add the iOS build to
       `scripts/verify.sh`. Report every changed file with its diff.
@@ -311,6 +311,14 @@ anything.
   waiting for task 15, so Codex and Claude follow the new rule from the start.
   Task 2 also adds a placeholder iOS `@main`, and the iOS build step in
   `verify.sh` doesn't block the watch unit tests when it fails.
+- Green run (`docs/diag/ios-companion-green.log`, commit 474c25b): watch
+  build, iOS build and all 74 unit tests passed. Codex added the iOS target's
+  Sources and Frameworks phases, HealthKit (`CaPowHr/CaPowHr.entitlements`),
+  the two Health usage strings, and iOS 18.0 as the deployment target. The
+  iOS build compiled every `Shared/` file. `verify.sh`'s summary said
+  "73 passed": one result line was split by an interleaved xcodebuild line
+  (the same as in the red run), so the counter missed it. The pass/fail
+  result comes from the exit code and is right; only the count is off.
 - AC11 adds two cases the AC text doesn't list: a gap of exactly 5 s still
   holds the watts (the limit is "more than 5 s"), and the best window is found
   inside a longer ride whatever the input order.
