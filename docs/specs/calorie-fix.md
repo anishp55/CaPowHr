@@ -97,11 +97,22 @@ only) lets all of this be verified in the simulator.
     written energy interval and the saved workout's `activeEnergyBurned` total
     from `finishWorkout`.
 
+**Scripted ride** (debug builds only)
+23. AC23: `ScriptedRideConfig` reads `autoRideSeconds`, `autoPauseAtSeconds`,
+    `autoPauseSeconds` and `autoStartDelaySeconds` (default 5 s) from
+    `UserDefaults`. With `autoRideSeconds` > 0, a DEBUG build starts an Indoor
+    Cycle after the delay, pauses at `autoPauseAtSeconds` for `autoPauseSeconds`
+    (if both are set and the pause starts inside the ride), stops after the
+    riding time plus any pause, and saves, through the same `WorkoutManager`
+    methods the buttons call. At most once per launch. Verified by AC21
+    running without anyone tapping.
+
 **End-to-end**
-21. AC21 (simulator, Codex): with `-virtualBikeWatts 150`, a 3-minute Indoor
-    Cycle with Calorie Source = Power saves a workout whose energy is
-    26.9 kcal ±10% (from the AC20 log). Pausing for 30 s in a second run adds
-    no energy for the pause.
+21. AC21 (simulator, Codex, no tapping after the one-time Health permission):
+    `-virtualBikeWatts 150 -autoRideSeconds 180` saves a workout whose energy is
+    26.9 kcal ±10% (from the AC20 log). `-virtualBikeWatts 150 -autoRideSeconds
+    120 -autoPauseAtSeconds 60 -autoPauseSeconds 30` saves 17.9 kcal ±10%: the
+    pause adds nothing.
 22. AC22 (manual, owner): on the real watch with Grupetto, a ≥20-minute ride
     saves calories within ±10% of `total kJ × 1000 / 1004` (kJ from Grupetto's
     overlay), and the Move ring after Save is not lower than just before Stop.
@@ -124,7 +135,8 @@ only) lets all of this be verified in the simulator.
   - `CaPowHr Watch App/WorkoutManager.swift` (wiring, pause/stop flush, virtual
     bike driver under `#if DEBUG`)
   - `CaPowHr Watch App/HealthKitManager.swift` (DEBUG energy log in `finishWorkout`)
-  - `CaPowHr Watch App/VirtualBike.swift` (new; `VirtualBikeConfig` pure, driver under `#if DEBUG`)
+  - `CaPowHr Watch App/VirtualBike.swift` (new; `VirtualBikeConfig` and `ScriptedRideConfig` pure, drivers under `#if DEBUG`)
+  - `CaPowHr Watch App/CaPowHrApp.swift` (DEBUG: run the scripted ride on appear)
   - `CaPowHr Watch AppTests/CalorieFixTests.swift` (new)
 - **Data / model changes:** new `CalorieSource` raw value `"power"`. New default
   when the `calorieSource` key is unset: `.power` (was `.appleWatch`). Users who
@@ -154,7 +166,7 @@ only) lets all of this be verified in the simulator.
 - [ ] 3. `EnergyOwnership` power ownership (AC9–AC11)
 - [ ] 4. `CalorieSource.power`, default and copy (AC1–AC3)
 - [ ] 5. `WorkoutManager` / `HealthKitManager` wiring and DEBUG log (AC12–AC17, AC20)
-- [ ] 6. Virtual bike (AC18–AC19)
+- [ ] 6. Virtual bike and scripted ride (AC18–AC19, AC23)
 - [ ] 7. Codex: `scripts/verify.sh`, then the AC21 simulator runs, with logs saved
       to `docs/diag/calorie-fix-sim.log`
 - [ ] 8. Owner: AC22 confirmation ride
@@ -173,3 +185,6 @@ only) lets all of this be verified in the simulator.
   owner locks `CalorieFixTests.swift` after reviewing Codex's red run; the
   lock line is committed on its own (it has no Swift, so the pre-commit
   hook doesn't run verify).
+- AC23 (scripted ride) was added after the tests were locked, at the owner's
+  request, so the simulator check needs no tapping. It's debug-only tooling with
+  no unit tests; AC21 running unattended is its verification.

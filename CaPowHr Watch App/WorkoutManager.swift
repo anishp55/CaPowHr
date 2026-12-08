@@ -104,6 +104,7 @@ class WorkoutManager: NSObject, ObservableObject {
     private var powerHandoverKcal: Double = 0
     #if DEBUG
     private var virtualBikeTimer: Timer?
+    private var hasRunScriptedRide = false
     #endif
     /// Latest running total Apple's data source has collected into the builder.
     private var appleCollectedEnergyKcal: Double = 0
@@ -692,6 +693,45 @@ extension WorkoutManager {
     fileprivate func stopVirtualBike() {
         virtualBikeTimer?.invalidate()
         virtualBikeTimer = nil
+    }
+
+    /// Debug-only scripted ride (AC23): start an Indoor Cycle, optionally pause and
+    /// resume once, then stop and save, through the same methods the buttons call.
+    /// Runs at most once per app launch.
+    func runScriptedRideIfConfigured() {
+        let script = ScriptedRideConfig()
+        guard script.isEnabled, !hasRunScriptedRide else { return }
+        hasRunScriptedRide = true
+        EnergyDebugLog.logger.notice("scripted ride: ride=\(script.rideSeconds, privacy: .public)s pauseAt=\(script.pauseAtSeconds, privacy: .public)s pause=\(script.pauseSeconds, privacy: .public)s stopAt=\(script.stopAtSeconds, privacy: .public)s")
+
+        let main = DispatchQueue.main
+        main.asyncAfter(deadline: .now() + script.startDelaySeconds) { [weak self] in
+            guard let self, !self.isWorkoutActive else { return }
+            EnergyDebugLog.logger.notice("scripted ride: start")
+            self.startWorkout(type: .indoorCycle)
+
+            if script.hasPause {
+                main.asyncAfter(deadline: .now() + script.pauseAtSeconds) { [weak self] in
+                    EnergyDebugLog.logger.notice("scripted ride: pause")
+                    self?.pauseWorkout()
+                }
+                main.asyncAfter(deadline: .now() + script.pauseAtSeconds + script.pauseSeconds) { [weak self] in
+                    EnergyDebugLog.logger.notice("scripted ride: resume")
+                    self?.resumeWorkout()
+                }
+            }
+            main.asyncAfter(deadline: .now() + script.stopAtSeconds) { [weak self] in
+                guard let self, self.isWorkoutActive else {
+                    EnergyDebugLog.logger.notice("scripted ride: no active workout at stop time")
+                    return
+                }
+                // Display-only workouts have nothing to save (no Health permission).
+                let canSave = !self.isDisplayOnlyMode
+                EnergyDebugLog.logger.notice("scripted ride: stop, save=\(canSave, privacy: .public)")
+                self.stopWorkout()
+                if canSave { self.confirmSaveWorkout() }
+            }
+        }
     }
     #endif
 }

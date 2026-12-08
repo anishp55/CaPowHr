@@ -21,25 +21,29 @@ Tasks 2–6 implemented (none of it compiled yet):
    If you changed any file, include `git diff` of it in your report, even if
    the commit failed.
 
-## Part 2: simulator check, AC21 (Codex runs it, the owner taps)
-Codex can't tap the simulator, so the owner taps in the Simulator window
-while Codex builds, launches and logs.
+## Part 2: simulator check, AC21 (Codex; the owner clicks once)
+The scripted ride (AC23) starts, pauses, stops and saves on its own. The only
+manual step is watchOS's Health permission screen, which no command can approve.
 
-1. Codex: boot a watchOS simulator (by UDID), build and install the
-   `CaPowHr Watch App` (Debug). Erase the app first if it was installed
-   before, so the Calories setting is at its default (Power).
-2. Codex: start the log stream into a file:
+1. Boot a watchOS simulator (by UDID) and **reuse it for every run**. Don't
+   erase it, or the permission has to be granted again. Build and install the
+   `CaPowHr Watch App` (Debug). On first install, the Calories setting is at its
+   default (Power).
+2. Start the log stream into a file (leave it running for both runs):
    `xcrun simctl spawn <UDID> log stream --level info --predicate 'subsystem == "capowhr"' > docs/diag/calorie-fix-sim.log`
-3. Codex: launch with the virtual bike:
-   `xcrun simctl launch <UDID> com.anishp55.CaPowHr.watchkitapp -virtualBikeWatts 150`
-4. **Run 1 (owner taps):** accept Health permissions if asked, start
-   **Indoor Cycle**, wait **3 minutes**, Stop, **Save**.
-   Expected: `finishWorkout: … activeEnergyKcal=` about **26.9** (24.2–29.6).
-5. Codex: relaunch with the same command. **Run 2 (owner taps):** start Indoor
-   Cycle, ride **60 s**, **Pause 30 s**, Resume, ride **60 s**, Stop, Save.
-   Expected: about **17.9** kcal (16.1–19.7); the pause adds nothing.
-6. Codex: stop the stream, commit `docs/diag/calorie-fix-sim.log`
+3. **First launch only:** `xcrun simctl launch <UDID> com.anishp55.CaPowHr.watchkitapp`.
+   Ask the owner to click **Allow** (turn on all categories) on the Health
+   screen in the Simulator window. Then terminate the app:
+   `xcrun simctl terminate <UDID> com.anishp55.CaPowHr.watchkitapp`.
+4. **Run 1:**
+   `xcrun simctl launch <UDID> com.anishp55.CaPowHr.watchkitapp -virtualBikeWatts 150 -autoRideSeconds 180`
+   Wait ~3.5 min until the log shows `finishWorkout:`. Expected
+   `activeEnergyKcal` ≈ **26.9** (24.2–29.6). Terminate the app.
+5. **Run 2:**
+   `xcrun simctl launch <UDID> com.anishp55.CaPowHr.watchkitapp -virtualBikeWatts 150 -autoRideSeconds 120 -autoPauseAtSeconds 60 -autoPauseSeconds 30`
+   Wait ~3 min until `finishWorkout:`. Expected ≈ **17.9** (16.1–19.7).
+6. Stop the stream, commit `docs/diag/calorie-fix-sim.log`
    (`calorie-fix: simulator AC21 log`), push, and report both saved values.
 
-If the virtual bike never starts, the log has no `virtual bike on:` line:
-say so, along with how the app was launched.
+If a run never reaches `finishWorkout:`, report the last `scripted ride:` and
+`virtual bike` lines and whether an alert (e.g. Limited Permissions) is showing.
