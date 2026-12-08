@@ -2,9 +2,9 @@ import Foundation
 
 /// Who is responsible for the `activeEnergyBurned` samples in the saved workout.
 enum EnergySource {
-    /// Apple's own estimate, collected by `HKLiveWorkoutDataSource`. This is
-    /// heart-rate informed and is what the Move ring shows live, so it is the
-    /// default and the fallback for machines that don't measure energy.
+    /// Apple's own estimate, collected by `HKLiveWorkoutDataSource`. Every
+    /// workout starts here, and it stays the fallback when nothing else takes
+    /// over. For indoor cycling it can collect nothing at all (calorie-fix spec).
     case appleEstimate
     /// The machine's FTMS Expended Energy counter, written by CaPowHr.
     case machineReported
@@ -24,7 +24,12 @@ enum EnergySource {
 /// The increment that triggers the handover is deliberately discarded: Apple's
 /// estimate already covered that interval, so booking it too would double-count.
 ///
-/// Handover only happens at all when `allowsMachineOwnership` is true, which tracks
+/// With `allowsPowerOwnership` (Calorie Source = Power, cycling only), the first
+/// power reading above 0 W takes ownership instead, the machine's counter is
+/// ignored, and `PowerEnergyAccumulator` books the energy. See
+/// docs/specs/calorie-fix.md.
+///
+/// Machine handover only happens at all when `allowsMachineOwnership` is true, which tracks
 /// the user's Calorie Source setting. It defaults to false because machine counters
 /// are typically derived from mechanical work and read several times lower than a
 /// heart-rate-informed estimate; letting one displace Apple's estimate mid-ride made
@@ -58,17 +63,21 @@ struct EnergyOwnership {
         self.allowsPowerOwnership = allowsPowerOwnership
     }
 
-    /// Feed in an instantaneous power reading.
-    /// RED-PHASE STUB: implemented in calorie-fix task 3.
+    /// Feed in an instantaneous power reading. Returns `.takeOwnership` once, on
+    /// the first reading above 0 W while Apple still owns energy; `.ignore`
+    /// otherwise. Booking the energy itself is `PowerEnergyAccumulator`'s job.
     mutating func applyPower(watts: Double) -> Outcome {
-        .ignore
+        guard allowsPowerOwnership, source == .appleEstimate, watts > 0 else { return .ignore }
+        source = .powerEstimate
+        return .takeOwnership
     }
 
     /// Feed in the machine's cumulative Expended Energy (kcal) from an FTMS packet.
     mutating func apply(machineTotalKcal total: Double) -> Outcome {
         // Apple keeps ownership outright; don't even track a baseline, so flipping the
         // setting mid-workout can't book a backlog as one burst.
-        guard allowsMachineOwnership else { return .ignore }
+        // Under Power, the machine's counter is never used.
+        guard allowsMachineOwnership, !allowsPowerOwnership else { return .ignore }
 
         defer { lastMachineTotalKcal = total }
 
@@ -85,7 +94,7 @@ struct EnergyOwnership {
             return .takeOwnership
 
         case .powerEstimate:
-            // RED-PHASE STUB: power owns energy; the machine counter is ignored.
+            // Power owns energy; the machine's counter is ignored.
             return .ignore
 
         case .machineReported:
@@ -104,8 +113,8 @@ struct EnergyOwnership {
         lastMachineTotalKcal = nil
     }
 
-    /// Return to the start-of-workout state. `allowsMachineOwnership` is a
-    /// configuration flag, not workout state, so it survives.
+    /// Return to the start-of-workout state. `allowsMachineOwnership` and
+    /// `allowsPowerOwnership` are configuration flags, not workout state, so they survive.
     mutating func reset() {
         source = .appleEstimate
         lastMachineTotalKcal = nil

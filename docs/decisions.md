@@ -56,3 +56,8 @@ history and code during workflow setup. **[?]** marks reasons inferred, not reco
 - **Decision:** Full-Path changes go `/spec` → approval → `/build` (tests first, human-locked) → `/ship` (verify + independent reviewer). Enforcement by hooks: `scripts/verify.sh` gate on Stop and pre-commit, PreToolUse test lock.
 - **Why:** The owner approves specs and uses the app rather than reading diffs; correctness has to be enforced mechanically.
 - **Rejected:** Running the full verify on every Stop (90 s per reply). Instead it runs only when the build-relevant fingerprint changed. Also rejected adding SwiftLint during setup (new dependency).
+
+### 2026-12-08 — Power owns cycling calories by default
+- **Decision:** New Calorie Source `power` (the default when unset): on cycling workouts, the first power reading above 0 W takes `activeEnergyBurned` from Apple and CaPowHr writes watts × s ÷ 1004 J/kcal (`PowerEnergyAccumulator`). Apple Watch and Equipment are unchanged; explicit choices are kept. Spec: `docs/specs/calorie-fix.md`.
+- **Why:** On an Apple Watch S12 (watchOS 27.2.1), `HKLiveWorkoutDataSource` collected no energy at all for these indoor rides (device and simulator), so 3.0 saved 0 kcal. The 2026-08-08 diagnosis ("power-integrated energy reads far low") was 2.2.1 dividing joules by 4184, i.e. mechanical work, ~4× too low. With 1004 J/kcal a 192 kJ ride books ~191 kcal against the watch's own 198.
+- **Rejected:** Keeping Apple as the default (saves 0); subtracting basal energy (moves further from Apple's and Peloton's figures; owner chose gross); applying power to rowers and treadmills (efficiency differs; out of scope).

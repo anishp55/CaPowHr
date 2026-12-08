@@ -1,35 +1,45 @@
-# HANDOFF — feature/calorie-fix, red phase (for Codex, then the owner)
+# HANDOFF — feature/calorie-fix, implementation (Codex, with the owner)
 
 Read `AGENTS.md` and `CLAUDE.md` first. Spec: `docs/specs/calorie-fix.md`.
+`CalorieFixTests.swift` is locked: never edit it.
 
-## What's on the branch
-- `CaPowHr Watch AppTests/CalorieFixTests.swift`: acceptance tests AC1–AC11
-  and AC18 (pure types only).
-- Red-phase **stubs** so the tests compile and fail on assertions:
-  `PowerEnergyAccumulator.swift` and `VirtualBike.swift` (new),
-  `EnergyOwnership.swift` (`.powerEstimate`, `allowsPowerOwnership`,
-  `applyPower`), `AppSettings.swift` (`CalorieSource.power`, `resolve`).
-  Nothing is wired into the app yet.
+## What's new
+Tasks 2–6 implemented (none of it compiled yet):
+`PowerEnergyAccumulator.swift`, `EnergyOwnership.swift`, `AppSettings.swift`,
+`SettingsView.swift`, `VirtualBike.swift`, `WorkoutManager.swift`,
+`HealthKitManager.swift`.
 
-## Codex steps
-1. `git checkout feature/calorie-fix && git pull`.
-2. Run `scripts/verify.sh`. **Expected: it fails.** The build must succeed,
-   every pre-existing test must pass, and the new `CalorieFixTests` tests
-   should fail.
-3. If the **build** fails: fix compile errors only, in the stubs or the test
-   file's syntax. Don't change any test's assertions or expected values. Push
-   the fix with a message starting `calorie-fix: red-phase compile fix`.
-4. Don't commit anything else. Report:
-   - which `CalorieFixTests` tests failed and which (if any) passed
-     (a passing new test is suspicious; list it)
-   - any pre-existing test that failed (that would be a real problem)
-   - the verify summary block
+## Part 1: verify (Codex)
+1. `git pull`; `git status --short` must be empty before you start.
+2. `scripts/verify.sh`. **Expected: PASS**, all 41 unit tests (23 old + 18 new).
+3. If it fails: fix **compile errors only**, in app code (never in the locked
+   test file). If a locked test fails for a logic reason, **don't fix it**:
+   stop and report the test name and its failure message.
+4. Copy `.claude/last-verify.log` to `docs/diag/calorie-fix-verify.log`.
+5. Commit everything you changed plus the log (message
+   `calorie-fix: verify` or `calorie-fix: compile fixes + verify`) and push.
+   If you changed any file, include `git diff` of it in your report, even if
+   the commit failed.
 
-## Owner: review and lock
-1. Read the test names and assertions in `CalorieFixTests.swift`. They are
-   the acceptance criteria in code.
-2. If you're happy with them, lock them in Terminal at the repo root:
-   `scripts/lock-tests.sh "CaPowHr Watch AppTests/CalorieFixTests.swift"`
-3. Commit just the lock line and push:
-   `git add .claude/test-lock && git commit -m "calorie-fix: lock acceptance tests" && git push`
-4. Tell Claude the tests are locked. Implementation (tasks 2–6) starts then.
+## Part 2: simulator check, AC21 (Codex runs it, the owner taps)
+Codex can't tap the simulator, so the owner taps in the Simulator window
+while Codex builds, launches and logs.
+
+1. Codex: boot a watchOS simulator (by UDID), build and install the
+   `CaPowHr Watch App` (Debug). Erase the app first if it was installed
+   before, so the Calories setting is at its default (Power).
+2. Codex: start the log stream into a file:
+   `xcrun simctl spawn <UDID> log stream --level info --predicate 'subsystem == "capowhr"' > docs/diag/calorie-fix-sim.log`
+3. Codex: launch with the virtual bike:
+   `xcrun simctl launch <UDID> com.anishp55.CaPowHr.watchkitapp -virtualBikeWatts 150`
+4. **Run 1 (owner taps):** accept Health permissions if asked, start
+   **Indoor Cycle**, wait **3 minutes**, Stop, **Save**.
+   Expected: `finishWorkout: … activeEnergyKcal=` about **26.9** (24.2–29.6).
+5. Codex: relaunch with the same command. **Run 2 (owner taps):** start Indoor
+   Cycle, ride **60 s**, **Pause 30 s**, Resume, ride **60 s**, Stop, Save.
+   Expected: about **17.9** kcal (16.1–19.7); the pause adds nothing.
+6. Codex: stop the stream, commit `docs/diag/calorie-fix-sim.log`
+   (`calorie-fix: simulator AC21 log`), push, and report both saved values.
+
+If the virtual bike never starts, the log has no `virtual bike on:` line:
+say so, along with how the app was launched.
