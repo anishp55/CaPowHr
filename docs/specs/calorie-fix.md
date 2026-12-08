@@ -212,3 +212,10 @@ only) lets all of this be verified in the simulator.
   The same simulator and app data were used for both rides. Verification
   restarted the simulator, so the second capture was appended to the first.
   Evidence is in `docs/diag/calorie-fix-ac24-sim.log`.
+  Conclusion: the missing read permission is why 3.0 saved 0 kcal under Apple
+  Watch (and likely why 2.2.1's Apple samples were near zero). The simulated
+  value itself isn't meaningful; a real ride with Calories = Apple Watch would
+  show what Apple's estimate gives for indoor cycling. Follow-up for the owner:
+  AC3's Apple Watch copy ("Can read near zero on an indoor bike") is locked in
+  `CalorieFixTests` and may now be too negative; revisit after a real Apple
+  Watch ride (changing it needs the test unlocked).
