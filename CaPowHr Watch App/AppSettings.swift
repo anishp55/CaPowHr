@@ -7,6 +7,12 @@ enum DistanceUnit: String, CaseIterable, Identifiable {
 
     var id: String { rawValue }
 
+    /// The source for a stored raw value; unset or unknown values get the default.
+    /// RED-PHASE STUB: implemented in calorie-fix task 4.
+    static func resolve(storedRawValue: String?) -> CalorieSource {
+        .appleWatch
+    }
+
     var displayName: String {
         switch self {
         case .miles: return "Miles"
@@ -29,6 +35,8 @@ enum CalorieSource: String, CaseIterable, Identifiable {
     case appleWatch
     /// The machine's FTMS Expended Energy counter, written by CaPowHr.
     case equipment
+    /// Energy integrated from the bike's reported power (cycling only).
+    case power
 
     var id: String { rawValue }
 
@@ -36,6 +44,7 @@ enum CalorieSource: String, CaseIterable, Identifiable {
         switch self {
         case .appleWatch: return "Apple Watch"
         case .equipment: return "Equipment"
+        case .power: return ""  // RED-PHASE STUB
         }
     }
 
@@ -45,6 +54,8 @@ enum CalorieSource: String, CaseIterable, Identifiable {
             return "Uses your heart rate. Matches the Move ring."
         case .equipment:
             return "Uses the machine's own counter, which often reads low."
+        case .power:
+            return ""  // RED-PHASE STUB
         }
     }
 }

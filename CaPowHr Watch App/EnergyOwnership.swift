@@ -8,6 +8,9 @@ enum EnergySource {
     case appleEstimate
     /// The machine's FTMS Expended Energy counter, written by CaPowHr.
     case machineReported
+    /// Energy integrated from reported power, written by CaPowHr
+    /// (`PowerEnergyAccumulator`). Calorie Source = Power, cycling only.
+    case powerEstimate
 }
 
 /// Decides who owns `activeEnergyBurned` for a workout, and turns FTMS Expended
@@ -46,8 +49,19 @@ struct EnergyOwnership {
     /// never written to HealthKit and Apple's estimate owns the whole workout.
     var allowsMachineOwnership: Bool = false
 
-    init(allowsMachineOwnership: Bool = false) {
+    /// Whether reported power may take `activeEnergyBurned` from Apple.
+    /// Driven by Calorie Source = Power (cycling workouts only).
+    var allowsPowerOwnership: Bool = false
+
+    init(allowsMachineOwnership: Bool = false, allowsPowerOwnership: Bool = false) {
         self.allowsMachineOwnership = allowsMachineOwnership
+        self.allowsPowerOwnership = allowsPowerOwnership
+    }
+
+    /// Feed in an instantaneous power reading.
+    /// RED-PHASE STUB: implemented in calorie-fix task 3.
+    mutating func applyPower(watts: Double) -> Outcome {
+        .ignore
     }
 
     /// Feed in the machine's cumulative Expended Energy (kcal) from an FTMS packet.
@@ -69,6 +83,10 @@ struct EnergyOwnership {
             guard total > last else { return .ignore }
             source = .machineReported
             return .takeOwnership
+
+        case .powerEstimate:
+            // RED-PHASE STUB: power owns energy; the machine counter is ignored.
+            return .ignore
 
         case .machineReported:
             let delta = total - last

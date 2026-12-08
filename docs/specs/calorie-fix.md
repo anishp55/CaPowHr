@@ -1,6 +1,6 @@
 # Power-based workout calories
 
-**Status:** draft
+**Status:** in progress
 **Spec file:** `docs/specs/calorie-fix.md`  ·  **Tests:** `CaPowHr Watch AppTests/CalorieFixTests.swift`
 
 ## Problem / goal
@@ -50,8 +50,10 @@ only) lets all of this be verified in the simulator.
 6. AC6: A gap of more than 5 s between readings (sensor dropout) books nothing
    for the gap. Counting resumes from the next reading.
 7. AC7: Booked energy comes out as `EnergyInterval(start, end, kcal)` values that
-   are contiguous and never overlap. One is emitted once at least 5 s is pending,
-   and `flush(at:)` emits whatever is pending (nil if nothing is).
+   never overlap and are contiguous except across a dropout (AC6) or rebaseline
+   (AC8). One is emitted once at least 5 s is pending, `flush(at:)` emits
+   whatever is pending (nil if nothing is), and intervals with 0 kcal are never
+   emitted.
 8. AC8: After `rebaseline()` (used on pause/resume), the time since the last
    reading is not booked. `reset()` returns to the start-of-workout state with a
    total of 0.
@@ -117,7 +119,8 @@ only) lets all of this be verified in the simulator.
   - `CaPowHr Watch App/PowerEnergyAccumulator.swift` (new, pure)
   - `CaPowHr Watch App/EnergyOwnership.swift` (`.powerEstimate`,
     `allowsPowerOwnership`, `applyPower(watts:)`)
-  - `CaPowHr Watch App/AppSettings.swift` (`CalorieSource.power`, default, copy)
+  - `CaPowHr Watch App/AppSettings.swift` (`CalorieSource.power`, `resolve(storedRawValue:)`, default, copy)
+  - `CaPowHr Watch App/SettingsView.swift` (`@AppStorage` default for the Calories picker becomes `power`)
   - `CaPowHr Watch App/WorkoutManager.swift` (wiring, pause/stop flush, virtual
     bike driver under `#if DEBUG`)
   - `CaPowHr Watch App/HealthKitManager.swift` (DEBUG energy log in `finishWorkout`)
@@ -159,5 +162,14 @@ only) lets all of this be verified in the simulator.
       supersedes the 2026-08-08 diagnosis), `ARCHITECTURE.md` (new types, the
       virtual bike), `STATE.md`
 
+## Owner decisions (2026-12-07)
+- Power is the default Calorie Source: yes.
+- Keep 1004 J/kcal (gross); no basal subtraction.
+- Cycling workouts only.
+
 ## Deviations
-none
+- Workflow: the tests and stubs are pushed while red. Claude writes them in a
+  cloud session with no Xcode; Codex runs verify on the owner's Mac. The
+  owner locks `CalorieFixTests.swift` after reviewing Codex's red run; the
+  lock line is committed on its own (it has no Swift, so the pre-commit
+  hook doesn't run verify).
