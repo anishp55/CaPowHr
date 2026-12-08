@@ -9,6 +9,8 @@ independent reviewer) is being set up on `agent-workflow-setup`; the first real
 feature will trial `/spec` → `/build` → `/ship`.
 
 `feature/calorie-fix` passed all 41 unit tests and both AC21 simulator rides.
+In the AC24 simulator comparison, the Apple Watch calorie source saved
+23.44 kcal after read access was granted. The baseline had no saved energy statistic.
 The real-Watch confirmation ride (AC22) is pending.
 
 ### ✅ Just Completed

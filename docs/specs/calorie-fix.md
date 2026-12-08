@@ -178,7 +178,7 @@ only) lets all of this be verified in the simulator.
 - [x] 6. Virtual bike and scripted ride (AC18–AC19, AC23)
 - [x] 7. Codex: `scripts/verify.sh`, then the AC21 simulator runs, with logs saved
       to `docs/diag/calorie-fix-sim.log`
-- [ ] 7b. Energy read permission (AC24); Codex: before/after simulator runs,
+- [x] 7b. Energy read permission (AC24); Codex: before/after simulator runs,
       log to `docs/diag/calorie-fix-ac24-sim.log`
 - [ ] 8. Owner: AC22 confirmation ride
 - [ ] 9. Docs: `decisions.md` (power owns cycling calories by default;
@@ -205,3 +205,10 @@ only) lets all of this be verified in the simulator.
   rides were 187.9 s and ~125 s of pedalling, and 150 W × those times ÷ 1004
   gives exactly the saved values. No energy was written during the pause, and
   the final interval was written before the save (AC14, AC15).
+- AC24 saved both 150 W scripted rides with Calories set to Apple Watch on
+  CaPowHr Part A (watchOS 27.2). Before the pull, HealthKit returned no saved
+  active-energy statistic (`activeEnergyKcal=-1`). After the owner granted
+  Active Energy and Basal Energy read access, HealthKit returned 23.44 kcal.
+  The same simulator and app data were used for both rides. Verification
+  restarted the simulator, so the second capture was appended to the first.
+  Evidence is in `docs/diag/calorie-fix-ac24-sim.log`.

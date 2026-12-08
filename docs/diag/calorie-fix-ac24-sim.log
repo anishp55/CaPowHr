@@ -1,0 +1,14 @@
+Filtering the log data using "subsystem == "capowhr""
+Timestamp                       Thread     Type        Activity             PID    TTL
+2026-12-08 02:29:22.737397-0500 0x1ba10    Default     0x0                  12908  0    CaPowHr Watch App: (CaPowHr Watch App.debug.dylib) [capowhr:energy] scripted ride: ride=180.000000s pauseAt=0.000000s pause=0.000000s stopAt=180.000000s
+2026-12-08 02:29:27.866159-0500 0x1ba10    Default     0x0                  12908  0    CaPowHr Watch App: (CaPowHr Watch App.debug.dylib) [capowhr:energy] scripted ride: start
+2026-12-08 02:29:27.927635-0500 0x1ba10    Default     0x0                  12908  0    CaPowHr Watch App: (CaPowHr Watch App.debug.dylib) [capowhr:energy] virtual bike on: watts=150.000000 cadence=85.000000 speedMps=8.000000
+2026-12-08 02:32:36.898034-0500 0x1ba10    Default     0x0                  12908  0    CaPowHr Watch App: (CaPowHr Watch App.debug.dylib) [capowhr:energy] scripted ride: stop, save=true
+2026-12-08 02:32:36.950915-0500 0x1bc59    Default     0x0                  12908  0    CaPowHr Watch App: (CaPowHr Watch App.debug.dylib) [capowhr:energy] finishWorkout: saved=true activeEnergyKcal=-1.000000
+Filtering the log data using "subsystem == "capowhr""
+Timestamp                       Thread     Type        Activity             PID    TTL
+2026-12-08 02:35:27.868317-0500 0x1f1b0    Default     0x0                  13881  0    CaPowHr Watch App: (CaPowHr Watch App.debug.dylib) [capowhr:energy] scripted ride: ride=180.000000s pauseAt=0.000000s pause=0.000000s stopAt=180.000000s
+2026-12-08 02:35:33.001199-0500 0x1f1b0    Default     0x0                  13881  0    CaPowHr Watch App: (CaPowHr Watch App.debug.dylib) [capowhr:energy] scripted ride: start
+2026-12-08 02:35:33.143219-0500 0x1f1b0    Default     0x0                  13881  0    CaPowHr Watch App: (CaPowHr Watch App.debug.dylib) [capowhr:energy] virtual bike on: watts=150.000000 cadence=85.000000 speedMps=8.000000
+2026-12-08 02:38:42.036531-0500 0x1f1b0    Default     0x0                  13881  0    CaPowHr Watch App: (CaPowHr Watch App.debug.dylib) [capowhr:energy] scripted ride: stop, save=true
+2026-12-08 02:38:42.112435-0500 0x1f7dc    Default     0x0                  13881  0    CaPowHr Watch App: (CaPowHr Watch App.debug.dylib) [capowhr:energy] finishWorkout: saved=true activeEnergyKcal=23.442642
