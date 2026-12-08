@@ -137,12 +137,51 @@ reports the live zone, so the zone shown is the zone Health saves.
     the end of the ride, so the layout can be checked and screenshotted in
     the simulator.
 
+**Simulator automation** (DEBUG only; nobody taps except the one-time Health prompts)
+
+Codex runs one script, and its logs and screenshots land in `docs/diag/`, so
+Claude can check the results before asking the owner to lock or decide
+anything.
+
+29. AC29: The iPhone's DEBUG launch argument `-autoStartWatch <type raw>` (for
+    example `indoorCycle`) calls `startWatchApp(toHandle:)` for that type 3 s
+    after launch, at most once per launch. This tests AC20 and AC22 without
+    tapping.
+30. AC30: The iPhone's DEBUG launch argument `-zoneContextFTP <watts>` sends
+    a `PowerZoneContext` with that FTP and `hasPreferredPowerZones = false`
+    instead of reading Health (0 means no FTP). This tests AC14 (custom
+    zones) and the "FTP pending" path in the simulator, which has no ride
+    history.
+31. AC31: A new iOS UI test target, `CaPowHr iOS UITests` (XCUITest), launches
+    the iPhone app with `-companionDemo 1`. It checks, through accessibility
+    identifiers, the hero power value and power zone, the HR value and HR
+    zone, the "Waiting for watch…" banner during the demo's gap, the speed
+    hero for the Run snapshots, and "Ride ended". It attaches a screenshot of
+    each state. It runs under `VERIFY_UI=1 scripts/verify.sh`.
+32. AC32: `scripts/sim-companion.sh <scenario>` uses a paired iPhone + watch
+    simulator chosen by UDID (it pairs them with `xcrun simctl pair` if they
+    aren't paired yet, and **never erases** them). It installs both apps,
+    streams both devices' `capowhr` logs to
+    `docs/diag/ios-companion-<scenario>.log`, saves screenshots of both
+    screens every 30 s and at the end
+    (`docs/diag/ios-companion/<scenario>-<device>-<t>.png`), and exits when
+    the watch logs `finishWorkout` or after a timeout. Scenarios: `demo`
+    (iPhone only, `-companionDemo 1`), `ride` (watch scripted ride
+    `-virtualBikeWatts 150 -autoRideSeconds 180`, plus `-zoneContextFTP 200`
+    on the iPhone), and `phone-start` (iPhone `-autoStartWatch indoorCycle`;
+    the watch picks up the virtual bike, and the ride ends via
+    `-autoRideSeconds`). It first checks whether `xcrun simctl privacy` can
+    grant Health access and uses it if so. If not, it stops once with "Allow
+    Health on <device>" for the owner, then carries on.
+
 **End-to-end**
-26. AC26 (simulator, Codex): `-virtualBikeWatts 150 -autoRideSeconds 180` on
-    a paired watch + iPhone simulator logs `mirroring started` and about 180
-    sent snapshots on the watch, and about 180 received on the phone. If the
-    simulator can't mirror, record that in `docs/diag/` and in Deviations;
-    AC27 then carries this check.
+26. AC26 (simulator, Codex): `scripts/sim-companion.sh ride` and
+    `phone-start` each log `mirroring started` and about 180 sent snapshots
+    on the watch, about 180 received on the phone, and power zone status
+    `custom` with the AC10 boundaries for FTP 200. HR zone updates are
+    logged if the simulator produces any. If the simulator can't mirror,
+    record that in the logs and in Deviations; AC27 then carries this
+    check.
 27. AC27 (manual, owner's S12 + iPhone 14 Pro + Bike+/Grupetto, HR Source =
     Apple Watch): a ride started from the phone shows every metric on the
     phone with about 2 s lag or less, an HR zone, a power zone or "FTP
@@ -222,7 +261,8 @@ reports the live zone, so the zone shown is the zone Health saves.
   `WorkoutManager.swift`; `CaPowHr/Info.plist` and `CaPowHr Watch App`
   Info.plist (Health usage strings); iOS `*.entitlements` (HealthKit);
   `CaPowHr.xcodeproj/` (iOS target becomes a real app; Codex/owner in Xcode
-  only); `scripts/verify.sh` (adds the iOS build).
+  only); `scripts/verify.sh` (adds the iOS build and iOS UI tests);
+  `scripts/sim-companion.sh` (new).
 
 ## Plan
 - [ ] 1. Write failing tests for AC1–AC12 and AC19 in
@@ -240,9 +280,11 @@ reports the live zone, so the zone shown is the zone Health saves.
 - [ ] 8. Watch: mirroring and 1 Hz send (AC17, AC18).
 - [ ] 9. iOS: Health permissions, FTP and context publishing (AC13, AC16).
 - [ ] 10. iOS: mirroring handler, start screen, ride screen, idle timer, demo feed (AC21–AC25).
-- [ ] 11. Codex: simulator runs (AC25 screenshots, AC26) → `docs/diag/ios-companion-sim.log`.
-- [ ] 12. Owner: device rides (AC27, AC28).
-- [ ] 13. Docs: a `decisions.md` entry reversing 2026-09-03 (watch-only) for
+- [ ] 11. DEBUG hooks `-autoStartWatch`, `-zoneContextFTP` (AC29, AC30); `scripts/sim-companion.sh` (AC32).
+- [ ] 12. Codex (Xcode): add the `CaPowHr iOS UITests` target; Claude writes the tests (AC31).
+- [ ] 13. Codex: run `sim-companion.sh` (`demo`, `ride`, `phone-start`) and `VERIFY_UI=1 scripts/verify.sh`; push logs and screenshots. Claude checks them (AC26, AC31).
+- [ ] 14. Owner: device rides (AC27, AC28).
+- [ ] 15. Docs: a `decisions.md` entry reversing 2026-09-03 (watch-only) for
       this fork (and WatchConnectivity coming back); update the `CLAUDE.md` boundary ("no code in the iOS
       target") and the `ARCHITECTURE.md` targets, data flow and persistence
       tables.
