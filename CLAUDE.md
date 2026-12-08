@@ -43,6 +43,28 @@ Product: `docs/PRD.md`. How the loop works: `docs/WORKFLOW.md`.
 - **Never weaken, delete, or skip an existing assertion** to make a test pass. If a test seems wrong, stop and say so.
 - Files in `.claude/test-lock` are uneditable (hook-enforced). Only the human runs `scripts/lock-tests.sh` / `scripts/unlock-tests.sh`.
 
+## Cross-machine workflow (this fork)
+- **Claude runs only as a cloud session in the owner's browser.** It has no
+  Xcode, simulator or device, so it cannot build, run tests or check its own
+  code. The owner can't run Claude Code locally (no desktop app, no CLI).
+- **Codex on the owner's Mac is the only builder.** It runs `scripts/verify.sh`,
+  simulator runs and device installs, following the branch's `HANDOFF.md`
+  (rules in `AGENTS.md`). Results come back only through files Codex pushes.
+- Every `HANDOFF.md` names the `docs/diag/` file Codex must push results to,
+  and tells Codex to report every file it changed, with its diff, even when a
+  commit was blocked (the pre-commit hook blocks commits while tests are red).
+- Red-phase tests and stubs are pushed red (they can't stay uncommitted
+  across machines). Note it in the spec's Deviations.
+- **Test locking:** never ask the owner to lock tests until Claude has
+  validated Codex's red-run log from `docs/diag/`: build passed, every
+  pre-existing test passed, each new test failed or passed exactly as predicted
+  from the stubs, and nothing changed locally that isn't committed. If anything
+  is off, fix it first; don't hand the owner a problem to diagnose. When asking
+  for the lock, give (1) a one-line plain-English rule per test mapped to its
+  AC, (2) which tests pass on stubs and why that's expected, and (3) the exact
+  commands. The owner approves the rules, not the Swift.
+- Same standard for any other decision: validate the evidence first, then ask.
+
 ## Docs duty
 When a task finishes: update `docs/specs/<feature>.md` (tick plan boxes, record Deviations).
 Append to `docs/decisions.md` if a real decision was made. Update `docs/ARCHITECTURE.md` if structure changed.
