@@ -2,18 +2,33 @@
 //  CaPowHrPhoneApp.swift
 //  CaPowHr (iOS companion)
 //
-//  Placeholder entry point so the iOS target builds once it has a Sources
-//  phase (ios-companion plan task 2). Replaced by the real start and ride
-//  screens in plan task 10.
+//  Entry point. The app delegate owns the companion session so the mirroring
+//  handler is set at launch, even when the system launches the app in the
+//  background for a mirrored ride (docs/specs/ios-companion.md, AC21).
 //
 
 import SwiftUI
+import UIKit
+
+final class PhoneAppDelegate: NSObject, UIApplicationDelegate {
+    let session = CompanionSession()
+    private(set) lazy var zonePublisher = ZoneContextPublisher(healthStore: session.healthStore)
+
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
+        session.activate()
+        session.onRideEnded = { [weak self] in self?.zonePublisher.publish() }
+        zonePublisher.activate()
+        return true
+    }
+}
 
 @main
 struct CaPowHrPhoneApp: App {
+    @UIApplicationDelegateAdaptor(PhoneAppDelegate.self) private var appDelegate
+
     var body: some Scene {
         WindowGroup {
-            Text("CaPowHr")
+            PhoneRootView(session: appDelegate.session, zonePublisher: appDelegate.zonePublisher)
         }
     }
 }

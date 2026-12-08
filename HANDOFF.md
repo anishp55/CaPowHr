@@ -1,54 +1,65 @@
-# HANDOFF — feature/ios-companion: watch wiring build + watch-only sim ride (Codex)
+# HANDOFF — feature/ios-companion: iPhone app build + simulator runs (Codex)
 
 Read `AGENTS.md` and `CLAUDE.md` first. Spec: `docs/specs/ios-companion.md`
-(plan tasks 6–8, watch side). Results go in:
-- **`docs/diag/ios-companion-watch-verify.log`** (verify)
-- **`docs/diag/ios-companion-watch-sim.log`** (simulator ride)
+(plan tasks 9–11, checks AC25, AC26, AC29, AC30, AC32). Results go in:
+- **`docs/diag/ios-companion-phone-verify.log`** (verify)
+- **`docs/diag/ios-companion-demo.log`**, **`-ride.log`**, **`-phone-start.log`**
+  and the PNGs in **`docs/diag/ios-companion/`** (written by the script)
 
 ## Context
-Claude wrote the watch side without a compiler: custom power zones, live zone
-updates, mirroring to the iPhone with 1 Hz snapshots, start-from-phone
-(`AppDelegate` now owns `WorkoutManager`), and the WatchConnectivity receiver
-for the zone context. The iPhone side doesn't exist yet (still a
-placeholder), so this run only checks that the watch builds, the tests still
-pass, and a scripted ride behaves the same as before, plus the new log lines.
+Claude wrote the iPhone app without a compiler: mirroring handler, start
+screen (Ride/Run/Walk/Row → `startWatchApp`), ride screen, Health reads and
+FTP for the zone context, a DEBUG demo feed, and
+`scripts/sim-companion.sh`. No project settings change in this round.
 
-**Likely compile issue:** the names `currentZoneDuration`, `zoneGroup` and
-`didUpdateWorkoutZone` on `HKLiveWorkoutZoneUpdate` come from Apple's docs,
-but those docs disagree with themselves. If the build fails there or anywhere
-else, **don't fix Swift**: stop and report the first errors verbatim.
+If the build fails, **don't fix Swift or the script**: stop and report the
+first errors verbatim. Claude fixes them.
 
 ## Steps
 1. `git pull` on `feature/ios-companion`.
-2. **In Xcode**, watch target **CaPowHr Watch App**, Debug and Release:
-   set `NSHealthShareUsageDescription` to "CaPowHr reads your heart rate,
-   energy and cycling power during indoor workouts to show them, your
-   training zones and your calories." Change nothing else.
-3. `scripts/verify.sh` (usual watch simulator; don't erase it). Expect PASS:
+2. `scripts/verify.sh` (usual watch simulator; don't erase it). Expect PASS:
    build, ios build, 74 unit tests. Copy `.claude/last-verify.log` to
-   `docs/diag/ios-companion-watch-verify.log`, then append `=== git state ===`
+   `docs/diag/ios-companion-phone-verify.log` and append `=== git state ===`
    with `git status --porcelain` and `git log -1 --format=%H`.
-4. If verify passed: on the same watch simulator, start
-   `log stream --predicate 'subsystem == "capowhr"' --style compact` into
-   `docs/diag/ios-companion-watch-sim.log`. Then launch the Debug watch app
-   with `-virtualBikeWatts 150 -autoRideSeconds 60`, the same way as the
-   calorie-fix scripted ride. Health permission prompts may appear (the
-   watch now also asks for Cycling Power read); if they block the run, stop
-   and ask the owner to tap Allow, then rerun. Stop the log stream after the
-   workout is saved.
-5. Commit the project change and both logs
-   (`ios-companion: watch wiring verify + sim ride`) and push. Never use
-   `--no-verify`. If the hook blocks the commit, push nothing and report.
+3. If verify passed, run the simulator script three times, in this order:
+   ```
+   scripts/sim-companion.sh demo
+   scripts/sim-companion.sh ride
+   scripts/sim-companion.sh phone-start
+   ```
+   It uses the first paired iPhone + watch simulator pair, or
+   `SIM_PHONE=<udid> SIM_WATCH=<udid>` (it pairs them if needed). **Never
+   erase a simulator.** It builds the iOS scheme (which embeds the watch
+   app), installs both, records logs and screenshots, and prints a
+   `=== SIM-COMPANION SUMMARY ===` block.
+   - **Health prompts:** if the script says `simctl privacy` can't grant
+     Health, ask the owner to open CaPowHr once on each simulator and tap
+     Allow, then rerun that scenario.
+   - A run that ends in `result: TIMEOUT` is still a result: keep its log
+     and go on to the next scenario.
+4. Commit the verify log, the three scenario logs and the PNGs
+   (`ios-companion: phone verify + simulator runs`) and push. Never use
+   `--no-verify`.
 
-## What Claude expects in the sim log
-- `[capowhr:zones] power zone status: ftpPending` (no zone context received
-  yet; on watchOS 27).
-- `[capowhr:companion] mirroring failed: …` or `mirroring started`; either is
-  fine for now. No `sent snapshot` lines unless mirroring started.
-- The usual `[capowhr:energy]` lines and `finishWorkout: saved=true`, as in
-  the calorie-fix ride.
+## What Claude expects
+- **demo:** `companion demo feed started` / `ended`, `result: DONE`, and
+  phone screenshots showing 215 W with Z3, 142 bpm with Z2, a "Waiting for
+  watch…" frame, a Run frame led by speed, then "Ride ended" (whichever of
+  those the 30 s screenshots happen to catch).
+- **ride:** phone `zone context sent: … ftp=200`; watch `zone context stored`
+  and `power zone status: custom(ftpWatts: 200.0)`,
+  `custom power zones set: [110, 150, 180, 210, 240, 300]`,
+  `mirroring started`, about 180 `sent snapshot`; phone
+  `mirrored session received` and about 180 `received snapshots`.
+- **phone-start:** phone `startWatchApp indoorCycle: success=true`; watch
+  `start request: indoorCycle`, then the same as **ride**.
+- **The big unknown:** whether the simulators mirror at all. If the watch
+  logs `send failed` / `Remote device is unreachable` with the iPhone app
+  running, that's a finding, not a failure: report it.
 
 ## Report back
 - Final commit hash; the `=== VERIFY SUMMARY ===` block or the first errors.
-- Every file you changed, with its diff (`project.pbxproj` included).
-- The `companion` and `zones` lines from the sim log, and anything unexpected.
+- Each scenario's `=== SIM-COMPANION SUMMARY ===` block.
+- Every file you changed, with its diff (there should be none outside
+  `docs/diag/`).
+- Anything unexpected, including whether you had to ask the owner to tap Allow.

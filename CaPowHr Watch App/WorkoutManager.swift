@@ -738,9 +738,15 @@ extension WorkoutManager {
 
         let main = DispatchQueue.main
         main.asyncAfter(deadline: .now() + script.startDelaySeconds) { [weak self] in
-            guard let self, !self.isWorkoutActive else { return }
-            EnergyDebugLog.logger.notice("scripted ride: start")
-            self.startWorkout(type: .indoorCycle)
+            guard let self else { return }
+            if self.isWorkoutActive {
+                // ios-companion phone-start: the iPhone already started the
+                // ride; only schedule the pause and stop.
+                EnergyDebugLog.logger.notice("scripted ride: workout already active, scheduling stop only")
+            } else {
+                EnergyDebugLog.logger.notice("scripted ride: start")
+                self.startWorkout(type: .indoorCycle)
+            }
 
             if script.hasPause {
                 main.asyncAfter(deadline: .now() + script.pauseAtSeconds) { [weak self] in

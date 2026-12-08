@@ -284,9 +284,9 @@ anything.
 - [ ] 6. Watch: start from configuration (AC19 done; AC20 written, awaiting Codex).
 - [ ] 7. Watch: receive and store the zone context, custom zones, zone updates, Cycling Power read (AC13–AC16).
 - [ ] 8. Watch: mirroring and 1 Hz send (AC17, AC18).
-- [ ] 9. iOS: Health permissions, FTP and context publishing (AC13, AC16).
-- [ ] 10. iOS: mirroring handler, start screen, ride screen, idle timer, demo feed (AC21–AC25).
-- [ ] 11. DEBUG hooks `-autoStartWatch`, `-zoneContextFTP` (AC29, AC30); `scripts/sim-companion.sh` (AC32).
+- [ ] 9. iOS: Health permissions, FTP and context publishing (AC13, AC16). Written; awaiting Codex.
+- [ ] 10. iOS: mirroring handler, start screen, ride screen, idle timer, demo feed (AC21–AC25). Written; awaiting Codex.
+- [ ] 11. DEBUG hooks `-autoStartWatch`, `-zoneContextFTP` (AC29, AC30); `scripts/sim-companion.sh` (AC32). Written; awaiting Codex.
 - [ ] 12. Codex (Xcode): add the `CaPowHr iOS UITests` target; Claude writes the tests (AC31).
 - [ ] 13. Codex: run `sim-companion.sh` (`demo`, `ride`, `phone-start`) and `VERIFY_UI=1 scripts/verify.sh`; push logs and screenshots. Claude checks them (AC26, AC31).
 - [ ] 14. Owner: device rides (AC27, AC28).
@@ -334,6 +334,25 @@ anything.
   status is `unavailable` for anything but cycling.
 - `CLAUDE.md`'s framework list now includes WatchConnectivity (approved with
   this spec's design).
+- Watch-only sim ride (`docs/diag/ios-companion-watch-sim.log`, commit
+  f16bf2d): verify passed (74 tests). On the 60 s scripted ride the watch
+  logged `power zone status: ftpPending` and `mirroring started`, then
+  "Remote device is unreachable" on every 1 s send (the iPhone app was still
+  a placeholder). The ride saved normally (9.24 kcal). The zone API names
+  compiled.
+- iPhone app (tasks 9–10, written before any build): Apple's current API is
+  `HKHealthStore.startWatchApp(with:completion:)`, not
+  `startWatchApp(toHandle:)` as AC22/AC29 say. Mirrored-session delegate
+  callbacks arrive on a background queue, so the phone hops to the main
+  thread. The ended screen has a Done button that returns to the start
+  screen. `-zoneContextFTP` skips the Health reads entirely.
+- Scripted ride (calorie-fix AC23 tooling, DEBUG only): if a workout is
+  already active when the scripted start fires, it now schedules the pause
+  and stop anyway instead of doing nothing. `phone-start` relies on this to
+  end a ride the phone started.
+- AC31 (iOS UI tests) is written after the screens, not before. The test
+  target doesn't exist yet; its tests will be written and locked once Codex
+  adds it.
 - AC11 adds two cases the AC text doesn't list: a gap of exactly 5 s still
   holds the watts (the limit is "more than 5 s"), and the best window is found
   inside a longer ride whatever the input order.
