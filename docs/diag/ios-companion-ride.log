@@ -1,0 +1,10 @@
+[sim-companion] scenario=ride phone=07574A30-80C6-438E-A7F7-F766FB7BCD79 watch=8E1B00AE-E3ED-418E-A737-19F209163490 commit=d2f51ad
+[sim-companion] building CaPowHr (Debug) for the iPhone simulator
+An error was encountered processing the command (domain=IXUserPresentableErrorDomain, code=1):
+App installation failed: Unable to Install “CaPowHr”
+Please try again later.
+This app has the ITSWatchOnlyContainer key set in its Info.plist, which identifies it as a shell app surrounding a Watch-only app; these are not installable.
+Underlying error (domain=IXUserPresentableErrorDomain, code=1):
+	Unable to Install “CaPowHr”
+	Please try again later.
+[sim-companion] phone install failed
