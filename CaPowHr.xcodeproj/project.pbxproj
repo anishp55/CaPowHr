@@ -177,6 +177,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		BACC1F2D30C84D1700D590BA /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -225,6 +232,8 @@
 			buildPhases = (
 				19B1A0BF2E78FB0D003B71A0 /* Resources */,
 				19B1A0ED2E78FB0E003B71A0 /* Embed Watch Content */,
+				BACC1F2C30C84D1000D590BA /* Sources */,
+				BACC1F2D30C84D1700D590BA /* Frameworks */,
 			);
 			buildRules = (
 			);
@@ -445,6 +454,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		19D0A0212FB9B10000A1B2C3 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BACC1F2C30C84D1000D590BA /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -687,6 +703,7 @@
 			baseConfigurationReference = 19C7A5C92FB9A01100A1B2C3 /* Secrets.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = CaPowHr/CaPowHr.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 5PR69DX6MH;
@@ -694,6 +711,9 @@
 				INFOPLIST_FILE = CaPowHr/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = CaPowHr;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "CaPowHr reads your cycling workouts, power and FTP to set your power zones.";
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "CaPowHr starts and shows indoor workouts recorded by your Apple Watch.";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				MARKETING_VERSION = 3.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.anishp55.CaPowHr;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -707,6 +727,7 @@
 			baseConfigurationReference = 19C7A5C92FB9A01100A1B2C3 /* Secrets.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = CaPowHr/CaPowHr.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 5PR69DX6MH;
@@ -714,6 +735,9 @@
 				INFOPLIST_FILE = CaPowHr/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = CaPowHr;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "CaPowHr reads your cycling workouts, power and FTP to set your power zones.";
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "CaPowHr starts and shows indoor workouts recorded by your Apple Watch.";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				MARKETING_VERSION = 3.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.anishp55.CaPowHr;
 				PRODUCT_NAME = "$(TARGET_NAME)";
