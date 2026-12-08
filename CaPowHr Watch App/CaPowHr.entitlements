@@ -8,7 +8,7 @@
 	<array/>
 	<key>com.apple.security.application-groups</key>
 	<array>
-		<string>group.com.MulcahyHeavyIndustries.CaPowHr</string>
+		<string>group.com.anishp55.CaPowHr</string>
 	</array>
 </dict>
 </plist>

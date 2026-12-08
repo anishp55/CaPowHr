@@ -66,7 +66,7 @@ enum WorkoutSaveMode: String, CaseIterable, Identifiable {
 enum AppSettings {
     /// App Group shared with the complications extension (a separate process with
     /// its own UserDefaults domain — anything the complication needs must go here).
-    static let appGroupIdentifier = "group.com.MulcahyHeavyIndustries.CaPowHr"
+    static let appGroupIdentifier = "group.com.anishp55.CaPowHr"
     static let sharedDefaults = UserDefaults(suiteName: appGroupIdentifier)
 
     static let heartRateSourceKey = "heartRateSource"
