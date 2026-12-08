@@ -1,10 +1,24 @@
-[sim-companion] scenario=ride phone=07574A30-80C6-438E-A7F7-F766FB7BCD79 watch=8E1B00AE-E3ED-418E-A737-19F209163490 commit=d2f51ad
+[sim-companion] scenario=ride phone=07574A30-80C6-438E-A7F7-F766FB7BCD79 watch=8E1B00AE-E3ED-418E-A737-19F209163490 commit=fce1127
 [sim-companion] building CaPowHr (Debug) for the iPhone simulator
-An error was encountered processing the command (domain=IXUserPresentableErrorDomain, code=1):
-App installation failed: Unable to Install “CaPowHr”
-Please try again later.
-This app has the ITSWatchOnlyContainer key set in its Info.plist, which identifies it as a shell app surrounding a Watch-only app; these are not installable.
-Underlying error (domain=IXUserPresentableErrorDomain, code=1):
-	Unable to Install “CaPowHr”
-	Please try again later.
-[sim-companion] phone install failed
+[sim-companion] simctl privacy can't grant Health: Allow Health on both simulators if asked
+[watch] getpwuid_r did not find a match for uid 502
+[watch] Filtering the log data using "subsystem == "capowhr""
+[phone] getpwuid_r did not find a match for uid 502
+[phone] Filtering the log data using "subsystem == "capowhr""
+com.anishp55.CaPowHr: 53817
+[phone] Timestamp               Ty Process[PID:TID]
+[phone] 2026-12-08 10:29:30.580 Df CaPowHr[53817:c000f] [capowhr:zones] zone context sent: preferred=false ftp=200.000000
+[phone] 2026-12-08 10:29:30.591 Df CaPowHr[53817:c000f] [capowhr:zones] zone context sent: preferred=false ftp=200.000000
+[watch] Timestamp               Ty Process[PID:TID]
+[watch] 2026-12-08 10:29:31.597 Df CaPowHr Watch App[53823:c008d] [capowhr:zones] zone context stored: preferred=false ftp=-1.000000
+[watch] 2026-12-08 10:29:31.598 Df CaPowHr Watch App[53823:c008b] [capowhr:zones] zone context stored: preferred=false ftp=200.000000
+[watch] 2026-12-08 10:29:31.772 Df CaPowHr Watch App[53823:c008a] [capowhr:zones] zone context stored: preferred=false ftp=200.000000
+[watch] 2026-12-08 10:29:31.780 Df CaPowHr Watch App[53823:c008b] [capowhr:zones] zone context stored: preferred=false ftp=200.000000
+com.anishp55.CaPowHr.watchkitapp: 53823
+
+=== SIM-COMPANION SUMMARY ===
+scenario: ride  result: TIMEOUT  seconds: 365
+watch: mirroring started=0 sent=0 send failed=0
+phone: mirrored session=0 received=0
+zones: zone context sent: preferred=false ftp=200.000000;zone context stored: preferred=false ftp=-1.000000;zone context stored: preferred=false ftp=200.000000;
+screenshots: 26
