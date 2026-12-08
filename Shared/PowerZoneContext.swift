@@ -1,0 +1,32 @@
+//
+//  PowerZoneContext.swift
+//  Shared between the watch app and the iOS companion.
+//
+//  What the iPhone learned from Health about power zones, sent to the watch
+//  with WatchConnectivity application context and stored there
+//  (docs/specs/ios-companion.md, AC12–AC13). Versioned with `v`.
+//
+
+import Foundation
+
+struct PowerZoneContext: Codable, Equatable {
+    static let currentVersion = 1
+
+    var v: Int = PowerZoneContext.currentVersion
+    /// Health has preferred cycling power zones (the system applies them).
+    var hasPreferredPowerZones: Bool
+    /// Health's FTP, or 0.95 × best 20-minute power. nil when neither exists.
+    var ftpWatts: Double?
+    var computedAt: Date
+
+    func encoded() -> Data {
+        // STUB (red phase): implemented in plan task 5.
+        Data()
+    }
+
+    /// nil for malformed data or any version other than 1.
+    static func decode(_ data: Data) -> PowerZoneContext? {
+        // STUB (red phase): implemented in plan task 5.
+        nil
+    }
+}

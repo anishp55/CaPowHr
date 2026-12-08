@@ -1,33 +1,39 @@
-# HANDOFF — feature/calorie-fix, AC24 energy read permission (Codex; owner clicks once)
+# HANDOFF — feature/ios-companion, red run (Codex)
 
-Read `AGENTS.md` and `CLAUDE.md` first. Spec: `docs/specs/calorie-fix.md` (AC24).
-Same simulator as before; **don't erase it**. Results go in
-`docs/diag/calorie-fix-ac24-sim.log`. Report any file you change with its diff.
+Read `AGENTS.md` and `CLAUDE.md` first. Spec: `docs/specs/ios-companion.md`
+(plan task 1). Results go in **`docs/diag/ios-companion-red.log`**.
 
-## Question being tested
-With Calories = Apple Watch, does Apple's estimate start saving calories once
-CaPowHr can **read** Active Energy and Basal Energy?
+## Task
+Build and run the unit tests with the new failing tests and stubs. **Don't fix
+any test or stub.** The new tests are supposed to fail; this run proves they
+compile and fail the way Claude predicted.
+
+Allowed changes: **none to Swift or project files.** If the build fails, stop
+and report the first errors. Don't fix them, not even compile errors; Claude
+fixes them from the log.
 
 ## Steps
-1. **Before** (do this first, with the build already installed from the last
-   round, before pulling):
-   - Start the log stream:
-     `xcrun simctl spawn <UDID> log stream --level info --predicate 'subsystem == "capowhr"' > docs/diag/calorie-fix-ac24-sim.log`
-   - `xcrun simctl launch <UDID> com.anishp55.CaPowHr.watchkitapp -virtualBikeWatts 150 -autoRideSeconds 180 -calorieSource appleWatch`
-   - Wait for `finishWorkout:`; note `activeEnergyKcal` (expected ≈ 0). Terminate the app.
-2. `git pull` (adds the two read permissions), `scripts/verify.sh` (must pass),
-   build and install **over** the existing app.
-3. Launch once without arguments:
-   `xcrun simctl launch <UDID> com.anishp55.CaPowHr.watchkitapp`.
-   Ask the owner to click **Allow** for the new Active/Basal Energy read
-   permission. Terminate the app.
-4. **After:** same launch command as step 1, with `-calorieSource appleWatch`.
-   Wait for `finishWorkout:`; note `activeEnergyKcal`.
-5. Stop the stream. Copy `.claude/last-verify.log` to
-   `docs/diag/calorie-fix-ac24-verify.log`. Commit both logs
-   (`calorie-fix: AC24 simulator before/after`), push, and report the two
-   `activeEnergyKcal` values.
+1. `git pull` on `feature/ios-companion`. Run `scripts/setup.sh` if this is a
+   new clone.
+2. `scripts/verify.sh` (same watch simulator as before; **don't erase it**).
+   It is expected to **fail** at the unit-test step.
+3. `cp .claude/last-verify.log docs/diag/ios-companion-red.log`
+4. Append the output of `git status --porcelain` and `git log -1 --format=%H`
+   to the end of that log file, under a line `=== git state ===`.
+5. Commit only that log (`ios-companion: red run log`) and push. The
+   pre-commit hook skips non-Swift commits. Never use `--no-verify`.
 
-Notes: `-calorieSource appleWatch` only overrides the setting for that launch;
-it doesn't change the stored choice. With Apple owning calories, the log
-won't show `power took ownership` or `power energy` lines. That's expected.
+## What Claude expects (so you know a surprise when you see one)
+- The build succeeds, including the iOS `CaPowHr` target, which also compiles
+  the new `Shared/` files.
+- All 41 pre-existing tests pass.
+- In `IOSCompanionTests`, 33 tests: **26 fail, 7 pass.** The passing ones are
+  `ac2_malformed`, `ac2_otherVersions`, `ac9_pending`, `ac11_tooShort`,
+  `ac12_badData`, `ac12_absentOrUnreadable` and `ac19_others`. They check for
+  "nil" or "nothing", which is what the stubs return.
+
+## Report back
+- Branch and final commit hash.
+- The `=== VERIFY SUMMARY ===` block, or the first build errors.
+- Every file you changed, with its diff. Only the log file should appear.
+- Anything that differed from the expectations above.

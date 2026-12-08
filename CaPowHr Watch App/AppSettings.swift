@@ -86,6 +86,24 @@ enum AppSettings {
     static let lastWorkoutTypeKey = "lastWorkoutType"
     static let fitExportEnabledKey = "fitExportEnabled"
     static let calorieSourceKey = "calorieSource"
+    /// JSON `PowerZoneContext` received from the iPhone (ios-companion AC12).
+    static let powerZoneContextKey = "powerZoneContext"
+
+    /// The last power-zone context the iPhone sent; nil if none or unreadable.
+    static var powerZoneContext: PowerZoneContext? {
+        get { powerZoneContext(in: .standard) }
+        set { setPowerZoneContext(newValue, in: .standard) }
+    }
+
+    static func powerZoneContext(in defaults: UserDefaults) -> PowerZoneContext? {
+        // STUB (red phase): implemented in plan task 5.
+        nil
+    }
+
+    /// Stores the context as JSON under `powerZoneContextKey`; nil removes it.
+    static func setPowerZoneContext(_ context: PowerZoneContext?, in defaults: UserDefaults) {
+        // STUB (red phase): implemented in plan task 5.
+    }
 
     static var distanceUnit: DistanceUnit {
         get {

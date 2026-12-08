@@ -1,6 +1,6 @@
 # iPhone companion: live ride display and start from phone
 
-**Status:** draft
+**Status:** approved
 **Spec file:** `docs/specs/ios-companion.md`  ·  **Tests:** `CaPowHr Watch AppTests/IOSCompanionTests.swift`
 **Brief:** `docs/specs/ios-companion-brief.md` (decisions carried over unless noted)
 
@@ -296,4 +296,11 @@ anything.
       tables.
 
 ## Deviations
-none
+- Workflow: the tests and stubs are pushed while red (Claude has no Xcode;
+  Codex runs them). Stub bodies are marked `STUB (red phase)`.
+- AC12's storage tests use `AppSettings.powerZoneContext(in:)` /
+  `setPowerZoneContext(_:in:)` with a throwaway `UserDefaults` suite. The
+  `AppSettings.powerZoneContext` property wraps them with `.standard`.
+- AC11 adds two cases the AC text doesn't list: a gap of exactly 5 s still
+  holds the watts (the limit is "more than 5 s"), and the best window is found
+  inside a longer ride whatever the input order.
