@@ -1,5 +1,5 @@
 # CaPowHr
-**Last Updated:** 2026-10-11
+**Last Updated:** 2026-12-08
 **Status:** active
 
 ### 🎯 Current Phase
@@ -7,6 +7,9 @@
 spec-driven, verify-don't-review workflow (specs, locked tests, verify hooks,
 independent reviewer) is being set up on `agent-workflow-setup`; the first real
 feature will trial `/spec` → `/build` → `/ship`.
+
+`feature/calorie-fix` passed all 41 unit tests and both AC21 simulator rides.
+The real-Watch confirmation ride (AC22) is pending.
 
 ### ✅ Just Completed
 - [x] Set up the agent workflow: CLAUDE.md, docs/ (PRD draft, ARCHITECTURE, decisions, specs), verify.sh, hooks, reviewer, /spec /build /ship /drift (PR open).

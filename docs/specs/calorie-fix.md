@@ -167,7 +167,7 @@ only) lets all of this be verified in the simulator.
 - [ ] 4. `CalorieSource.power`, default and copy (AC1–AC3)
 - [ ] 5. `WorkoutManager` / `HealthKitManager` wiring and DEBUG log (AC12–AC17, AC20)
 - [ ] 6. Virtual bike and scripted ride (AC18–AC19, AC23)
-- [ ] 7. Codex: `scripts/verify.sh`, then the AC21 simulator runs, with logs saved
+- [x] 7. Codex: `scripts/verify.sh`, then the AC21 simulator runs, with logs saved
       to `docs/diag/calorie-fix-sim.log`
 - [ ] 8. Owner: AC22 confirmation ride
 - [ ] 9. Docs: `decisions.md` (power owns cycling calories by default;
@@ -188,3 +188,8 @@ only) lets all of this be verified in the simulator.
 - AC23 (scripted ride) was added after the tests were locked, at the owner's
   request, so the simulator check needs no tapping. It's debug-only tooling with
   no unit tests; AC21 running unattended is its verification.
+- AC21 passed on CaPowHr Part A (watchOS 27.2). The 150 W rides saved 28.07 kcal
+  and 18.59 kcal. The simulator logged the first stop about 9 seconds after
+  its scheduled time and the second pause lasted about 31.5 seconds. Both saved
+  values were in range. At pause, the app flushed the preceding interval and
+  then wrote no energy until after resume.
