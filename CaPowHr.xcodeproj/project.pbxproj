@@ -625,7 +625,7 @@
 				INFOPLIST_FILE = "CaPowHr Watch App/Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = CaPowHr;
 				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "CaPowHr uses Bluetooth to connect to indoor bikes, treadmills, rowers, and cycling power and cadence sensors for accurate workout tracking.";
-				INFOPLIST_KEY_NSHealthShareUsageDescription = "CaPowHr reads your heart rate during indoor workouts so it can be shown to you and saved with your workout.";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "CaPowHr reads your heart rate, energy and cycling power during indoor workouts to show them, your training zones and your calories.";
 				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "CaPowHr saves your indoor workouts, with heart rate, power, cadence, distance, and calories.";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				INFOPLIST_KEY_WKBackgroundModes = "workout-processing";
@@ -669,7 +669,7 @@
 				INFOPLIST_FILE = "CaPowHr Watch App/Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = CaPowHr;
 				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "CaPowHr uses Bluetooth to connect to indoor bikes, treadmills, rowers, and cycling power and cadence sensors for accurate workout tracking.";
-				INFOPLIST_KEY_NSHealthShareUsageDescription = "CaPowHr reads your heart rate during indoor workouts so it can be shown to you and saved with your workout.";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "CaPowHr reads your heart rate, energy and cycling power during indoor workouts to show them, your training zones and your calories.";
 				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "CaPowHr saves your indoor workouts, with heart rate, power, cadence, distance, and calories.";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				INFOPLIST_KEY_WKBackgroundModes = "workout-processing";

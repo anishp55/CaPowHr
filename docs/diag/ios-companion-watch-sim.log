@@ -1,0 +1,84 @@
+Filtering the log data using "subsystem == "capowhr""
+Timestamp               Ty Process[PID:TID]
+2026-12-08 09:58:41.251 Df CaPowHr Watch App[47133:a9464] [capowhr:energy] scripted ride: ride=60.000000s pauseAt=0.000000s pause=0.000000s stopAt=60.000000s
+2026-12-08 09:58:46.365 Df CaPowHr Watch App[47133:a9464] [capowhr:energy] scripted ride: start
+2026-12-08 09:58:46.383 Df CaPowHr Watch App[47133:a9464] [capowhr:zones] power zone status: ftpPending
+2026-12-08 09:58:46.519 Df CaPowHr Watch App[47133:a9464] [capowhr:energy] virtual bike on: watts=150.000000 cadence=85.000000 speedMps=8.000000
+2026-12-08 09:58:46.522 Df CaPowHr Watch App[47133:a9482] [capowhr:companion] mirroring started
+2026-12-08 09:58:47.522 Df CaPowHr Watch App[47133:a9464] [capowhr:energy] power took ownership: appleCollectedKcal=0.000000
+2026-12-08 09:58:47.525 E  CaPowHr Watch App[47133:a9529] [capowhr:companion] send failed: Remote device is unreachable
+2026-12-08 09:58:48.529 E  CaPowHr Watch App[47133:a9482] [capowhr:companion] send failed: Remote device is unreachable
+2026-12-08 09:58:49.528 E  CaPowHr Watch App[47133:a9529] [capowhr:companion] send failed: Remote device is unreachable
+2026-12-08 09:58:50.529 E  CaPowHr Watch App[47133:a9480] [capowhr:companion] send failed: Remote device is unreachable
+2026-12-08 09:58:51.529 E  CaPowHr Watch App[47133:a9528] [capowhr:companion] send failed: Remote device is unreachable
+2026-12-08 09:58:52.529 E  CaPowHr Watch App[47133:a9528] [capowhr:companion] send failed: Remote device is unreachable
+2026-12-08 09:58:53.520 Df CaPowHr Watch App[47133:a9464] [capowhr:energy] power energy write: kcal=0.896045 seconds=5.997525 totalKcal=0.896045
+2026-12-08 09:58:53.528 E  CaPowHr Watch App[47133:a9528] [capowhr:companion] send failed: Remote device is unreachable
+2026-12-08 09:58:54.532 E  CaPowHr Watch App[47133:a947f] [capowhr:companion] send failed: Remote device is unreachable
+2026-12-08 09:58:55.531 E  CaPowHr Watch App[47133:a947f] [capowhr:companion] send failed: Remote device is unreachable
+2026-12-08 09:58:56.525 E  CaPowHr Watch App[47133:a947f] [capowhr:companion] send failed: Remote device is unreachable
+2026-12-08 09:58:57.522 E  CaPowHr Watch App[47133:a947f] [capowhr:companion] send failed: Remote device is unreachable
+2026-12-08 09:58:58.529 E  CaPowHr Watch App[47133:a947f] [capowhr:companion] send failed: Remote device is unreachable
+2026-12-08 09:58:59.520 Df CaPowHr Watch App[47133:a9464] [capowhr:energy] power energy write: kcal=0.896435 seconds=6.000140 totalKcal=1.792480
+2026-12-08 09:58:59.532 E  CaPowHr Watch App[47133:a9482] [capowhr:companion] send failed: Remote device is unreachable
+2026-12-08 09:59:00.530 E  CaPowHr Watch App[47133:a947f] [capowhr:companion] send failed: Remote device is unreachable
+2026-12-08 09:59:01.529 E  CaPowHr Watch App[47133:a947f] [capowhr:companion] send failed: Remote device is unreachable
+2026-12-08 09:59:02.530 E  CaPowHr Watch App[47133:a9482] [capowhr:companion] send failed: Remote device is unreachable
+2026-12-08 09:59:03.528 E  CaPowHr Watch App[47133:a9482] [capowhr:companion] send failed: Remote device is unreachable
+2026-12-08 09:59:04.528 E  CaPowHr Watch App[47133:a9528] [capowhr:companion] send failed: Remote device is unreachable
+2026-12-08 09:59:05.520 Df CaPowHr Watch App[47133:a9464] [capowhr:energy] power energy write: kcal=0.896465 seconds=6.000338 totalKcal=2.688945
+2026-12-08 09:59:05.530 E  CaPowHr Watch App[47133:a9528] [capowhr:companion] send failed: Remote device is unreachable
+2026-12-08 09:59:06.522 E  CaPowHr Watch App[47133:a9528] [capowhr:companion] send failed: Remote device is unreachable
+2026-12-08 09:59:07.530 E  CaPowHr Watch App[47133:a9528] [capowhr:companion] send failed: Remote device is unreachable
+2026-12-08 09:59:08.530 E  CaPowHr Watch App[47133:a9528] [capowhr:companion] send failed: Remote device is unreachable
+2026-12-08 09:59:09.523 E  CaPowHr Watch App[47133:a9528] [capowhr:companion] send failed: Remote device is unreachable
+2026-12-08 09:59:10.523 E  CaPowHr Watch App[47133:a947a] [capowhr:companion] send failed: Remote device is unreachable
+2026-12-08 09:59:11.520 Df CaPowHr Watch App[47133:a9464] [capowhr:energy] power energy write: kcal=0.896388 seconds=5.999826 totalKcal=3.585333
+2026-12-08 09:59:11.530 E  CaPowHr Watch App[47133:a9528] [capowhr:companion] send failed: Remote device is unreachable
+2026-12-08 09:59:12.529 E  CaPowHr Watch App[47133:a952a] [capowhr:companion] send failed: Remote device is unreachable
+2026-12-08 09:59:13.529 E  CaPowHr Watch App[47133:a947a] [capowhr:companion] send failed: Remote device is unreachable
+2026-12-08 09:59:14.529 E  CaPowHr Watch App[47133:a952a] [capowhr:companion] send failed: Remote device is unreachable
+2026-12-08 09:59:15.530 E  CaPowHr Watch App[47133:a947a] [capowhr:companion] send failed: Remote device is unreachable
+2026-12-08 09:59:16.523 E  CaPowHr Watch App[47133:a952a] [capowhr:companion] send failed: Remote device is unreachable
+2026-12-08 09:59:17.521 Df CaPowHr Watch App[47133:a9464] [capowhr:energy] power energy write: kcal=0.896452 seconds=6.000254 totalKcal=4.481785
+2026-12-08 09:59:17.532 E  CaPowHr Watch App[47133:a947a] [capowhr:companion] send failed: Remote device is unreachable
+2026-12-08 09:59:18.531 E  CaPowHr Watch App[47133:a952a] [capowhr:companion] send failed: Remote device is unreachable
+2026-12-08 09:59:19.528 E  CaPowHr Watch App[47133:a952a] [capowhr:companion] send failed: Remote device is unreachable
+2026-12-08 09:59:20.523 E  CaPowHr Watch App[47133:a952a] [capowhr:companion] send failed: Remote device is unreachable
+2026-12-08 09:59:21.530 E  CaPowHr Watch App[47133:a952a] [capowhr:companion] send failed: Remote device is unreachable
+2026-12-08 09:59:22.530 E  CaPowHr Watch App[47133:a952a] [capowhr:companion] send failed: Remote device is unreachable
+2026-12-08 09:59:23.521 Df CaPowHr Watch App[47133:a9464] [capowhr:energy] power energy write: kcal=0.896414 seconds=5.999995 totalKcal=5.378199
+2026-12-08 09:59:23.531 E  CaPowHr Watch App[47133:a9482] [capowhr:companion] send failed: Remote device is unreachable
+2026-12-08 09:59:24.523 E  CaPowHr Watch App[47133:a9482] [capowhr:companion] send failed: Remote device is unreachable
+2026-12-08 09:59:25.531 E  CaPowHr Watch App[47133:a947a] [capowhr:companion] send failed: Remote device is unreachable
+2026-12-08 09:59:26.531 E  CaPowHr Watch App[47133:a947a] [capowhr:companion] send failed: Remote device is unreachable
+2026-12-08 09:59:27.529 E  CaPowHr Watch App[47133:a9482] [capowhr:companion] send failed: Remote device is unreachable
+2026-12-08 09:59:28.523 E  CaPowHr Watch App[47133:a952a] [capowhr:companion] send failed: Remote device is unreachable
+2026-12-08 09:59:29.521 Df CaPowHr Watch App[47133:a9464] [capowhr:energy] power energy write: kcal=0.896414 seconds=5.999999 totalKcal=6.274613
+2026-12-08 09:59:29.531 E  CaPowHr Watch App[47133:a9482] [capowhr:companion] send failed: Remote device is unreachable
+2026-12-08 09:59:30.526 E  CaPowHr Watch App[47133:a952a] [capowhr:companion] send failed: Remote device is unreachable
+2026-12-08 09:59:31.529 E  CaPowHr Watch App[47133:a952a] [capowhr:companion] send failed: Remote device is unreachable
+2026-12-08 09:59:32.529 E  CaPowHr Watch App[47133:a952a] [capowhr:companion] send failed: Remote device is unreachable
+2026-12-08 09:59:33.530 E  CaPowHr Watch App[47133:a947a] [capowhr:companion] send failed: Remote device is unreachable
+2026-12-08 09:59:34.529 E  CaPowHr Watch App[47133:a990b] [capowhr:companion] send failed: Remote device is unreachable
+2026-12-08 09:59:35.520 Df CaPowHr Watch App[47133:a9464] [capowhr:energy] power energy write: kcal=0.896395 seconds=5.999871 totalKcal=7.171008
+2026-12-08 09:59:35.530 E  CaPowHr Watch App[47133:a947a] [capowhr:companion] send failed: Remote device is unreachable
+2026-12-08 09:59:36.529 E  CaPowHr Watch App[47133:a947a] [capowhr:companion] send failed: Remote device is unreachable
+2026-12-08 09:59:37.529 E  CaPowHr Watch App[47133:a990b] [capowhr:companion] send failed: Remote device is unreachable
+2026-12-08 09:59:38.522 E  CaPowHr Watch App[47133:a947a] [capowhr:companion] send failed: Remote device is unreachable
+2026-12-08 09:59:39.529 E  CaPowHr Watch App[47133:a947a] [capowhr:companion] send failed: Remote device is unreachable
+2026-12-08 09:59:40.528 E  CaPowHr Watch App[47133:a947a] [capowhr:companion] send failed: Remote device is unreachable
+2026-12-08 09:59:41.520 Df CaPowHr Watch App[47133:a9464] [capowhr:energy] power energy write: kcal=0.896316 seconds=5.999343 totalKcal=8.067324
+2026-12-08 09:59:41.524 E  CaPowHr Watch App[47133:a947a] [capowhr:companion] send failed: Remote device is unreachable
+2026-12-08 09:59:42.528 E  CaPowHr Watch App[47133:a9482] [capowhr:companion] send failed: Remote device is unreachable
+2026-12-08 09:59:43.529 E  CaPowHr Watch App[47133:a990b] [capowhr:companion] send failed: Remote device is unreachable
+2026-12-08 09:59:44.531 E  CaPowHr Watch App[47133:a990b] [capowhr:companion] send failed: Remote device is unreachable
+2026-12-08 09:59:45.532 E  CaPowHr Watch App[47133:a990b] [capowhr:companion] send failed: Remote device is unreachable
+2026-12-08 09:59:46.520 Df CaPowHr Watch App[47133:a9464] [capowhr:energy] power energy write: kcal=0.747119 seconds=5.000716 totalKcal=8.814443
+2026-12-08 09:59:46.530 E  CaPowHr Watch App[47133:a9482] [capowhr:companion] send failed: Remote device is unreachable
+2026-12-08 09:59:47.528 E  CaPowHr Watch App[47133:a9482] [capowhr:companion] send failed: Remote device is unreachable
+2026-12-08 09:59:48.522 E  CaPowHr Watch App[47133:a990b] [capowhr:companion] send failed: Remote device is unreachable
+2026-12-08 09:59:49.399 Df CaPowHr Watch App[47133:a9464] [capowhr:energy] scripted ride: stop, save=true
+2026-12-08 09:59:49.399 Df CaPowHr Watch App[47133:a9464] [capowhr:energy] power energy final: kcal=0.430130 seconds=2.879001 totalKcal=9.244573
+2026-12-08 09:59:49.455 Df CaPowHr Watch App[47133:a947a] [capowhr:energy] finishWorkout: saved=true activeEnergyKcal=9.244573
+
