@@ -11,6 +11,8 @@ import Foundation
 
 struct PowerZoneContext: Codable, Equatable {
     static let currentVersion = 1
+    /// Key of the encoded context in the WatchConnectivity application context.
+    static let applicationContextKey = "powerZoneContext"
 
     var v: Int = PowerZoneContext.currentVersion
     /// Health has preferred cycling power zones (the system applies them).

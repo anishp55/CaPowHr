@@ -7,7 +7,10 @@ import SwiftUI
 
 @main
 struct CaPowHr_Watch_AppApp: App {
-    @StateObject private var workoutManager = WorkoutManager()
+    // The delegate owns the WorkoutManager so a start request from the iPhone
+    // (ios-companion AC20) reaches it even before any view appears.
+    @WKApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
+    private var workoutManager: WorkoutManager { appDelegate.workoutManager }
 
     var body: some Scene {
         WindowGroup {

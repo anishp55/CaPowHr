@@ -14,7 +14,7 @@ Product: `docs/PRD.md`. How the loop works: `docs/WORKFLOW.md`.
 - New clone/worktree: `scripts/setup.sh` (installs `.githooks/`).
 
 ## Architecture boundaries (details: `docs/ARCHITECTURE.md`)
-- Use existing frameworks only (SwiftUI, HealthKit, CoreBluetooth, WidgetKit, AuthenticationServices). **Ask before adding any dependency.**
+- Use existing frameworks only (SwiftUI, HealthKit, CoreBluetooth, WidgetKit, AuthenticationServices, WatchConnectivity for the iPhone companion). **Ask before adding any dependency.**
 - `WorkoutManager` is the single coordinator; views don't talk to `BluetoothManager`/`HealthKitManager` directly.
 - BLE byte parsing stays in pure `*SensorParser` / `BLEDataReader` types with unit tests.
 - Put new testable logic in pure types (like `EnergyOwnership`, `DistanceEstimator`), not in views or managers.

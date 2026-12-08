@@ -281,7 +281,7 @@ anything.
 - [x] 3. `LiveRideSnapshot` + `CompanionFormatter` (AC1–AC3, AC8).
 - [x] 4. `CompanionRideState` (AC4–AC7).
 - [x] 5. `PowerZonePlan`, `BestTwentyMinutePower`, `PowerZoneContext` + `AppSettings.powerZoneContext` (AC9–AC12).
-- [ ] 6. Watch: start from configuration (AC19 done; AC20 wiring pending).
+- [ ] 6. Watch: start from configuration (AC19 done; AC20 written, awaiting Codex).
 - [ ] 7. Watch: receive and store the zone context, custom zones, zone updates, Cycling Power read (AC13–AC16).
 - [ ] 8. Watch: mirroring and 1 Hz send (AC17, AC18).
 - [ ] 9. iOS: Health permissions, FTP and context publishing (AC13, AC16).
@@ -319,6 +319,21 @@ anything.
   "73 passed": one result line was split by an interleaved xcodebuild line
   (the same as in the red run), so the counter missed it. The pass/fail
   result comes from the exit code and is right; only the count is off.
+- Watch wiring (tasks 6–8, written before any build): `AppDelegate`
+  (`WKApplicationDelegate`) now owns `WorkoutManager` instead of the app's
+  `@StateObject`, so a start request from the phone reaches it even when no
+  view has appeared yet. It also starts `ZoneContextReceiver`.
+- Apple's zone how-to article reads `newZoneDuration` / `group` on
+  `HKLiveWorkoutZoneUpdate`, but the symbol reference lists
+  `currentZoneDuration` / `zoneGroup` (both optional). The code follows the
+  symbol reference. `HKWorkoutZone.index` is zero-based, so the watch adds 1.
+- Snapshot rules not spelled out in the ACs: power, cadence and speed are nil
+  when their sensor has never reported or has been stale for 5 s. Heart rate
+  is nil at 0 bpm. Cadence for Row is stroke rate; speed for Row is nil. The
+  power zone is sent only when the status is `system` or `custom`. Power-zone
+  status is `unavailable` for anything but cycling.
+- `CLAUDE.md`'s framework list now includes WatchConnectivity (approved with
+  this spec's design).
 - AC11 adds two cases the AC text doesn't list: a gap of exactly 5 s still
   holds the watts (the limit is "more than 5 s"), and the best window is found
   inside a longer ride whatever the input order.

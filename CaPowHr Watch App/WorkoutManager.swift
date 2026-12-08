@@ -76,6 +76,12 @@ class WorkoutManager: NSObject, ObservableObject {
     
     // MARK: - Current Workout Type
     @Published var currentWorkoutType: WorkoutType = .indoorCycle
+
+    // MARK: - Zones (ios-companion AC14, AC15)
+    @Published var heartRateZone: ZoneReading?
+    @Published var powerZone: ZoneReading?
+    /// Where this ride's power zones come from; set when the workout starts.
+    private(set) var powerZoneStatus: PowerZonePlan.Status = .unavailable
     
     // MARK: - Health Services
     private let hkManager = HealthKitManager()
@@ -122,10 +128,11 @@ class WorkoutManager: NSObject, ObservableObject {
     /// notifying (e.g. the rider stops pedaling and crank events cease).
     /// Zero them when no update arrives within this window.
     private static let staleMetricTimeout: TimeInterval = 5
-    private var lastPowerUpdateAt: Date?
-    private var lastCadenceUpdateAt: Date?
-    private var lastSpeedUpdateAt: Date?
-    private var lastStrokeUpdateAt: Date?
+    // Read by the companion snapshot: nil means "no current reading".
+    private(set) var lastPowerUpdateAt: Date?
+    private(set) var lastCadenceUpdateAt: Date?
+    private(set) var lastSpeedUpdateAt: Date?
+    private(set) var lastStrokeUpdateAt: Date?
     
     // MARK: - Heart Rate Source Preference
     private var heartRateSource: HeartRateSource {
@@ -176,8 +183,19 @@ class WorkoutManager: NSObject, ObservableObject {
         }
 
         let configuration = hkManager.configuration(for: type)
-        
-        hkManager.beginWorkout(configuration: configuration) { [weak self] success, error in
+
+        // Power zones from the iPhone's last context (ios-companion AC9, AC14).
+        let zoneStatus = Self.powerZoneStatus(for: type)
+        powerZoneStatus = zoneStatus
+        var customBoundaries: [Double]?
+        if case .custom(let ftpWatts) = zoneStatus {
+            customBoundaries = PowerZonePlan.boundaries(ftpWatts: ftpWatts)
+        }
+        #if DEBUG
+        CompanionDebugLog.zones.notice("power zone status: \(String(describing: zoneStatus), privacy: .public)")
+        #endif
+
+        hkManager.beginWorkout(configuration: configuration, customPowerZoneBoundaries: customBoundaries) { [weak self] success, error in
             if let error = error {
                 print("Error beginning workout collection: \(error.localizedDescription)")
                 // Fallback to display-only mode after user dismisses alert
@@ -199,8 +217,10 @@ class WorkoutManager: NSObject, ObservableObject {
                         guard let self else { return }
                         self.workoutDuration = seconds
                         self.zeroStaleMetrics()
+                        self.sendCompanionSnapshot()
                     }
                     self.workoutTimer.start()
+                    self.hkManager.startMirroring()
                     #if DEBUG
                     self.startVirtualBikeIfConfigured()
                     #endif
@@ -284,6 +304,13 @@ class WorkoutManager: NSObject, ObservableObject {
     
     private var pendingSaveAfterEnd: Bool = false
 
+    /// Sends the live snapshot to the mirrored iPhone session, if any
+    /// (ios-companion AC18). Never affects recording.
+    func sendCompanionSnapshot() {
+        guard hkManager.isMirroring else { return }
+        hkManager.sendToCompanion(makeCompanionSnapshot().encoded())
+    }
+
     func pauseWorkout() {
         guard isWorkoutActive, !isWorkoutPaused else { return }
         isWorkoutPaused = true
@@ -295,6 +322,7 @@ class WorkoutManager: NSObject, ObservableObject {
             powerEnergy.rebaseline()
             hkManager.pauseWorkout()
         }
+        sendCompanionSnapshot()
     }
 
     func resumeWorkout() {
@@ -313,6 +341,7 @@ class WorkoutManager: NSObject, ObservableObject {
         lastDistanceUpdateTime = nil
         distanceEstimator.reset()
         cscDistanceEstimator.rebaseline()
+        sendCompanionSnapshot()
     }
 
     func recordLap() {
@@ -426,6 +455,9 @@ class WorkoutManager: NSObject, ObservableObject {
         lastCadenceUpdateAt = nil
         lastSpeedUpdateAt = nil
         lastStrokeUpdateAt = nil
+        heartRateZone = nil
+        powerZone = nil
+        powerZoneStatus = .unavailable
     }
 
     /// Called from the 1 Hz workout tick: zero instantaneous metrics whose
@@ -1094,6 +1126,13 @@ extension WorkoutManager: HealthKitManagerDelegate {
         appleCollectedEnergyKcal = kcal
         guard energyOwnership.source == .appleEstimate else { return }
         activeEnergyKcal = kcal
+    }
+
+    func hkDidUpdateZone(_ reading: ZoneReading, kind: WorkoutZoneKind) {
+        switch kind {
+        case .heartRate: heartRateZone = reading
+        case .cyclingPower: powerZone = reading
+        }
     }
 
     func hkWorkoutSessionDidFail(_ message: String) {
