@@ -96,13 +96,17 @@ enum AppSettings {
     }
 
     static func powerZoneContext(in defaults: UserDefaults) -> PowerZoneContext? {
-        // STUB (red phase): implemented in plan task 5.
-        nil
+        guard let data = defaults.data(forKey: powerZoneContextKey) else { return nil }
+        return PowerZoneContext.decode(data)
     }
 
     /// Stores the context as JSON under `powerZoneContextKey`; nil removes it.
     static func setPowerZoneContext(_ context: PowerZoneContext?, in defaults: UserDefaults) {
-        // STUB (red phase): implemented in plan task 5.
+        if let context {
+            defaults.set(context.encoded(), forKey: powerZoneContextKey)
+        } else {
+            defaults.removeObject(forKey: powerZoneContextKey)
+        }
     }
 
     static var distanceUnit: DistanceUnit {

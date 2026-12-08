@@ -12,7 +12,13 @@ extension WorkoutType {
     /// Indoor cycling, running, walking and rowing map to the four workout
     /// types; anything else (including outdoor) is nil.
     init?(workoutConfiguration: HKWorkoutConfiguration) {
-        // STUB (red phase): implemented in plan task 6.
-        return nil
+        guard workoutConfiguration.locationType == .indoor else { return nil }
+        switch workoutConfiguration.activityType {
+        case .cycling: self = .indoorCycle
+        case .running: self = .indoorRun
+        case .walking: self = .indoorWalk
+        case .rowing: self = .indoorRow
+        default: return nil
+        }
     }
 }

@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # verify.sh — the single source of truth for "does this tree work?"
 #
-# Steps: build (= typecheck), lint, unit tests, and optionally UI tests.
+# Steps: build (= typecheck), iOS companion build, lint, unit tests, and
+# optionally UI tests.
 # Exits non-zero if any step fails. Full output, a timestamp and the commit
 # hash go to .claude/last-verify.log; the summary block at the end of that
 # log is the evidence pasted into PRs.
@@ -13,6 +14,7 @@
 #
 # Env:
 #   VERIFY_DEST   xcodebuild -destination override, e.g. "id=<simulator udid>"
+#   VERIFY_IOS_DEST  same, for the iOS companion build (an iPhone simulator)
 #   VERIFY_UI=1   also run the UI test target (slow: ~2 min)
 
 set -uo pipefail
@@ -24,6 +26,7 @@ LOG="$ROOT/.claude/last-verify.log"
 STATE_DIR="$ROOT/.claude/.verify-state"
 PROJECT="CaPowHr.xcodeproj"
 SCHEME="CaPowHr Watch App"
+IOS_SCHEME="CaPowHr"
 UNIT_TARGET="CaPowHr Watch AppTests"
 UI_TARGET="CaPowHr Watch AppUITests"
 DERIVED="$ROOT/build/DerivedData-verify"
@@ -69,6 +72,28 @@ resolve_destination() {
     echo "id=$udid"
 }
 
+# Same for the iOS companion: newest iOS runtime's first iPhone, by UDID.
+resolve_ios_destination() {
+    if [[ -n "${VERIFY_IOS_DEST:-}" ]]; then
+        echo "$VERIFY_IOS_DEST"
+        return
+    fi
+    local udid
+    udid="$(xcrun simctl list devices available -j | jq -r '
+        .devices
+        | to_entries
+        | map(select(.key | test("iOS")))
+        | sort_by(.key | capture("iOS-(?<maj>[0-9]+)-(?<min>[0-9]+)") | [(.maj|tonumber), (.min|tonumber)])
+        | last.value
+        | map(select(.name | test("iPhone")))
+        | first.udid // empty')"
+    if [[ -z "$udid" ]]; then
+        echo "ERROR: no available iPhone simulator; set VERIFY_IOS_DEST" >&2
+        exit 2
+    fi
+    echo "id=$udid"
+}
+
 mkdir -p "$(dirname "$LOG")" "$STATE_DIR"
 : > "$LOG"
 
@@ -79,11 +104,13 @@ BRANCH="$(git rev-parse --abbrev-ref HEAD)"
 DIRTY=""
 [[ -n "$(git status --porcelain)" ]] && DIRTY=" + uncommitted changes"
 DEST="$(resolve_destination)" || exit 2
+IOS_DEST="$(resolve_ios_destination)" || exit 2
 FP="$(fingerprint)"
 
 log "=== verify.sh started $(date '+%Y-%m-%d %H:%M:%S %Z') ==="
 log "commit: $COMMIT ($BRANCH)$DIRTY"
 log "destination: $DEST"
+log "ios destination: $IOS_DEST"
 log ""
 
 FAILED=0
@@ -115,8 +142,17 @@ if run_step "build+typecheck" "${XCB[@]}" build-for-testing; then
 else
     BUILD_OK=0
 fi
+
+# 1b. iOS companion app (ios-companion spec). It counts as part of the build,
+# but a failure here doesn't stop the watch unit tests from running.
+if run_step "ios build" xcodebuild -project "$PROJECT" -scheme "$IOS_SCHEME" \
+        -destination "$IOS_DEST" -derivedDataPath "$DERIVED-ios" build; then
+    IOS_BUILD_OK=1
+else
+    IOS_BUILD_OK=0
+fi
 # Read by the Stop hook during the red phase, when only a broken build blocks.
-echo "$([[ $BUILD_OK -eq 1 ]] && echo PASS || echo FAIL)" > "$STATE_DIR/last-build-status"
+echo "$([[ $BUILD_OK -eq 1 && $IOS_BUILD_OK -eq 1 ]] && echo PASS || echo FAIL)" > "$STATE_DIR/last-build-status"
 
 # 2. Lint. No linter is configured in this repo yet (SwiftLint is not installed).
 if command -v swiftlint >/dev/null 2>&1 && [[ -f "$ROOT/.swiftlint.yml" ]]; then

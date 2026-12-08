@@ -46,13 +46,13 @@ struct LiveRideSnapshot: Codable, Equatable {
 
     /// JSON encoding of the snapshot.
     func encoded() -> Data {
-        // STUB (red phase): implemented in plan task 3.
-        Data()
+        (try? JSONEncoder().encode(self)) ?? Data()
     }
 
     /// Decodes a snapshot; nil for malformed data or any version other than 1.
     static func decode(_ data: Data) -> LiveRideSnapshot? {
-        // STUB (red phase): implemented in plan task 3.
-        nil
+        guard let snapshot = try? JSONDecoder().decode(LiveRideSnapshot.self, from: data),
+              snapshot.v == currentVersion else { return nil }
+        return snapshot
     }
 }

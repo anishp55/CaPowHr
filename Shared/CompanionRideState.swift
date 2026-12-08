@@ -22,28 +22,53 @@ struct CompanionRideState: Equatable {
     static let staleAfter: TimeInterval = 3
 
     private(set) var phase: Phase = .idle
+    /// When the last *applied* snapshot arrived (ignored ones don't count).
     private(set) var lastReceivedAt: Date?
+    private var lastAppliedSentAt: Date?
 
+    /// A new mirrored session: forget any previous ride.
     mutating func mirroringStarted(at date: Date) {
-        // STUB (red phase): implemented in plan task 4.
+        phase = .waiting
+        lastReceivedAt = nil
+        lastAppliedSentAt = nil
     }
 
+    /// Applies a snapshot unless it isn't newer than the last applied one
+    /// (AC7) or the ride has already ended.
     mutating func receive(_ snapshot: LiveRideSnapshot, at date: Date) {
-        // STUB (red phase): implemented in plan task 4.
+        if case .ended = phase { return }
+        if let last = lastAppliedSentAt, snapshot.sentAt <= last { return }
+        lastAppliedSentAt = snapshot.sentAt
+        lastReceivedAt = date
+        phase = .live(snapshot)
     }
 
     mutating func tick(now: Date) {
-        // STUB (red phase): implemented in plan task 4.
+        guard case .live(let snapshot) = phase, let lastReceivedAt else { return }
+        if now.timeIntervalSince(lastReceivedAt) > Self.staleAfter {
+            phase = .stale(snapshot)
+        }
     }
 
     /// The remote session ended or failed.
     mutating func sessionEnded() {
-        // STUB (red phase): implemented in plan task 4.
+        phase = .ended(lastSnapshot)
     }
 
     /// True only while a ride is in progress (`.waiting`, `.live`, `.stale`).
     var keepsScreenAwake: Bool {
-        // STUB (red phase): implemented in plan task 4.
-        false
+        switch phase {
+        case .waiting, .live, .stale: return true
+        case .idle, .ended: return false
+        }
+    }
+
+    /// The most recent snapshot shown, if any.
+    var lastSnapshot: LiveRideSnapshot? {
+        switch phase {
+        case .live(let snapshot), .stale(let snapshot): return snapshot
+        case .ended(let snapshot): return snapshot
+        case .idle, .waiting: return nil
+        }
     }
 }

@@ -20,13 +20,13 @@ struct PowerZoneContext: Codable, Equatable {
     var computedAt: Date
 
     func encoded() -> Data {
-        // STUB (red phase): implemented in plan task 5.
-        Data()
+        (try? JSONEncoder().encode(self)) ?? Data()
     }
 
     /// nil for malformed data or any version other than 1.
     static func decode(_ data: Data) -> PowerZoneContext? {
-        // STUB (red phase): implemented in plan task 5.
-        nil
+        guard let context = try? JSONDecoder().decode(PowerZoneContext.self, from: data),
+              context.v == currentVersion else { return nil }
+        return context
     }
 }

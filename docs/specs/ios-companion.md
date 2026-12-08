@@ -278,10 +278,10 @@ anything.
       capability, Health usage strings, deployment target, `Shared/`
       membership, watch app embedded); add the iOS build to
       `scripts/verify.sh`. Report every changed file with its diff.
-- [ ] 3. `LiveRideSnapshot` + `CompanionFormatter` (AC1–AC3, AC8).
-- [ ] 4. `CompanionRideState` (AC4–AC7).
-- [ ] 5. `PowerZonePlan`, `BestTwentyMinutePower`, `PowerZoneContext` + `AppSettings.powerZoneContext` (AC9–AC12).
-- [ ] 6. Watch: start from configuration (AC19, AC20).
+- [x] 3. `LiveRideSnapshot` + `CompanionFormatter` (AC1–AC3, AC8).
+- [x] 4. `CompanionRideState` (AC4–AC7).
+- [x] 5. `PowerZonePlan`, `BestTwentyMinutePower`, `PowerZoneContext` + `AppSettings.powerZoneContext` (AC9–AC12).
+- [ ] 6. Watch: start from configuration (AC19 done; AC20 wiring pending).
 - [ ] 7. Watch: receive and store the zone context, custom zones, zone updates, Cycling Power read (AC13–AC16).
 - [ ] 8. Watch: mirroring and 1 Hz send (AC17, AC18).
 - [ ] 9. iOS: Health permissions, FTP and context publishing (AC13, AC16).
@@ -307,6 +307,10 @@ anything.
   Swift in that build (it only copies and signs), so `Shared/` hasn't been
   built for iOS yet. Plan task 2 must add the iOS target's sources and an iOS
   build to `verify.sh`.
+- `CLAUDE.md`'s iOS-target boundary was updated with plan task 2 instead of
+  waiting for task 15, so Codex and Claude follow the new rule from the start.
+  Task 2 also adds a placeholder iOS `@main`, and the iOS build step in
+  `verify.sh` doesn't block the watch unit tests when it fails.
 - AC11 adds two cases the AC text doesn't list: a gap of exactly 5 s still
   holds the watts (the limit is "more than 5 s"), and the best window is found
   inside a longer ride whatever the input order.

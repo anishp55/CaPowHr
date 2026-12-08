@@ -19,7 +19,7 @@ Product: `docs/PRD.md`. How the loop works: `docs/WORKFLOW.md`.
 - BLE byte parsing stays in pure `*SensorParser` / `BLEDataReader` types with unit tests.
 - Put new testable logic in pure types (like `EnergyOwnership`, `DistanceEstimator`), not in views or managers.
 - Folder-synced Xcode groups: add files on disk; don't hand-edit `project.pbxproj`.
-- Watch-only app. The `CaPowHr` iOS target is an empty App Store container; don't add code to it.
+- The watch is the recorder and BLE hub. The `CaPowHr` iOS target is the companion (live ride display, start from phone, Health reads for zones; `docs/specs/ios-companion.md`); iOS-only code goes in `CaPowHr/`, code both use goes in `Shared/`.
 
 ## Change rules
 - **Quick Path** (typo, one-line fix, copy change, obvious bug, no risk path): implement → `scripts/verify.sh` → commit.

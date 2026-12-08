@@ -27,14 +27,18 @@ enum PowerZonePlan {
     static let boundaryFractions: [Double] = [0.55, 0.75, 0.90, 1.05, 1.20, 1.50]
 
     static func status(context: PowerZoneContext?, zonesAvailable: Bool) -> Status {
-        // STUB (red phase): implemented in plan task 5.
-        .ftpPending
+        guard zonesAvailable else { return .unavailable }
+        guard let context else { return .ftpPending }
+        if context.hasPreferredPowerZones { return .system }
+        if let ftp = context.ftpWatts, ftp.isFinite, ftp >= minimumFTPWatts {
+            return .custom(ftpWatts: ftp)
+        }
+        return .ftpPending
     }
 
     /// Zone boundaries in whole watts, ascending (6 boundaries = 7 zones).
     static func boundaries(ftpWatts: Double) -> [Double] {
-        // STUB (red phase): implemented in plan task 5.
-        []
+        boundaryFractions.map { ($0 * ftpWatts).rounded() }
     }
 }
 
