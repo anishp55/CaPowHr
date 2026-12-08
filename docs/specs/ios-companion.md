@@ -364,6 +364,30 @@ anything.
   works with no phone (AC28), and
   `WKCompanionAppBundleIdentifier = com.anishp55.CaPowHr`. This reverses the
   watch-only packaging from 2026-09-03; record it in `decisions.md` (task 15).
+- Simulator runs after the pairing fix (commit 12c0723, logs and PNGs in
+  `docs/diag/`):
+  - **demo (AC25): passed.** The screens show 215 W / Z3, 142 bpm / Z2, the
+    Paused banner, and "Ride ended" with Done.
+  - **Zone context (AC13 phone→watch, AC30): passed.** The phone sent FTP 200,
+    the watch stored it, and the watch set custom zones
+    `[110, 150, 180, 210, 240, 300]` before collection (AC14).
+  - **Start from phone (AC20, AC22, AC29): passed.** `startWatchApp`
+    succeeded and the watch logged `start request: indoorCycle`. The ride ran
+    and saved through the scripted stop.
+  - **Mirroring (AC26): can't be tested in the simulator.** The watch's
+    `startMirroringToCompanionDevice` succeeds, but every send fails with
+    "Remote device is unreachable" and the phone's
+    `workoutSessionMirroringStartHandler` never fires. Apple's own mirroring
+    sample behaves the same on paired simulators (Apple Developer Forums
+    thread 765469; feedback FB12328242, FB14310200). AC27 (real devices)
+    carries the mirroring check.
+  - **ride timed out** because the watch sat on the Health Access prompt (no
+    one tapped it), so the scripted ride never started. The phone-start ride
+    saved `activeEnergyKcal=-1`, the same missing-read-permission sign as
+    calorie-fix AC24: an untouched prompt, not a code change.
+- Mirroring now starts only once the watch session reports `.running`.
+  Apple forum reports (thread 804276) say a request made earlier can fail on
+  real devices.
 - AC11 adds two cases the AC text doesn't list: a gap of exactly 5 s still
   holds the watts (the limit is "more than 5 s"), and the best window is found
   inside a longer ride whatever the input order.

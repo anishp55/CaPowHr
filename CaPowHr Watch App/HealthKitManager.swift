@@ -42,6 +42,8 @@ final class HealthKitManager: NSObject {
     private var heartRateQuery: HKAnchoredObjectQuery?
     /// True once the session is mirrored to the iPhone (ios-companion AC17).
     private(set) var isMirroring = false
+    /// Mirroring was asked for; it starts once the session is running.
+    private var wantsMirroring = false
 
     // MARK: - Write throttling (avoid spamming HealthKit at BLE notification rate)
     private var lastPowerWriteAt: Date?
@@ -196,7 +198,17 @@ final class HealthKitManager: NSObject {
     /// Mirrors the current session to the paired iPhone. Failure (or no phone)
     /// is logged and changes nothing else.
     func startMirroring() {
-        guard let session = workoutSession else { return }
+        wantsMirroring = true
+        if workoutSession?.state == .running {
+            beginMirroringIfWanted()
+        }
+        // Otherwise the session delegate starts it on the change to .running:
+        // mirroring requested before the session runs can fail on devices.
+    }
+
+    private func beginMirroringIfWanted() {
+        guard wantsMirroring, let session = workoutSession else { return }
+        wantsMirroring = false
         session.startMirroringToCompanionDevice { [weak self] success, error in
             DispatchQueue.main.async { self?.isMirroring = success }
             #if DEBUG
@@ -263,7 +275,10 @@ final class HealthKitManager: NSObject {
             self.workoutBuilder = nil
             self.workoutSession = nil
             self.liveDataSource = nil
-            DispatchQueue.main.async { self.isMirroring = false }
+            DispatchQueue.main.async {
+                self.isMirroring = false
+                self.wantsMirroring = false
+            }
         }
     }
 
@@ -273,6 +288,7 @@ final class HealthKitManager: NSObject {
         workoutSession = nil
         liveDataSource = nil
         isMirroring = false
+        wantsMirroring = false
     }
 
     // MARK: - Heart Rate
@@ -437,6 +453,9 @@ extension HealthKitManager: HKWorkoutSessionDelegate {
         date: Date
     ) {
         print("Workout session state: \(fromState.rawValue) -> \(toState.rawValue)")
+        if toState == .running {
+            DispatchQueue.main.async { self.beginMirroringIfWanted() }
+        }
     }
 
     func workoutSession(_ workoutSession: HKWorkoutSession, didDisconnectFromRemoteDeviceWithError error: Error?) {
