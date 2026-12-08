@@ -265,7 +265,7 @@ anything.
   `scripts/sim-companion.sh` (new).
 
 ## Plan
-- [ ] 1. Write failing tests for AC1–AC12 and AC19 in
+- [x] 1. Write failing tests for AC1–AC12 and AC19 in
       `CaPowHr Watch AppTests/IOSCompanionTests.swift`, with minimal stubs so
       they compile, and push them red (noted in Deviations). Codex runs them
       and pushes `docs/diag/ios-companion-red.log`. Claude checks the log
@@ -301,6 +301,12 @@ anything.
 - AC12's storage tests use `AppSettings.powerZoneContext(in:)` /
   `setPowerZoneContext(_:in:)` with a throwaway `UserDefaults` suite. The
   `AppSettings.powerZoneContext` property wraps them with `.standard`.
+- Red run (`docs/diag/ios-companion-red.log`, commit 6f459c3): build passed,
+  all 41 pre-existing tests passed, and `IOSCompanionTests` gave 26 failures
+  and 7 passes, exactly as predicted. The iOS `CaPowHr` target compiled no
+  Swift in that build (it only copies and signs), so `Shared/` hasn't been
+  built for iOS yet. Plan task 2 must add the iOS target's sources and an iOS
+  build to `verify.sh`.
 - AC11 adds two cases the AC text doesn't list: a gap of exactly 5 s still
   holds the watts (the limit is "more than 5 s"), and the best window is found
   inside a longer ride whatever the input order.
