@@ -1,0 +1,251 @@
+# iPhone companion: live ride display and start from phone
+
+**Status:** draft
+**Spec file:** `docs/specs/ios-companion.md`  ·  **Tests:** `CaPowHr Watch AppTests/IOSCompanionTests.swift`
+**Brief:** `docs/specs/ios-companion-brief.md` (decisions carried over unless noted)
+
+## Problem / goal
+On the bike, the owner can only see four metrics at a time on a small watch
+face, and there are no training zones. This adds an iPhone app, mounted on the
+handlebar, that shows the live ride in real time: power, heart rate, cadence,
+speed, distance, time and calories, plus the current **power zone** and **HR
+zone**. It can also start a ride on the watch. The watch stays the recorder
+and BLE hub. With no phone present, rides record exactly as they do today.
+
+Settings on the phone are a separate spec (`phone-settings`, below).
+
+## Acceptance criteria
+**Live snapshot message** (pure, `Shared/LiveRideSnapshot.swift`)
+1. AC1: `LiveRideSnapshot` is `Codable` with fields `v` (schema version, 1),
+   `sentAt`, `workoutType` (`WorkoutType` raw value), `distanceUnit` (raw
+   value), `isPaused`, `elapsedSeconds`, and optional `powerWatts`,
+   `heartRateBpm`, `cadenceRpm`, `speedMps`, `distanceMeters`, `activeKcal`,
+   `hrZone`, `powerZone` (`ZoneReading`: 1-based `index`, `count`), plus
+   `powerZoneStatus` (`system` / `custom` / `ftpPending` / `unavailable`).
+   It survives an encode/decode round-trip unchanged. A metric with no reading
+   is `nil`, not 0.
+2. AC2: `LiveRideSnapshot.decode(_:)` returns `nil` (it doesn't throw) for
+   malformed data or any `v` other than 1.
+3. AC3: A snapshot with every field set encodes to under 1 KB.
+
+**Phone display state** (pure, `Shared/CompanionRideState.swift`)
+4. AC4: The state starts as `.idle`. `mirroringStarted(at:)` moves it to
+   `.waiting`, and the first snapshot moves it to `.live(snapshot)`.
+5. AC5: `tick(now:)` changes `.live` to `.stale(last)` when more than 3 s have
+   passed since the last snapshot was received. The next snapshot returns it
+   to `.live`.
+6. AC6: The remote session ending or failing gives `.ended(last)`.
+   `keepsScreenAwake` is true only in `.waiting`, `.live` and `.stale`.
+7. AC7: A snapshot whose `sentAt` is not later than the last applied one is
+   ignored (out-of-order delivery).
+
+**Phone formatting** (pure, `Shared/CompanionFormatter.swift`)
+8. AC8: Power `"123 W"`, HR `"142 bpm"`, cadence `"85 rpm"`, speed in mph or
+   km/h to 1 decimal, distance in mi or km to 2 decimals (both following the
+   snapshot's `distanceUnit`), time `h:mm:ss` (`m:ss` under an hour), calories
+   as whole kcal. `nil` formats as `"--"`. Zones format as `"Z3"`; power zone
+   status `ftpPending` formats as `"FTP pending"`.
+
+**Power zones** (pure, `Shared/PowerZonePlan.swift`, `Shared/BestTwentyMinutePower.swift`, `Shared/PowerZoneContext.swift`)
+
+The phone reads Health and works out the FTP. The watch applies the zones and
+reports the live zone, so the zone shown is the zone Health saves.
+
+9. AC9: `PowerZonePlan.status(context:zonesAvailable:)` returns
+   `unavailable` if zones aren't available (below watchOS 27). Otherwise it
+   returns `system` if the context says Health has preferred cycling power
+   zones, `custom(ftp)` if its FTP is at least 50 W, and `ftpPending` in every
+   other case, including when the watch has never received a context.
+10. AC10: Custom boundaries for FTP *F* are 55/75/90/105/120/150 % of *F*,
+    rounded to whole watts: 7 zones, strictly ascending, within HealthKit's
+    3–9 zone limit.
+11. AC11: `BestTwentyMinutePower.best(samples:)` returns the highest
+    time-weighted mean power over any 20-minute window. Watts hold until the
+    next sample, and a gap of more than 5 s counts as 0 W. It returns `nil`
+    when the samples cover less than 20 minutes. Cases: constant 200 W for
+    25 min → 200; 19 min → nil; 25 min at 200 W with a 60 s dropout in the
+    middle → less than 200. FTP = 0.95 × best.
+12. AC12: `PowerZoneContext` (`v` 1, `hasPreferredPowerZones`, optional
+    `ftpWatts`, `computedAt`) survives an encode/decode round-trip unchanged,
+    and decoding returns `nil` for malformed data or any other `v`. On the
+    watch, `AppSettings.powerZoneContext` stores it as JSON in `UserDefaults`
+    key `powerZoneContext`. If the key is absent or doesn't decode, it reads
+    as `nil`. No other stored value changes.
+
+**Watch wiring** (`WorkoutManager`, `HealthKitManager`, app delegate)
+13. AC13: **Phone:** at launch, each time the app becomes active, and after a
+    mirrored ride ends, the phone builds a `PowerZoneContext`. It records
+    whether Health has preferred cycling power zones
+    (`preferredWorkoutZoneConfiguration(for:)`), and an FTP: Health's
+    `cyclingFunctionalThresholdPower` if there is one, otherwise 0.95 × the
+    AC11 best from cycling-power samples in cycling workouts from the last 90
+    days. It sends the context with WatchConnectivity
+    `updateApplicationContext` (latest wins, delivered when the watch app next
+    runs). **Watch:** stores each context it receives (AC12). Starting a
+    workout uses the stored context and never waits for the phone, so
+    watch-only rides use the last FTP sent.
+14. AC14: On watchOS 27+, for cycling workouts with status `custom`,
+    `setCustomZoneConfiguration` is called with the AC10 boundaries **before**
+    `beginCollection`. For `system`, `ftpPending` and `unavailable`, no custom
+    configuration is set. DEBUG logs (subsystem `capowhr`, category `zones`)
+    record the status and any boundaries.
+15. AC15: On watchOS 27+, `workoutBuilder(_:didUpdateWorkoutZone:)` updates
+    the current HR zone and power zone on `WorkoutManager`. The next snapshot
+    carries them. On older watchOS both stay `nil`.
+16. AC16: New Health permissions are requested on the **phone** at first
+    launch: read Workouts, Cycling Power and Cycling FTP; share Workouts
+    (needed for mirroring and `startWatchApp`). The watch adds only **read**
+    access to Cycling Power. It is a hypothesis that HR zone updates arrive on
+    the watch without it also reading Resting HR and Date of Birth. Record
+    the result in Deviations, and add those types only if they're needed.
+17. AC17: After a saveable workout starts, the watch calls
+    `startMirroringToCompanionDevice()`. A failure, or no phone, is logged
+    (category `companion`) and the ride carries on unchanged. Display-only
+    workouts are not mirrored.
+18. AC18: While mirrored, the watch sends one snapshot per timer tick (1 Hz),
+    plus one immediately on pause and on resume, with
+    `sendToRemoteWorkoutSession(data:)`. Send errors are logged and never
+    affect recording.
+19. AC19: `WorkoutType(workoutConfiguration:)` maps indoor cycling, running,
+    walking and rowing to `.indoorCycle`, `.indoorRun`, `.indoorWalk` and
+    `.indoorRow`, and anything else to `nil`.
+20. AC20: The watch's `WKApplicationDelegate.handle(_ workoutConfiguration:)`
+    maps the configuration (AC19). If a type is found and no workout is
+    active, it calls `startWorkout(type:connectIfNeeded: true)`, the same path
+    as the complication deep link. Otherwise it logs and does nothing.
+
+**iPhone app** (`CaPowHr/`)
+21. AC21: At launch the app sets `workoutSessionMirroringStartHandler`, so a
+    mirrored session reaches it even when the system launches it in the
+    background. Incoming data is decoded (AC2) and fed to
+    `CompanionRideState`.
+22. AC22: The start screen shows four buttons, Ride, Run, Walk and Row. Each
+    calls `HKHealthStore.startWatchApp(toHandle:)` with an indoor
+    configuration of that type. On error the phone shows "Couldn't reach the
+    watch" with the system's error message.
+23. AC23: The ride screen layout: a large hero row with power for Ride and
+    Row, or speed for Run and Walk, with its zone colour band (power zone, or
+    "FTP pending"); a large HR with its HR zone; then a grid of time, cadence,
+    speed (or power), distance and calories. `.stale` dims the values and
+    shows "Waiting for watch…". `.ended` shows the last values and "Ride
+    ended".
+24. AC24: `isIdleTimerDisabled` follows `keepsScreenAwake` (AC6) and is
+    cleared when the app goes to the background.
+25. AC25: DEBUG launch argument `-companionDemo 1` feeds a canned 60 s
+    snapshot sequence into `CompanionRideState`, without a watch. The
+    sequence covers live, a 5 s gap (stale), a pause, Run-type snapshots and
+    the end of the ride, so the layout can be checked and screenshotted in
+    the simulator.
+
+**End-to-end**
+26. AC26 (simulator, Codex): `-virtualBikeWatts 150 -autoRideSeconds 180` on
+    a paired watch + iPhone simulator logs `mirroring started` and about 180
+    sent snapshots on the watch, and about 180 received on the phone. If the
+    simulator can't mirror, record that in `docs/diag/` and in Deviations;
+    AC27 then carries this check.
+27. AC27 (manual, owner's S12 + iPhone 14 Pro + Bike+/Grupetto, HR Source =
+    Apple Watch): a ride started from the phone shows every metric on the
+    phone with about 2 s lag or less, an HR zone, a power zone or "FTP
+    pending", and the screen stays on. The watch saves the workout exactly as
+    before (calories per `calorie-fix`). On watchOS 27, the saved workout has
+    zone data in Health.
+28. AC28 (manual): with the phone's Bluetooth off, a ride started on the watch
+    records and saves exactly as today.
+
+## Out of scope
+- **Settings on the phone** (ride settings, screen layouts, trusted devices;
+  both devices editable, last change wins): separate spec `phone-settings`,
+  after this ships. Strava stays on the watch.
+- Pause, resume or end from the phone. The phone can start a ride, nothing
+  more.
+- The phone as a BLE heart-rate monitor for the bike; zones in Grupetto;
+  any Grupetto change; the phone as BLE hub.
+- Mirroring display-only workouts (HealthKit write denied).
+- Manual FTP or zone entry anywhere.
+- Updating the FTP without the phone. A watch-only ride uses the last
+  context the phone sent.
+- Power zones for rowing, even though rowers report power (cycling only, as
+  HealthKit defines cycling power zones). HR zones apply to every type.
+- App Store packaging, iPad, Live Activities, phone-side Health writes.
+
+## Design
+- **Affected files:**
+  - New, `Shared/` (both targets): `LiveRideSnapshot.swift`,
+    `CompanionRideState.swift`, `CompanionFormatter.swift`,
+    `PowerZoneContext.swift`, `PowerZonePlan.swift`,
+    `BestTwentyMinutePower.swift`. `Shared/` must be
+    a member of the iOS target, and the watch test target must see these
+    files so they can be unit tested. There are no iOS unit tests.
+  - New, watch: `CompanionSender.swift` (mirroring and the 1 Hz send;
+    thin), `ZoneContextReceiver.swift` (WatchConnectivity receive; thin),
+    `AppDelegate.swift` (`WKApplicationDelegate`).
+  - Changed, watch: `HealthKitManager.swift` (read types, custom zones,
+    zone-update delegate, mirroring hooks), `WorkoutManager.swift` (zones
+    state, send on tick/pause/resume, start-from-config entry),
+    `CaPowHrApp.swift` (`@WKApplicationDelegateAdaptor`), `AppSettings.swift`
+    (`powerZoneContext`).
+  - New, iOS: app entry, `CompanionSession.swift` (mirroring handler and
+    HealthKit authorization), `ZoneContextPublisher.swift` (Health reads,
+    FTP, WatchConnectivity send), `StartView`, `RideView`, demo feed (DEBUG).
+  - Docs: `decisions.md`, `CLAUDE.md`, `ARCHITECTURE.md`, `STATE.md`.
+- **Data / model changes:** new UserDefaults key `powerZoneContext` (JSON,
+  watch). No existing key or raw value changes. Both messages are versioned
+  JSON; the snapshot is never stored. Saved workouts gain HealthKit zone data
+  on watchOS 27+ (calculated by the system from the samples CaPowHr already
+  writes). Health permissions are listed in AC16; confirm the minimum set on
+  the device.
+- **WatchConnectivity returns** (removed 2026-09-03), for one message:
+  phone→watch `PowerZoneContext` via application context. `phone-settings`
+  will reuse this channel. Health permissions are granted per app, so the
+  phone's approvals don't cover the watch app; that's why the watch still
+  needs its own Cycling Power read.
+- **Availability:** mirroring needs watchOS 10 / iOS 17; zones need watchOS
+  27 / iOS 27, gated with `#available`. Watch minimum stays 11.5. iOS
+  minimum: the lowest Xcode 27 allows, 17 or above.
+- **API note:** the brief's `zoneConfiguration(for:)` is
+  `HKHealthStore.preferredWorkoutZoneConfiguration(for:)` in Apple's docs.
+  Zone property names on `HKLiveWorkoutZoneUpdate` are confirmed at build
+  time.
+- **Edge cases:** no phone or phone out of range (AC17, AC28); phone
+  backgrounded or locked mid-ride (data resumes when it's frontmost again;
+  check in AC27, record the result); bike drops (the watch already reports
+  `nil` after 5 s, and the phone shows `--`); paused (snapshot `isPaused`, a
+  "Paused" banner on the phone); phone starts a ride while one is active
+  (ignored, AC20); phone start when Health write is denied (the watch shows
+  its usual alert, which needs a tap on the watch; not mirrored); watchOS
+  below 27 (no zones; power status `unavailable`); km vs mi (AC8); every
+  workout type (AC19, AC23); auto-save vs ask (unchanged, decided on the
+  watch).
+- **Risk paths touched (from `CLAUDE.md`):** `HealthKitManager.swift` (new
+  read type, zone data saved with workouts); `AppSettings.swift` (new key);
+  WatchConnectivity (new device contract);
+  `WorkoutManager.swift`; `CaPowHr/Info.plist` and `CaPowHr Watch App`
+  Info.plist (Health usage strings); iOS `*.entitlements` (HealthKit);
+  `CaPowHr.xcodeproj/` (iOS target becomes a real app; Codex/owner in Xcode
+  only); `scripts/verify.sh` (adds the iOS build).
+
+## Plan
+- [ ] 1. Write failing tests for AC1–AC12 and AC19 in
+      `CaPowHr Watch AppTests/IOSCompanionTests.swift`, with minimal stubs so
+      they compile. Push red; the owner locks them.
+- [ ] 2. **Codex (Xcode):** make the iOS target a real app (HealthKit
+      capability, Health usage strings, deployment target, `Shared/`
+      membership, watch app embedded); add the iOS build to
+      `scripts/verify.sh`. Report every changed file with its diff.
+- [ ] 3. `LiveRideSnapshot` + `CompanionFormatter` (AC1–AC3, AC8).
+- [ ] 4. `CompanionRideState` (AC4–AC7).
+- [ ] 5. `PowerZonePlan`, `BestTwentyMinutePower`, `PowerZoneContext` + `AppSettings.powerZoneContext` (AC9–AC12).
+- [ ] 6. Watch: start from configuration (AC19, AC20).
+- [ ] 7. Watch: receive and store the zone context, custom zones, zone updates, Cycling Power read (AC13–AC16).
+- [ ] 8. Watch: mirroring and 1 Hz send (AC17, AC18).
+- [ ] 9. iOS: Health permissions, FTP and context publishing (AC13, AC16).
+- [ ] 10. iOS: mirroring handler, start screen, ride screen, idle timer, demo feed (AC21–AC25).
+- [ ] 11. Codex: simulator runs (AC25 screenshots, AC26) → `docs/diag/ios-companion-sim.log`.
+- [ ] 12. Owner: device rides (AC27, AC28).
+- [ ] 13. Docs: a `decisions.md` entry reversing 2026-09-03 (watch-only) for
+      this fork (and WatchConnectivity coming back); update the `CLAUDE.md` boundary ("no code in the iOS
+      target") and the `ARCHITECTURE.md` targets, data flow and persistence
+      tables.
+
+## Deviations
+none
