@@ -418,3 +418,9 @@ anything.
   events. The iPhone showed live 150 W, Z3 at FTP 200, an advancing timer, and
   “Ride ended.” It displayed simulated BPM while the HR zone stayed blank.
   The native HealthKit receiver logged zero sessions in both runs.
+- On a phone-started ride at `bf62f8c`, the owner confirmed that the iPhone
+  14 Pro received live metrics, including heart rate, from the Series 12 and
+  that Apple Fitness saved heart-rate samples. The iPhone companion showed
+  HR Zone 2 in green where Apple Fitness showed cyan. The owner deferred
+  the watch-started HR check and the Zone 2 threshold investigation.
+  See [hardware test notes](../diag/ios-companion-hr-bisect.md).

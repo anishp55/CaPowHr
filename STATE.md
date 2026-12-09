@@ -1,5 +1,5 @@
 # CaPowHr
-**Last Updated:** 2026-12-08
+**Last Updated:** 2026-12-09
 **Status:** active
 
 ### 🎯 Current Phase
@@ -13,9 +13,15 @@ In the AC24 simulator comparison, the Apple Watch calorie source saved
 23.44 kcal after read access was granted. The baseline had no saved energy statistic.
 The real-Watch confirmation ride (AC22) is pending.
 
-`feature/ios-companion` is verified on the primary iPhone 13 and Series 12
-simulator pair. Both scripted rides saved, and phone-start and FTP transfer
-worked. The iPhone received no live metrics during either ride.
+`feature/ios-companion` passed all 74 unit tests and the demo, watch-started
+ride, and phone-started ride on the primary iPhone 13 and Series 12 simulator
+pair. Both rides saved and the simulator mirroring stand-in delivered live
+power, the power zone, and the ride-ended event to the iPhone.
+
+The owner confirmed live mirroring and saved heart rate for a phone-started
+ride on the iPhone 14 Pro and Series 12 with Debug build `bf62f8c`. The owner
+deferred the watch-started test and reported an iPhone heart-rate zone bar
+color mismatch.
 
 ### ✅ Just Completed
 - [x] Set up the agent workflow: CLAUDE.md, docs/ (PRD draft, ARCHITECTURE, decisions, specs), verify.sh, hooks, reviewer, /spec /build /ship /drift (PR open).
