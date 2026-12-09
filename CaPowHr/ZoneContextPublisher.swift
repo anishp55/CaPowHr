@@ -20,6 +20,10 @@ final class ZoneContextPublisher: NSObject, WCSessionDelegate {
     /// Cycling workouts older than this are ignored for the best-20 estimate.
     private static let lookback: TimeInterval = 90 * 24 * 3600
     private var isPublishing = false
+    #if DEBUG && targetEnvironment(simulator)
+    /// Simulator stand-in for mirroring (AC33): messages from the watch.
+    var onSimulatorMessage: (([String: Any]) -> Void)?
+    #endif
 
     init(healthStore: HKHealthStore) {
         self.healthStore = healthStore
@@ -147,6 +151,12 @@ final class ZoneContextPublisher: NSObject, WCSessionDelegate {
             DispatchQueue.main.async { self.publish() }
         }
     }
+
+    #if DEBUG && targetEnvironment(simulator)
+    func session(_ session: WCSession, didReceiveMessage message: [String: Any]) {
+        onSimulatorMessage?(message)
+    }
+    #endif
 
     func sessionDidBecomeInactive(_ session: WCSession) {}
 

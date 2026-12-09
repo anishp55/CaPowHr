@@ -174,6 +174,16 @@ anything.
     grant Health access and uses it if so. If not, it stops once with "Allow
     Health on <device>" for the owner, then carries on.
 
+33. AC33 (added 2026-12-08, owner request): in **DEBUG simulator builds
+    only** (`#if DEBUG && targetEnvironment(simulator)`), the watch sends
+    each 1 Hz snapshot, and an "ended" message when the ride stops, over
+    WatchConnectivity instead of the mirrored session. The phone treats them
+    like mirrored data: the first snapshot starts the ride screen, and the
+    "ended" message ends it. A `ride` or `phone-start` run then shows the
+    phone screen live, stale, paused and ended in the simulator. The
+    mirroring call itself still needs real devices (AC27). Device builds don't
+    compile this code.
+
 **End-to-end**
 26. AC26 (simulator, Codex): `scripts/sim-companion.sh ride` and
     `phone-start` each log `mirroring started` and about 180 sent snapshots
@@ -289,6 +299,7 @@ anything.
 - [ ] 11. DEBUG hooks `-autoStartWatch`, `-zoneContextFTP` (AC29, AC30); `scripts/sim-companion.sh` (AC32). Written; awaiting Codex.
 - [ ] 12. Codex (Xcode): add the `CaPowHr iOS UITests` target; Claude writes the tests (AC31).
 - [ ] 13. Codex: run `sim-companion.sh` (`demo`, `ride`, `phone-start`) and `VERIFY_UI=1 scripts/verify.sh`; push logs and screenshots. Claude checks them (AC26, AC31).
+- [ ] 13b. Simulator stand-in for mirroring (AC33): written; awaiting Codex.
 - [ ] 14. Owner: device rides (AC27, AC28).
 - [ ] 15. Docs: a `decisions.md` entry reversing 2026-09-03 (watch-only) for
       this fork (and WatchConnectivity coming back); update the `CLAUDE.md` boundary ("no code in the iOS

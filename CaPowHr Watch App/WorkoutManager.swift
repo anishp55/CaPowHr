@@ -307,8 +307,15 @@ class WorkoutManager: NSObject, ObservableObject {
     /// Sends the live snapshot to the mirrored iPhone session, if any
     /// (ios-companion AC18). Never affects recording.
     func sendCompanionSnapshot() {
+        #if DEBUG && targetEnvironment(simulator)
+        // Mirroring can't carry data between simulators; use WatchConnectivity
+        // instead (ios-companion AC33). Device builds never reach this.
+        guard isWorkoutActive, !isDisplayOnlyMode else { return }
+        SimulatorCompanionTransport.send(snapshot: makeCompanionSnapshot().encoded())
+        #else
         guard hkManager.isMirroring else { return }
         hkManager.sendToCompanion(makeCompanionSnapshot().encoded())
+        #endif
     }
 
     func pauseWorkout() {
@@ -367,6 +374,9 @@ class WorkoutManager: NSObject, ObservableObject {
         isWorkoutActive = false
         isWorkoutPaused = false
         isEndingCollection = true
+        #if DEBUG && targetEnvironment(simulator)
+        SimulatorCompanionTransport.sendEnded()
+        #endif
 
         let summary = statsTracker.makeSummary(
             workoutType: currentWorkoutType,

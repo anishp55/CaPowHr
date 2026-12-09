@@ -185,6 +185,11 @@ shot
          "send failed=$(grep -c '\[watch\].*send failed' "$LOG")"
     echo "phone: mirrored session=$(grep -c '\[phone\].*mirrored session received' "$LOG")" \
          "received=$(grep -c '\[phone\].*received snapshots' "$LOG")"
+    echo "debug transport (AC33): watch sent=$(grep -c '\[watch\].*debug transport sent snapshot' "$LOG")" \
+         "ended=$(grep -c '\[watch\].*debug transport sent ended' "$LOG")" \
+         "unreachable=$(grep -c '\[watch\].*debug transport: phone not reachable' "$LOG")" \
+         "phone received=$(grep -c '\[phone\].*debug transport received' "$LOG")" \
+         "phone ride ended=$(grep -c '\[phone\].*ride ended' "$LOG")"
     echo "zones: $(grep -E 'power zone status|custom power zones|zone context (stored|sent)' "$LOG" | sed -E 's/.*\] //' | sort -u | tr '\n' ';')"
     echo "screenshots: $(ls "$SHOTS" | grep -c "^$SCENARIO-")"
 } | tee -a "$LOG"

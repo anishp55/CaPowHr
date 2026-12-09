@@ -115,6 +115,30 @@ final class CompanionSession: NSObject, ObservableObject {
         }
     }
 
+    // MARK: - Simulator stand-in for mirroring (AC33)
+
+    #if DEBUG && targetEnvironment(simulator)
+    /// A WatchConnectivity message from the simulated watch, treated like
+    /// mirrored-session data.
+    func receiveSimulatorMessage(_ message: [String: Any]) {
+        if message[SimulatorCompanionTransport.endedKey] != nil {
+            endRide()
+            return
+        }
+        guard let data = message[SimulatorCompanionTransport.snapshotKey] as? Data,
+              let snapshot = LiveRideSnapshot.decode(data) else { return }
+        switch state.phase {
+        case .idle, .ended:
+            state.mirroringStarted(at: Date())
+            startTicking()
+        case .waiting, .live, .stale:
+            break
+        }
+        PhoneLog.companion.notice("debug transport received")
+        state.receive(snapshot, at: Date())
+    }
+    #endif
+
     // MARK: - Debug feed (AC25)
 
     #if DEBUG
