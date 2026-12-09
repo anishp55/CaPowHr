@@ -1,6 +1,6 @@
 # Power-based workout calories
 
-**Status:** in progress
+**Status:** done
 **Spec file:** `docs/specs/calorie-fix.md`  ·  **Tests:** `CaPowHr Watch AppTests/CalorieFixTests.swift`
 
 ## Problem / goal
@@ -180,8 +180,8 @@ only) lets all of this be verified in the simulator.
       to `docs/diag/calorie-fix-sim.log`
 - [x] 7b. Energy read permission (AC24); Codex: before/after simulator runs,
       log to `docs/diag/calorie-fix-ac24-sim.log`
-- [ ] 8. Owner: AC22 confirmation ride
-- [ ] 9. Docs: `decisions.md` (power owns cycling calories by default;
+- [x] 8. Owner: AC22 confirmation ride
+- [x] 9. Docs: `decisions.md` (power owns cycling calories by default;
       supersedes the 2026-08-08 diagnosis), `ARCHITECTURE.md` (new types, the
       virtual bike), `STATE.md`
 
@@ -219,3 +219,9 @@ only) lets all of this be verified in the simulator.
   AC3's Apple Watch copy ("Can read near zero on an indoor bike") is locked in
   `CalorieFixTests` and may now be too negative; revisit after a real Apple
   Watch ride (changing it needs the test unlocked).
+- AC22 passed on the owner's S12 with Grupetto (2026-12-08), checked against
+  Health's cycling-power samples rather than Grupetto's kJ readout (same
+  measurement): 19.6 min at 79.4 W saved 92.0 kcal vs 93.0 expected (−1%);
+  11.3 min at 80.0 W saved 54.3 vs 54.2. Active and total calories were saved,
+  and the Move ring went up on save. A 2-min test ride saved 4.6 vs 7.0
+  "expected": power only covered part of it, so averaging overstated it.
