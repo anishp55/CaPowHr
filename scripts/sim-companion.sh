@@ -14,7 +14,8 @@
 #   docs/diag/ios-companion/<scenario>-<device>-<t>.png   screenshots
 #
 # Env:
-#   SIM_PHONE / SIM_WATCH   simulator UDIDs (default: the first available pair)
+#   SIM_PHONE / SIM_WATCH   simulator UDIDs (default: the primary pair in
+#                           scripts/sim-pair.env)
 #   SIM_TIMEOUT             seconds before giving up (default 360)
 
 set -uo pipefail
@@ -40,29 +41,22 @@ mkdir -p "$SHOTS"
 
 say() { echo "[sim-companion] $*" | tee -a "$LOG"; }
 
-# --- Pick a paired iPhone + watch by UDID -----------------------------------
-PHONE="${SIM_PHONE:-}"
-WATCH="${SIM_WATCH:-}"
-PAIRS_JSON="$(xcrun simctl list pairs -j)"
-if [[ -z "$PHONE" || -z "$WATCH" ]]; then
-    read -r WATCH PHONE < <(jq -r '
-        .pairs | to_entries
-        | map(select(.value.watch.udid and .value.phone.udid))
-        | first.value // empty
-        | "\(.watch.udid) \(.phone.udid)"' <<<"$PAIRS_JSON")
-    if [[ -z "$PHONE" || -z "$WATCH" ]]; then
-        echo "ERROR: no paired iPhone + watch simulators; set SIM_PHONE and SIM_WATCH" >&2
-        exit 2
-    fi
-else
-    PAIRED="$(jq -r --arg w "$WATCH" --arg p "$PHONE" '
+# --- The primary iPhone + watch pair, by UDID --------------------------------
+# shellcheck source=sim-pair.env
+source "$ROOT/scripts/sim-pair.env"
+PHONE="${SIM_PHONE:-$SIM_PRIMARY_PHONE}"
+WATCH="${SIM_WATCH:-$SIM_PRIMARY_WATCH}"
+
+pair_state() {  # prints the pair's state, e.g. "(active, connected)", or nothing
+    xcrun simctl list pairs -j | jq -r --arg w "$WATCH" --arg p "$PHONE" '
         .pairs | to_entries
         | map(select(.value.watch.udid == $w and .value.phone.udid == $p))
-        | length' <<<"$PAIRS_JSON")"
-    if [[ "$PAIRED" == "0" ]]; then
-        say "pairing watch $WATCH with phone $PHONE"
-        xcrun simctl pair "$WATCH" "$PHONE" >>"$LOG" 2>&1 || { echo "ERROR: pairing failed" >&2; exit 2; }
-    fi
+        | first.value.state // empty'
+}
+
+if [[ -z "$(pair_state)" ]]; then
+    say "pairing watch $WATCH with phone $PHONE"
+    xcrun simctl pair "$WATCH" "$PHONE" >>"$LOG" 2>&1 || { echo "ERROR: pairing failed" >&2; exit 2; }
 fi
 say "scenario=$SCENARIO phone=$PHONE watch=$WATCH commit=$(git rev-parse --short HEAD)"
 
@@ -70,6 +64,19 @@ for dev in "$PHONE" "$WATCH"; do
     xcrun simctl boot "$dev" >/dev/null 2>&1 || true
 done
 xcrun simctl bootstatus "$PHONE" -b >/dev/null 2>&1 || true
+
+# Mirroring, startWatchApp and WatchConnectivity need an active, connected pair.
+STATE=""
+for _ in $(seq 1 30); do
+    STATE="$(pair_state)"
+    [[ "$STATE" == *"active, connected"* ]] && break
+    sleep 2
+done
+say "pair state: ${STATE:-not paired}"
+if [[ "$STATE" != *"active, connected"* ]]; then
+    say "ERROR: the pair isn't active and connected; fix it in Xcode (Devices and Simulators) and rerun"
+    exit 2
+fi
 
 # --- Build and install (iOS scheme embeds the watch app) --------------------
 say "building CaPowHr (Debug) for the iPhone simulator"

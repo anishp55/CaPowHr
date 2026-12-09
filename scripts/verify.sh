@@ -20,6 +20,9 @@
 set -uo pipefail
 
 ROOT="$(git rev-parse --show-toplevel)"
+# Primary simulator pair (SIM_PRIMARY_WATCH / SIM_PRIMARY_PHONE).
+# shellcheck source=sim-pair.env
+source "$ROOT/scripts/sim-pair.env"
 cd "$ROOT"
 
 LOG="$ROOT/.claude/last-verify.log"
@@ -51,9 +54,20 @@ fi
 # Pick a watchOS simulator by UDID. Selecting by name is ambiguous when two
 # runtimes share a version number, so resolve the newest runtime's first
 # "Apple Watch Series" device unless VERIFY_DEST is set.
+# True if the simulator with this UDID exists and is available.
+sim_available() {
+    [[ -n "$1" ]] && xcrun simctl list devices available -j |
+        jq -e --arg u "$1" '[.devices[][] | select(.udid == $u)] | length > 0' >/dev/null
+}
+
 resolve_destination() {
     if [[ -n "${VERIFY_DEST:-}" ]]; then
         echo "$VERIFY_DEST"
+        return
+    fi
+    # The primary pair's watch, if this Mac has it.
+    if sim_available "${SIM_PRIMARY_WATCH:-}"; then
+        echo "id=$SIM_PRIMARY_WATCH"
         return
     fi
     local udid
@@ -76,6 +90,11 @@ resolve_destination() {
 resolve_ios_destination() {
     if [[ -n "${VERIFY_IOS_DEST:-}" ]]; then
         echo "$VERIFY_IOS_DEST"
+        return
+    fi
+    # The primary pair's iPhone, if this Mac has it.
+    if sim_available "${SIM_PRIMARY_PHONE:-}"; then
+        echo "id=$SIM_PRIMARY_PHONE"
         return
     fi
     local udid
