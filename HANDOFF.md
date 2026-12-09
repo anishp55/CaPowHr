@@ -1,4 +1,4 @@
-# HANDOFF — feature/ios-companion (Codex): three jobs, in this order
+# HANDOFF — feature/ios-companion (Codex): jobs 2 and 3
 
 Read `AGENTS.md` and `CLAUDE.md` first. Spec: `docs/specs/ios-companion.md`.
 Report after each job: commits, the verify summary, every file you changed
@@ -6,20 +6,7 @@ with its diff. **Never erase or delete a simulator. Never use `--no-verify`.**
 
 ---
 
-## Job 1 — primary simulator pair: Series 12 (46mm) + iPhone 13 (Mac only)
-
-1. Create an iPhone 13 simulator on the newest iOS runtime that supports it:
-   `xcrun simctl create "iPhone 13" com.apple.CoreSimulator.SimDeviceType.iPhone-13 <runtime id>`.
-   If no installed iOS runtime supports iPhone 13, stop and tell the owner
-   which runtimes you have.
-2. Unpair the watch `3FA828A1-CC3E-4FC7-A310-179567BEDD69` from the iPhone
-   18 Pro Max (`xcrun simctl unpair <pair id>`, which keeps both simulators),
-   then `xcrun simctl pair 3FA828A1-CC3E-4FC7-A310-179567BEDD69 <iPhone 13 udid>`.
-   Boot both and confirm `xcrun simctl list pairs` shows `(active, connected)`.
-3. Put the iPhone 13 UDID in `SIM_PRIMARY_PHONE=` in `scripts/sim-pair.env`.
-   Change nothing else.
-4. Commit `scripts/sim-pair.env` (`Primary pair: Series 12 + iPhone 13`) and
-   push. Report the UDID, runtime, pair id and state.
+## Job 1 — primary simulator pair: done (`9a65deb`, iPhone 13 `84D03353…`)
 
 ## Job 2 — verify + simulator runs with the mirroring stand-in (AC33)
 

@@ -143,6 +143,10 @@ case "$SCENARIO" in
     ride)
         xcrun simctl launch "$PHONE" "$PHONE_BUNDLE" -zoneContextFTP 200 >>"$LOG" 2>&1
         sleep 10   # let the zone context reach the watch
+        # The context wakes the watch app in the background, and launching a
+        # running app ignores new arguments, so close it first.
+        xcrun simctl terminate "$WATCH" "$WATCH_BUNDLE" >/dev/null 2>&1 || true
+        sleep 2
         xcrun simctl launch "$WATCH" "$WATCH_BUNDLE" \
             -virtualBikeWatts 150 -autoRideSeconds 180 >>"$LOG" 2>&1
         DONE_PATTERN="finishWorkout"
