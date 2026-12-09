@@ -1,4 +1,4 @@
-[sim-companion] scenario=demo phone=84D03353-4D3A-44B4-A59C-188AFA3C2F65 watch=3FA828A1-CC3E-4FC7-A310-179567BEDD69 commit=4b5c891
+[sim-companion] scenario=demo phone=84D03353-4D3A-44B4-A59C-188AFA3C2F65 watch=3FA828A1-CC3E-4FC7-A310-179567BEDD69 commit=cf74a10
 [sim-companion] pair state: (active, connected)
 [sim-companion] building CaPowHr (Debug) for the iPhone simulator
 [sim-companion] simctl privacy can't grant Health: Allow Health on both simulators if asked
@@ -6,16 +6,20 @@
 [watch] Filtering the log data using "subsystem == "capowhr""
 [phone] getpwuid_r did not find a match for uid 502
 [phone] Filtering the log data using "subsystem == "capowhr""
-com.anishp55.CaPowHr: 64979
+com.anishp55.CaPowHr: 72594
 [phone] Timestamp               Ty Process[PID:TID]
-[phone] 2026-12-08 23:28:52.024 E  CaPowHr[64979:2447c4] [capowhr:zones] zone context send failed: Watch app is not installed.
-[phone] 2026-12-08 23:29:18.067 Df CaPowHr[64979:2447c4] [capowhr:companion] companion demo feed started
-[phone] 2026-12-08 23:29:18.137 E  CaPowHr[64979:2447c4] [capowhr:zones] zone context send failed: Watch app is not installed.
-[phone] 2026-12-08 23:30:16.076 Df CaPowHr[64979:2447c4] [capowhr:companion] companion demo feed ended
+[phone] 2026-12-08 23:57:53.221 Df CaPowHr[72594:257e9c] [capowhr:companion] companion demo feed started
+[phone] 2026-12-08 23:57:53.290 Df CaPowHr[72594:257e9c] [capowhr:zones] zone context not sent: watch session not active
+[phone] 2026-12-08 23:58:04.183 Df CaPowHr[72594:257e9c] [capowhr:zones] zone context sent: preferred=false ftp=-1.000000
+[watch] Timestamp               Ty Process[PID:TID]
+[watch] 2026-12-08 23:58:11.361 Df CaPowHr Watch App[72732:25862b] [capowhr:zones] zone context stored: preferred=false ftp=200.000000
+[watch] 2026-12-08 23:58:11.361 Df CaPowHr Watch App[72732:25862b] [capowhr:zones] zone context stored: preferred=false ftp=-1.000000
+[phone] 2026-12-08 23:58:51.254 Df CaPowHr[72594:257e9c] [capowhr:companion] companion demo feed ended
 
 === SIM-COMPANION SUMMARY ===
-scenario: demo  result: DONE  seconds: 91
+scenario: demo  result: DONE  seconds: 67
 watch: mirroring started=0 sent=0 send failed=0
 phone: mirrored session=0 received=0
-zones: 
+debug transport (AC33): watch sent=0 ended=0 unreachable=0 phone received=0 phone ride ended=0
+zones: zone context sent: preferred=false ftp=-1.000000;zone context stored: preferred=false ftp=-1.000000;zone context stored: preferred=false ftp=200.000000;
 screenshots: 5

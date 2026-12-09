@@ -299,7 +299,7 @@ anything.
 - [ ] 11. DEBUG hooks `-autoStartWatch`, `-zoneContextFTP` (AC29, AC30); `scripts/sim-companion.sh` (AC32). Written; awaiting Codex.
 - [ ] 12. Codex (Xcode): add the `CaPowHr iOS UITests` target; Claude writes the tests (AC31).
 - [ ] 13. Codex: run `sim-companion.sh` (`demo`, `ride`, `phone-start`) and `VERIFY_UI=1 scripts/verify.sh`; push logs and screenshots. Claude checks them (AC26, AC31).
-- [ ] 13b. Simulator stand-in for mirroring (AC33): written; awaiting Codex.
+- [x] 13b. Simulator stand-in for mirroring (AC33): verified on the primary pair.
 - [ ] 14. Owner: device rides (AC27, AC28).
 - [ ] 15. Docs: a `decisions.md` entry reversing 2026-09-03 (watch-only) for
       this fork (and WatchConnectivity coming back); update the `CLAUDE.md` boundary ("no code in the iOS
@@ -412,3 +412,9 @@ anything.
   contains the original runs recovered from simulator history. The Watch app
   needed a relaunch with the same test arguments in the first run because the
   phone's zone update had already woken it.
+- AC33 passed on the primary iPhone 13 and Series 12 pair at `cf74a10`. The
+  stand-in delivered 188 receive events for the Watch-started ride and 202 for
+  the phone-started ride. Both delivered the end event, with no unreachable
+  events. The iPhone showed live 150 W, Z3 at FTP 200, an advancing timer, and
+  “Ride ended.” It displayed simulated BPM while the HR zone stayed blank.
+  The native HealthKit receiver logged zero sessions in both runs.

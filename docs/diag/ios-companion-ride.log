@@ -1,24 +1,460 @@
-[sim-companion] scenario=ride phone=07574A30-80C6-438E-A7F7-F766FB7BCD79 watch=8E1B00AE-E3ED-418E-A737-19F209163490 commit=fce1127
+[sim-companion] scenario=ride phone=84D03353-4D3A-44B4-A59C-188AFA3C2F65 watch=3FA828A1-CC3E-4FC7-A310-179567BEDD69 commit=cf74a10
+[sim-companion] pair state: (active, connected)
 [sim-companion] building CaPowHr (Debug) for the iPhone simulator
 [sim-companion] simctl privacy can't grant Health: Allow Health on both simulators if asked
 [watch] getpwuid_r did not find a match for uid 502
 [watch] Filtering the log data using "subsystem == "capowhr""
 [phone] getpwuid_r did not find a match for uid 502
 [phone] Filtering the log data using "subsystem == "capowhr""
-com.anishp55.CaPowHr: 53817
+com.anishp55.CaPowHr: 73131
 [phone] Timestamp               Ty Process[PID:TID]
-[phone] 2026-12-08 10:29:30.580 Df CaPowHr[53817:c000f] [capowhr:zones] zone context sent: preferred=false ftp=200.000000
-[phone] 2026-12-08 10:29:30.591 Df CaPowHr[53817:c000f] [capowhr:zones] zone context sent: preferred=false ftp=200.000000
+[phone] 2026-12-08 23:59:38.212 Df CaPowHr[73131:259752] [capowhr:zones] zone context sent: preferred=false ftp=200.000000
+[phone] 2026-12-08 23:59:38.227 Df CaPowHr[73131:259752] [capowhr:zones] zone context sent: preferred=false ftp=200.000000
 [watch] Timestamp               Ty Process[PID:TID]
-[watch] 2026-12-08 10:29:31.597 Df CaPowHr Watch App[53823:c008d] [capowhr:zones] zone context stored: preferred=false ftp=-1.000000
-[watch] 2026-12-08 10:29:31.598 Df CaPowHr Watch App[53823:c008b] [capowhr:zones] zone context stored: preferred=false ftp=200.000000
-[watch] 2026-12-08 10:29:31.772 Df CaPowHr Watch App[53823:c008a] [capowhr:zones] zone context stored: preferred=false ftp=200.000000
-[watch] 2026-12-08 10:29:31.780 Df CaPowHr Watch App[53823:c008b] [capowhr:zones] zone context stored: preferred=false ftp=200.000000
-com.anishp55.CaPowHr.watchkitapp: 53823
+[watch] 2026-12-08 23:59:39.502 Df CaPowHr Watch App[73136:2597d1] [capowhr:zones] zone context stored: preferred=false ftp=-1.000000
+[watch] 2026-12-08 23:59:39.503 Df CaPowHr Watch App[73136:2597ce] [capowhr:zones] zone context stored: preferred=false ftp=200.000000
+[watch] 2026-12-08 23:59:39.513 Df CaPowHr Watch App[73136:2597d1] [capowhr:zones] zone context stored: preferred=false ftp=200.000000
+com.anishp55.CaPowHr.watchkitapp: 73162
+[watch] 2026-12-08 23:59:50.566 Df CaPowHr Watch App[73162:2598ed] [capowhr:zones] zone context stored: preferred=false ftp=200.000000
+[watch] 2026-12-08 23:59:50.619 Df CaPowHr Watch App[73162:2598c8] [capowhr:energy] scripted ride: ride=180.000000s pauseAt=0.000000s pause=0.000000s stopAt=180.000000s
+[watch] 2026-12-08 23:59:55.742 Df CaPowHr Watch App[73162:2598c8] [capowhr:energy] scripted ride: start
+[watch] 2026-12-08 23:59:55.764 Df CaPowHr Watch App[73162:2598c8] [capowhr:zones] power zone status: custom(ftpWatts: 200.0)
+[watch] 2026-12-08 23:59:55.927 Df CaPowHr Watch App[73162:2598e5] [capowhr:zones] custom power zones set: [110, 150, 180, 210, 240, 300]
+[watch] 2026-12-08 23:59:55.942 Df CaPowHr Watch App[73162:2598c8] [capowhr:energy] virtual bike on: watts=150.000000 cadence=85.000000 speedMps=8.000000
+[watch] 2026-12-08 23:59:55.946 Df CaPowHr Watch App[73162:2598e5] [capowhr:companion] mirroring started
+[watch] 2026-12-08 23:59:56.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[watch] 2026-12-08 23:59:56.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:energy] power took ownership: appleCollectedKcal=0.000000
+[watch] 2026-12-08 23:59:56.971 Df CaPowHr Watch App[73162:259a30] [capowhr:zones] zone update power Z3/7
+[phone] 2026-12-08 23:59:57.771 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-08 23:59:57.951 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-08 23:59:58.544 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-08 23:59:58.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-08 23:59:59.536 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-08 23:59:59.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:00:00.849 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:00:00.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:00:01.763 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:00:01.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:00:02.557 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:00:02.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[watch] 2026-12-09 00:00:02.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:energy] power energy write: kcal=0.896394 seconds=5.999864 totalKcal=0.896394
+[watch] 2026-12-09 00:00:03.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:00:04.547 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:00:04.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:00:05.502 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:00:05.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:00:06.504 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:00:06.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:00:07.501 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:00:07.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:00:08.502 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:00:08.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[watch] 2026-12-09 00:00:08.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:energy] power energy write: kcal=0.896417 seconds=6.000015 totalKcal=1.792811
+[phone] 2026-12-09 00:00:09.504 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:00:09.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:00:10.502 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:00:10.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:00:11.499 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:00:11.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:00:12.496 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:00:12.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:00:13.507 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:00:13.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[watch] 2026-12-09 00:00:13.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:energy] power energy write: kcal=0.747099 seconds=5.000584 totalKcal=2.539910
+[watch] 2026-12-09 00:00:13.952 Df CaPowHr Watch App[73162:259a31] [capowhr:zones] zone update power Z4/7
+[phone] 2026-12-09 00:00:14.507 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:00:14.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:00:15.502 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:00:15.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[watch] 2026-12-09 00:00:15.952 Df CaPowHr Watch App[73162:2598f0] [capowhr:zones] zone update power Z3/7
+[phone] 2026-12-09 00:00:16.502 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:00:16.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:00:17.501 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:00:17.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:00:18.504 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:00:18.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:00:19.502 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:00:19.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[watch] 2026-12-09 00:00:19.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:energy] power energy write: kcal=0.896366 seconds=5.999676 totalKcal=3.436276
+[phone] 2026-12-09 00:00:20.500 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:00:20.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:00:21.499 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:00:21.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:00:22.504 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:00:22.942 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:00:23.507 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:00:23.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:00:24.504 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:00:24.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:00:25.501 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:00:25.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[watch] 2026-12-09 00:00:25.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:energy] power energy write: kcal=0.896387 seconds=5.999818 totalKcal=4.332663
+[phone] 2026-12-09 00:00:26.502 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:00:26.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:00:27.498 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:00:27.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:00:28.503 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:00:28.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:00:29.503 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:00:29.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:00:30.502 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:00:30.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[watch] 2026-12-09 00:00:30.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:energy] power energy write: kcal=0.747044 seconds=5.000217 totalKcal=5.079707
+[phone] 2026-12-09 00:00:31.513 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:00:31.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:00:32.505 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:00:32.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:00:33.506 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:00:33.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:00:34.515 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:00:34.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:00:35.503 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:00:35.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[watch] 2026-12-09 00:00:35.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:energy] power energy write: kcal=0.747041 seconds=5.000197 totalKcal=5.826749
+[phone] 2026-12-09 00:00:36.502 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:00:36.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:00:37.510 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:00:37.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:00:38.505 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:00:38.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:00:39.505 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:00:39.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:00:40.513 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:00:40.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:00:41.502 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:00:41.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[watch] 2026-12-09 00:00:41.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:energy] power energy write: kcal=0.896239 seconds=5.998829 totalKcal=6.722988
+[phone] 2026-12-09 00:00:42.505 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:00:42.666 Df CaPowHr Watch App[73162:259a31] [capowhr:zones] zone update power Z4/7
+[watch] 2026-12-09 00:00:42.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[watch] 2026-12-09 00:00:42.948 Df CaPowHr Watch App[73162:259f58] [capowhr:zones] zone update power Z3/7
+[phone] 2026-12-09 00:00:43.585 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:00:43.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:00:44.509 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:00:44.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:00:45.504 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:00:45.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:00:46.503 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:00:46.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[watch] 2026-12-09 00:00:46.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:energy] power energy write: kcal=0.747124 seconds=5.000748 totalKcal=7.470112
+[phone] 2026-12-09 00:00:47.506 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:00:47.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:00:48.505 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:00:48.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:00:49.501 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:00:49.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:00:50.501 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:00:50.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:00:51.504 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:00:51.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:00:52.499 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:00:52.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[watch] 2026-12-09 00:00:52.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:energy] power energy write: kcal=0.896409 seconds=5.999965 totalKcal=8.366521
+[phone] 2026-12-09 00:00:53.507 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:00:53.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:00:54.502 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:00:54.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:00:55.504 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:00:55.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:00:56.509 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:00:56.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:00:57.506 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:00:57.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[watch] 2026-12-09 00:00:57.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:energy] power energy write: kcal=0.747027 seconds=5.000103 totalKcal=9.113548
+[phone] 2026-12-09 00:00:58.505 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:00:58.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:00:59.499 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:00:59.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:01:00.497 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:01:00.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:01:01.500 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:01:01.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:01:02.499 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:01:02.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[watch] 2026-12-09 00:01:02.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:energy] power energy write: kcal=0.747034 seconds=5.000147 totalKcal=9.860582
+[phone] 2026-12-09 00:01:03.509 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:01:03.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:01:04.499 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:01:04.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:01:05.511 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:01:05.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:01:06.504 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:01:06.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:01:07.500 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:01:07.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:01:08.498 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:01:08.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[watch] 2026-12-09 00:01:08.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:energy] power energy write: kcal=0.896352 seconds=5.999584 totalKcal=10.756934
+[phone] 2026-12-09 00:01:09.510 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:01:09.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:01:10.504 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:01:10.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:01:11.499 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:01:11.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:01:12.502 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:01:12.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:01:13.509 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:01:13.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:01:14.500 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:01:14.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[watch] 2026-12-09 00:01:14.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:energy] power energy write: kcal=0.896434 seconds=6.000129 totalKcal=11.653368
+[phone] 2026-12-09 00:01:15.503 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:01:15.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:01:16.500 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:01:16.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:01:17.506 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:01:17.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:01:18.497 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:01:18.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:01:19.505 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:01:19.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:01:20.502 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:01:20.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[watch] 2026-12-09 00:01:20.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:energy] power energy write: kcal=0.896463 seconds=6.000323 totalKcal=12.549831
+[phone] 2026-12-09 00:01:21.502 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:01:21.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:01:22.502 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:01:22.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:01:23.509 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:01:23.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:01:24.502 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:01:24.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:01:25.504 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:01:25.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[watch] 2026-12-09 00:01:25.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:energy] power energy write: kcal=0.747029 seconds=5.000111 totalKcal=13.296859
+[phone] 2026-12-09 00:01:26.506 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:01:26.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:01:27.502 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:01:27.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:01:28.510 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:01:28.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:01:29.504 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:01:29.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:01:30.504 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:01:30.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[watch] 2026-12-09 00:01:30.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:energy] power energy write: kcal=0.747031 seconds=5.000129 totalKcal=14.043890
+[phone] 2026-12-09 00:01:31.504 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:01:31.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:01:32.508 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:01:32.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:01:33.501 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:01:33.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:01:34.501 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:01:34.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:01:35.505 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:01:35.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:01:36.517 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:01:36.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[watch] 2026-12-09 00:01:36.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:energy] power energy write: kcal=0.896373 seconds=5.999725 totalKcal=14.940264
+[watch] 2026-12-09 00:01:36.950 Df CaPowHr Watch App[73162:259f58] [capowhr:zones] zone update power Z4/7
+[phone] 2026-12-09 00:01:37.510 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:01:37.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:01:38.506 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:01:38.811 Df CaPowHr Watch App[73162:25a0d0] [capowhr:zones] zone update power Z3/7
+[watch] 2026-12-09 00:01:38.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:01:39.519 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:01:39.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:01:40.503 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:01:40.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:01:41.502 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:01:41.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[watch] 2026-12-09 00:01:41.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:energy] power energy write: kcal=0.747020 seconds=5.000057 totalKcal=15.687284
+[phone] 2026-12-09 00:01:42.504 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:01:42.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:01:43.511 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:01:43.942 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:01:44.502 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:01:44.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:01:45.512 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:01:45.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:01:46.509 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:01:46.648 Df CaPowHr Watch App[73162:25a5ae] [capowhr:zones] zone update power Z4/7
+[watch] 2026-12-09 00:01:46.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[watch] 2026-12-09 00:01:46.952 Df CaPowHr Watch App[73162:259f58] [capowhr:zones] zone update power Z3/7
+[phone] 2026-12-09 00:01:47.502 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:01:47.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[watch] 2026-12-09 00:01:47.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:energy] power energy write: kcal=0.896411 seconds=5.999977 totalKcal=16.583695
+[phone] 2026-12-09 00:01:48.572 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:01:48.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:01:49.498 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:01:49.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:01:50.502 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:01:50.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:01:51.508 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:01:51.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:01:52.506 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:01:52.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[watch] 2026-12-09 00:01:52.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:energy] power energy write: kcal=0.747023 seconds=5.000076 totalKcal=17.330718
+[phone] 2026-12-09 00:01:53.507 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:01:53.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:01:54.500 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:01:54.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:01:55.498 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:01:55.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:01:56.501 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:01:56.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:01:57.501 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:01:57.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:01:58.507 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:01:58.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[watch] 2026-12-09 00:01:58.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:energy] power energy write: kcal=0.896432 seconds=6.000115 totalKcal=18.227150
+[phone] 2026-12-09 00:01:59.497 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:01:59.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:02:00.502 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:02:00.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:02:01.505 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:02:01.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:02:02.510 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:02:02.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:02:03.500 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:02:03.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[watch] 2026-12-09 00:02:03.945 Df CaPowHr Watch App[73162:2598c8] [capowhr:energy] power energy write: kcal=0.747082 seconds=5.000472 totalKcal=18.974232
+[phone] 2026-12-09 00:02:04.501 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:02:04.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:02:05.500 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:02:05.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:02:06.499 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:02:06.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:02:07.511 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:02:07.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:02:08.528 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:02:08.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:02:09.504 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:02:09.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[watch] 2026-12-09 00:02:09.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:energy] power energy write: kcal=0.896339 seconds=5.999497 totalKcal=19.870571
+[phone] 2026-12-09 00:02:10.504 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:02:10.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:02:11.504 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:02:11.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:02:12.505 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:02:12.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:02:13.504 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:02:13.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:02:14.506 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:02:14.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:02:15.508 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:02:15.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[watch] 2026-12-09 00:02:15.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:energy] power energy write: kcal=0.896414 seconds=5.999998 totalKcal=20.766985
+[phone] 2026-12-09 00:02:16.509 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:02:16.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:02:17.503 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:02:17.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:02:18.527 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:02:18.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:02:19.498 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:02:19.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:02:20.503 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:02:20.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:02:21.500 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:02:21.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[watch] 2026-12-09 00:02:21.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:energy] power energy write: kcal=0.896425 seconds=6.000071 totalKcal=21.663410
+[phone] 2026-12-09 00:02:22.503 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:02:22.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:02:23.506 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:02:23.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:02:24.504 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:02:24.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:02:25.502 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:02:25.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:02:26.499 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:02:26.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:02:27.502 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:02:27.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[watch] 2026-12-09 00:02:27.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:energy] power energy write: kcal=0.896375 seconds=5.999736 totalKcal=22.559785
+[watch] 2026-12-09 00:02:27.955 Df CaPowHr Watch App[73162:25a5ae] [capowhr:zones] zone update power Z4/7
+[phone] 2026-12-09 00:02:28.505 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:02:28.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[watch] 2026-12-09 00:02:28.952 Df CaPowHr Watch App[73162:259f58] [capowhr:zones] zone update power Z3/7
+[phone] 2026-12-09 00:02:29.506 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:02:29.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:02:30.500 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:02:30.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:02:31.503 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:02:31.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:02:32.506 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:02:32.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[watch] 2026-12-09 00:02:32.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:energy] power energy write: kcal=0.747080 seconds=5.000456 totalKcal=23.306865
+[phone] 2026-12-09 00:02:33.504 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:02:33.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:02:34.508 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:02:34.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:02:35.499 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:02:35.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:02:36.500 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:02:36.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:02:37.501 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:02:37.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:02:38.498 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:02:38.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[watch] 2026-12-09 00:02:38.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:energy] power energy write: kcal=0.896374 seconds=5.999727 totalKcal=24.203239
+[phone] 2026-12-09 00:02:39.509 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:02:39.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:02:40.497 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:02:40.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:02:41.500 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:02:41.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:02:42.505 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:02:42.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:02:43.509 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:02:43.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[watch] 2026-12-09 00:02:43.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:energy] power energy write: kcal=0.747042 seconds=5.000200 totalKcal=24.950281
+[phone] 2026-12-09 00:02:44.512 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:02:44.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:02:45.496 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:02:45.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:02:46.504 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:02:46.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:02:47.502 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:02:47.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:02:48.499 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:02:48.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:02:49.504 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:02:49.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[watch] 2026-12-09 00:02:49.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:energy] power energy write: kcal=0.896313 seconds=5.999323 totalKcal=25.846594
+[phone] 2026-12-09 00:02:50.497 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:02:50.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:02:51.502 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:02:51.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:02:52.499 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:02:52.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:02:53.504 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:02:53.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:02:54.503 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:02:54.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[watch] 2026-12-09 00:02:54.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:energy] power energy write: kcal=0.747050 seconds=5.000256 totalKcal=26.593644
+[phone] 2026-12-09 00:02:55.509 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:02:55.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:02:56.503 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:02:56.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:02:57.500 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:02:57.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:02:58.508 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:02:58.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:02:59.503 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:02:59.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[watch] 2026-12-09 00:02:59.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:energy] power energy write: kcal=0.747083 seconds=5.000474 totalKcal=27.340727
+[phone] 2026-12-09 00:03:00.501 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:03:00.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:03:01.499 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:03:01.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:03:02.511 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:03:02.944 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:03:03.505 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:03:03.943 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent snapshot
+[phone] 2026-12-09 00:03:04.509 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[watch] 2026-12-09 00:03:04.794 Df CaPowHr Watch App[73162:2598c8] [capowhr:energy] scripted ride: stop, save=true
+[watch] 2026-12-09 00:03:04.795 Df CaPowHr Watch App[73162:2598c8] [capowhr:companion] debug transport sent ended
+[watch] 2026-12-09 00:03:04.796 Df CaPowHr Watch App[73162:2598c8] [capowhr:energy] power energy final: kcal=0.724853 seconds=4.851681 totalKcal=28.065580
+[watch] 2026-12-09 00:03:04.910 Df CaPowHr Watch App[73162:259f58] [capowhr:energy] finishWorkout: saved=true activeEnergyKcal=28.065580
+[phone] 2026-12-09 00:03:05.508 Df CaPowHr[73131:259752] [capowhr:companion] debug transport received
+[phone] 2026-12-09 00:03:05.516 Df CaPowHr[73131:259752] [capowhr:companion] ride ended
+[phone] 2026-12-09 00:03:05.538 Df CaPowHr[73131:259752] [capowhr:zones] zone context sent: preferred=false ftp=200.000000
+[watch] 2026-12-09 00:03:05.748 Df CaPowHr Watch App[73162:25a7f0] [capowhr:zones] zone context stored: preferred=false ftp=200.000000
 
 === SIM-COMPANION SUMMARY ===
-scenario: ride  result: TIMEOUT  seconds: 365
-watch: mirroring started=0 sent=0 send failed=0
+scenario: ride  result: DONE  seconds: 215
+watch: mirroring started=1 sent=188 send failed=0
 phone: mirrored session=0 received=0
-zones: zone context sent: preferred=false ftp=200.000000;zone context stored: preferred=false ftp=-1.000000;zone context stored: preferred=false ftp=200.000000;
-screenshots: 26
+debug transport (AC33): watch sent=188 ended=1 unreachable=0 phone received=188 phone ride ended=1
+zones: custom power zones set: [110, 150, 180, 210, 240, 300];power zone status: custom(ftpWatts: 200.0);zone context sent: preferred=false ftp=200.000000;zone context stored: preferred=false ftp=-1.000000;zone context stored: preferred=false ftp=200.000000;
+screenshots: 30
