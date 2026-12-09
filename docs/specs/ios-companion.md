@@ -391,3 +391,13 @@ anything.
 - AC11 adds two cases the AC text doesn't list: a gap of exactly 5 s still
   holds the watts (the limit is "more than 5 s"), and the best window is found
   inside a longer ride whatever the input order.
+- AC26 on the primary iPhone 13 and Series 12 pair (iOS and watchOS 27.2,
+  build `9a65deb`): the Watch stored FTP 200 and applied custom zones in both
+  rides. The iPhone start request reached the Watch, and both workouts saved
+  (28.06 and 30.00 kcal). The Watch logged that mirroring started, then every
+  send failed with `Remote device is unreachable` (188 failures in the
+  Watch-started ride and 201 in the phone-started ride). The iPhone logged no
+  mirrored session or snapshots. `docs/diag/ios-companion-primary-live.log`
+  contains the original runs recovered from simulator history. The Watch app
+  needed a relaunch with the same test arguments in the first run because the
+  phone's zone update had already woken it.

@@ -13,6 +13,10 @@ In the AC24 simulator comparison, the Apple Watch calorie source saved
 23.44 kcal after read access was granted. The baseline had no saved energy statistic.
 The real-Watch confirmation ride (AC22) is pending.
 
+`feature/ios-companion` is verified on the primary iPhone 13 and Series 12
+simulator pair. Both scripted rides saved, and phone-start and FTP transfer
+worked. The iPhone received no live metrics during either ride.
+
 ### ✅ Just Completed
 - [x] Set up the agent workflow: CLAUDE.md, docs/ (PRD draft, ARCHITECTURE, decisions, specs), verify.sh, hooks, reviewer, /spec /build /ship /drift (PR open).
 - [x] Merged PR #15: BLE log capture shares via the share sheet; GitHub upload and bundled token removed.
