@@ -10,7 +10,7 @@ Product: `docs/PRD.md`. How the loop works: `docs/WORKFLOW.md`.
 - Build: `xcodebuild build-for-testing -project CaPowHr.xcodeproj -scheme "CaPowHr Watch App" -destination id=<watch sim udid>`
 - Unit tests: `... test-without-building -only-testing:"CaPowHr Watch AppTests"`
 - Typecheck = the build. Lint: none configured (SwiftLint not installed).
-- Pick simulators by **UDID**, not name; two watchOS 27.0 runtimes make names ambiguous. **All testing uses the primary pair** in `scripts/sim-pair.env` (Apple Watch Series 12 46mm + iPhone 18 Pro Max); `verify.sh` and `sim-companion.sh` default to it. Override: `VERIFY_DEST=id=<udid>` / `VERIFY_IOS_DEST`, or `SIM_WATCH` / `SIM_PHONE`. Never erase a simulator.
+- Pick simulators by **UDID**, not name; two watchOS 27.0 runtimes make names ambiguous. **All testing uses the primary pair** in `scripts/sim-pair.env` (Apple Watch Series 12 46mm + iPhone 13); `verify.sh` and `sim-companion.sh` default to it. Override: `VERIFY_DEST=id=<udid>` / `VERIFY_IOS_DEST`, or `SIM_WATCH` / `SIM_PHONE`. Never erase a simulator.
 - New clone/worktree: `scripts/setup.sh` (installs `.githooks/`).
 
 ## Architecture boundaries (details: `docs/ARCHITECTURE.md`)

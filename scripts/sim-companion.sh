@@ -46,6 +46,10 @@ say() { echo "[sim-companion] $*" | tee -a "$LOG"; }
 source "$ROOT/scripts/sim-pair.env"
 PHONE="${SIM_PHONE:-$SIM_PRIMARY_PHONE}"
 WATCH="${SIM_WATCH:-$SIM_PRIMARY_WATCH}"
+if [[ -z "$PHONE" || -z "$WATCH" ]]; then
+    echo "ERROR: primary pair not set up; fill in scripts/sim-pair.env or set SIM_PHONE/SIM_WATCH" >&2
+    exit 2
+fi
 
 pair_state() {  # prints the pair's state, e.g. "(active, connected)", or nothing
     xcrun simctl list pairs -j | jq -r --arg w "$WATCH" --arg p "$PHONE" '

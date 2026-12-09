@@ -55,3 +55,33 @@ whether HR showed (and whether the ride saved with HR in Health). Commit it
 (`ios-companion: HR bisect results`) and push. Remove the worktrees
 afterwards. Report every file you changed (none outside `docs/diag/` is
 expected).
+
+---
+
+# After the HR bisect: primary pair set-up (Codex)
+
+The owner wants the primary simulator pair to be **Apple Watch Series 12
+(46mm) `3FA828A1-CC3E-4FC7-A310-179567BEDD69` + an iPhone 13**, replacing the
+iPhone 18 Pro Max. **Don't erase or delete any simulator.**
+
+1. Create an iPhone 13 simulator on the newest iOS runtime that supports it:
+   `xcrun simctl create "iPhone 13" com.apple.CoreSimulator.SimDeviceType.iPhone-13 <runtime id>`.
+   If no installed iOS runtime supports iPhone 13, stop and tell the owner
+   which runtimes you have.
+2. Unpair the Series 12 watch from the iPhone 18 Pro Max (`xcrun simctl
+   unpair <pair id>`; this keeps both simulators), then
+   `xcrun simctl pair 3FA828A1-CC3E-4FC7-A310-179567BEDD69 <iPhone 13 udid>`.
+   Boot both, and confirm `xcrun simctl list pairs` shows the new pair as
+   `(active, connected)`.
+3. Put the iPhone 13's UDID in `SIM_PRIMARY_PHONE=` in
+   `scripts/sim-pair.env`. Change nothing else.
+4. Run `scripts/verify.sh` (it now uses the primary pair), then
+   `scripts/sim-companion.sh demo`. If Health can't be granted by simctl,
+   ask the owner to open CaPowHr on both simulators and tap Allow, then
+   rerun.
+5. Commit `scripts/sim-pair.env`, the verify log saved as
+   `docs/diag/ios-companion-primary-pair-verify.log`,
+   `docs/diag/ios-companion-demo.log` and its PNGs
+   (`Primary pair: Series 12 + iPhone 13`) and push. Report the iPhone 13's
+   UDID and runtime, the new pair id and state, the verify summary, the
+   SIM-COMPANION SUMMARY, and the `sim-pair.env` diff.
