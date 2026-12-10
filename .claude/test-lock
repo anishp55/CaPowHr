@@ -10,3 +10,4 @@ CaPowHr Watch AppUITests/*.swift
 CaPowHr Watch AppTests/CalorieFixTests.swift
 CaPowHr Watch AppTests/IOSCompanionTests.swift
 CaPowHr Watch AppTests/IOSCompanionChartTests.swift
+CaPowHr iOS UITests/*.swift
