@@ -1,0 +1,58 @@
+=== VERIFY SUMMARY ===
+finished: 2026-12-09 20:42:17 EST
+commit: 4364769 (feature/ios-companion)
+fingerprint: abed671305790b98d17567f2755ccf15f74e9f74
+build+typecheck: PASS (14s)
+ios build: PASS (8s)
+lint: SKIP (no linter configured)
+unit tests: PASS (59s) — 86 passed, 0 failed
+ui tests: SKIP (set VERIFY_UI=1)
+RESULT: PASS
+
+=== CaPowHr Watch App Release — generic watchOS Simulator (last 20 lines) ===
+RegisterExecutionPolicyException /Users/anish.patel/src/CaPowHr/build/DerivedData-release/Build/Products/Release-iphonesimulator/CaPowHr.app (in target 'CaPowHr' from project 'CaPowHr')
+    cd /Users/anish.patel/src/CaPowHr
+    builtin-RegisterExecutionPolicyException /Users/anish.patel/src/CaPowHr/build/DerivedData-release/Build/Products/Release-iphonesimulator/CaPowHr.app
+
+Validate /Users/anish.patel/src/CaPowHr/build/DerivedData-release/Build/Products/Release-iphonesimulator/CaPowHr.app (in target 'CaPowHr' from project 'CaPowHr')
+    cd /Users/anish.patel/src/CaPowHr
+    builtin-validationUtility /Users/anish.patel/src/CaPowHr/build/DerivedData-release/Build/Products/Release-iphonesimulator/CaPowHr.app -validate-for-store -shallow-bundle -infoplist-subpath Info.plist
+
+Touch /Users/anish.patel/src/CaPowHr/build/DerivedData-release/Build/Products/Release-iphonesimulator/CaPowHr.app (in target 'CaPowHr' from project 'CaPowHr')
+    cd /Users/anish.patel/src/CaPowHr
+    /usr/bin/touch -c /Users/anish.patel/src/CaPowHr/build/DerivedData-release/Build/Products/Release-iphonesimulator/CaPowHr.app
+
+PruneExplicitPrecompiledModules /Users/anish.patel/src/CaPowHr/build/DerivedData-release/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/anish.patel/src/CaPowHr/build/DerivedData-release/SDKExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/anish.patel/src/CaPowHr/build/DerivedData-release/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+** BUILD SUCCEEDED **
+
+
+=== CaPowHr Release — generic iOS Simulator (last 20 lines) ===
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --entitlements /Users/anish.patel/src/CaPowHr/build/DerivedData-release/Build/Intermediates.noindex/CaPowHr.build/Release-iphonesimulator/CaPowHr.build/CaPowHr.app.xcent --timestamp\=none --generate-entitlement-der --strip-disallowed-xattrs /Users/anish.patel/src/CaPowHr/build/DerivedData-release/Build/Products/Release-iphonesimulator/CaPowHr.app
+
+Validate /Users/anish.patel/src/CaPowHr/build/DerivedData-release/Build/Products/Release-iphonesimulator/CaPowHr.app (in target 'CaPowHr' from project 'CaPowHr')
+    cd /Users/anish.patel/src/CaPowHr
+    builtin-validationUtility /Users/anish.patel/src/CaPowHr/build/DerivedData-release/Build/Products/Release-iphonesimulator/CaPowHr.app -validate-for-store -shallow-bundle -infoplist-subpath Info.plist
+
+ValidateEmbeddedBinary /Users/anish.patel/src/CaPowHr/build/DerivedData-release/Build/Products/Release-iphonesimulator/CaPowHr.app/Watch/CaPowHr\ Watch\ App.app (in target 'CaPowHr' from project 'CaPowHr')
+    cd /Users/anish.patel/src/CaPowHr
+    /Applications/Xcode.app/Contents/Developer/usr/bin/embeddedBinaryValidationUtility /Users/anish.patel/src/CaPowHr/build/DerivedData-release/Build/Products/Release-iphonesimulator/CaPowHr.app/Watch/CaPowHr\ Watch\ App.app -signing-cert - -info-plist-path /Users/anish.patel/src/CaPowHr/build/DerivedData-release/Build/Products/Release-iphonesimulator/CaPowHr.app/Info.plist
+
+PruneExplicitPrecompiledModules /Users/anish.patel/src/CaPowHr/build/DerivedData-release/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/anish.patel/src/CaPowHr/build/DerivedData-release/SDKExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/anish.patel/src/CaPowHr/build/DerivedData-release/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+** BUILD SUCCEEDED **
+
+
+=== git state ===
+?? docs/diag/virtualbike-debug-only.log
+4364769b117a871b7abd90baeefd3c61a9c39ac0
