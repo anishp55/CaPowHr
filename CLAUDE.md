@@ -75,5 +75,5 @@ Update `STATE.md` at session end (snapshot, not log).
 - `HeartRateSource.bike` raw value `"bike"` is stored on users' watches; renaming the case label is fine, the raw value is not.
 - The complication reads `lastWorkoutType` from the App Group, so write it through `AppSettings.lastWorkoutType` only.
 - FTMS fields are optional per flags bit; a missing field must not shift later offsets. Test with real captured hex frames.
-- Apple owns calories by default (Move ring); machine energy only when the user picks Equipment.
+- Cycling calories: Power owns them by default (watts × s ÷ 1004); Apple's estimate needs Active/Basal Energy read access or it saves 0.
 - Real-device behavior (BLE background, HealthKit save) can't be proven in the simulator; say so in the PR Dogfood notes.

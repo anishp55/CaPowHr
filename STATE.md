@@ -8,10 +8,12 @@ spec-driven, verify-don't-review workflow (specs, locked tests, verify hooks,
 independent reviewer) is being set up on `agent-workflow-setup`; the first real
 feature will trial `/spec` → `/build` → `/ship`.
 
-`feature/calorie-fix` passed all 41 unit tests and both AC21 simulator rides.
-In the AC24 simulator comparison, the Apple Watch calorie source saved
-23.44 kcal after read access was granted. The baseline had no saved energy statistic.
-The real-Watch confirmation ride (AC22) is pending.
+`feature/calorie-fix` is done and ready to merge: 41/41 unit tests, simulator
+checks (AC21, AC24), and the real-watch ride (AC22, 2026-12-08): 19.6 min at
+79.4 W saved 92.0 kcal (power formula 93.0), 11.3 min at 80.0 W saved 54.3
+(54.2); active and total calories saved; Move ring went up, not down.
+Next: the iPhone companion (`docs/specs/ios-companion-brief.md` on
+`feature/ios-companion`).
 
 `feature/ios-companion` passed all 74 unit tests and the demo, watch-started
 ride, and phone-started ride on the primary iPhone 13 and Series 12 simulator
@@ -35,7 +37,9 @@ color mismatch.
 - [ ] Review and edit `docs/PRD.md` (DRAFT; Strava and 3.0 scope questions), then merge the workflow PR.
 - [ ] Trial the workflow on a small feature: default the distance unit from the device locale.
 - [ ] On a real watch, confirm a full 20-second BLE log shares intact via Messages and Mail.
-- [ ] Verify on real hardware: FTMS Control Point handshake, and that a saved ride keeps its Move ring calories.
+- [ ] Verify on real hardware: FTMS Control Point handshake.
+- [ ] Optional: one real ride with Calories = Apple Watch, then revisit the locked AC3 copy ("Can read near zero on an indoor bike").
+- [ ] Report the calorie bug upstream (missing energy read permission; 2.2.1's joules/4184).
 - [ ] Decide the rest of the 3.0 scope (incl. keep/remove Strava) and trigger an Xcode Cloud build from `main`.
 - [ ] Delete stale local branches: `diag/2.2.1-ble-trace`, `state-refresh-2.2.1-readiness`, `fix/2.2.1-reconnect-and-distance`, `port/2.2.1-ftms-fixes`, `fix/calorie-source-setting`, `ios-companion-strava-wip`, `ble-log-share-sheet`.
 
