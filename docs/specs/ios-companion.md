@@ -189,8 +189,9 @@ anything.
 `CaPowHr Watch AppTests/IOSCompanionChartTests.swift`)
 
 34. AC34: Heart-rate and power zones use separate colour scales, each picked
-    only by its own zone index. HR (5 zones, matching Apple Fitness): Z1 blue,
-    Z2 cyan, Z3 green, Z4 orange, Z5 red. Power (7 zones): Z1 gray, Z2 blue,
+    only by its own zone index. HR (5 zones, matching Apple Fitness, confirmed
+    from the owner's Fitness screenshot): Z1 blue, Z2 cyan, Z3 lime, Z4
+    orange, Z5 pink. Power (7 zones): Z1 gray, Z2 blue,
     Z3 green, Z4 yellow, Z5 orange, Z6 red, Z7 purple. No zone → gray. An
     index outside the scale clamps to its nearest end.
 35. AC35: `RideHistory` keeps power and HR chart points (elapsed seconds,

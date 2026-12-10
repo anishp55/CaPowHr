@@ -10,12 +10,12 @@
 import Foundation
 
 enum ZoneColor: String, Equatable, CaseIterable {
-    case gray, blue, cyan, green, yellow, orange, red, purple
+    case gray, blue, cyan, lime, green, yellow, orange, red, pink, purple
 }
 
 enum ZonePalette {
     /// Matches Apple Fitness's five heart-rate zones.
-    static let heartRate: [ZoneColor] = [.blue, .cyan, .green, .orange, .red]
+    static let heartRate: [ZoneColor] = [.blue, .cyan, .lime, .orange, .pink]
     /// Seven cycling power zones.
     static let power: [ZoneColor] = [.gray, .blue, .green, .yellow, .orange, .red, .purple]
 

@@ -50,10 +50,10 @@ struct IOSCompanionChartTests {
 
     // MARK: - Zone colours (AC34)
 
-    @Test("AC34: heart-rate zones 1–5 are blue, cyan, green, orange, red (Apple Fitness)")
+    @Test("AC34: heart-rate zones 1–5 are blue, cyan, lime, orange, pink (Apple Fitness)")
     func ac34_heartRateScale() {
         let colours = (1...5).map { ZonePalette.heartRateColor(ZoneReading(index: $0, count: 5)) }
-        #expect(colours == [.blue, .cyan, .green, .orange, .red])
+        #expect(colours == [.blue, .cyan, .lime, .orange, .pink])
     }
 
     @Test("AC34: power zones 1–7 are gray, blue, green, yellow, orange, red, purple")
@@ -79,7 +79,7 @@ struct IOSCompanionChartTests {
     @Test("AC34: an index outside the scale clamps to its nearest end")
     func ac34_clamps() {
         #expect(ZonePalette.heartRateColor(ZoneReading(index: 0, count: 5)) == .blue)
-        #expect(ZonePalette.heartRateColor(ZoneReading(index: 6, count: 6)) == .red)
+        #expect(ZonePalette.heartRateColor(ZoneReading(index: 6, count: 6)) == .pink)
         #expect(ZonePalette.powerColor(ZoneReading(index: 9, count: 9)) == .purple)
     }
 
