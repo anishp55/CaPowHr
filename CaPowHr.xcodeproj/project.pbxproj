@@ -42,6 +42,13 @@
 			remoteGlobalIDString = 19D0A0202FB9B10000A1B2C3;
 			remoteInfo = CaPowHrComplicationsExtension;
 		};
+		BA9595ED30CA415A00437512 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 19B1A0BB2E78FB0D003B71A0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 19B1A0C02E78FB0D003B71A0;
+			remoteInfo = CaPowHr;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -78,6 +85,7 @@
 		19B1A0FA2E78FB0E003B71A0 /* CoreBluetooth.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreBluetooth.framework; path = System/Library/Frameworks/CoreBluetooth.framework; sourceTree = SDKROOT; };
 		19C7A5C92FB9A01100A1B2C3 /* Secrets.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = Secrets.xcconfig; path = Config/Secrets.xcconfig; sourceTree = "<group>"; };
 		19D0A0022FB9B10000A1B2C3 /* CaPowHrComplicationsExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = CaPowHrComplicationsExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		BA9595E930CA415A00437512 /* CaPowHr iOS UITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "CaPowHr iOS UITests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -144,6 +152,11 @@
 			path = Shared;
 			sourceTree = "<group>";
 		};
+		BA9595EA30CA415A00437512 /* CaPowHr iOS UITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = "CaPowHr iOS UITests";
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -177,6 +190,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		BA9595E630CA415A00437512 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		BACC1F2D30C84D1700D590BA /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -196,6 +216,7 @@
 				19D0A0132FB9B10000A1B2C3 /* CaPowHrComplications */,
 				19B1A0D92E78FB0E003B71A0 /* CaPowHr Watch AppTests */,
 				19B1A0E32E78FB0E003B71A0 /* CaPowHr Watch AppUITests */,
+				BA9595EA30CA415A00437512 /* CaPowHr iOS UITests */,
 				19B1A0C22E78FB0D003B71A0 /* Products */,
 				19E0AA012FB9C10000A1B2C3 /* Shared */,
 				19DBE6432E7A4B55008CF7C3 /* Recovered References */,
@@ -210,6 +231,7 @@
 				19B1A0D62E78FB0E003B71A0 /* CaPowHr Watch AppTests.xctest */,
 				19B1A0E02E78FB0E003B71A0 /* CaPowHr Watch AppUITests.xctest */,
 				19D0A0022FB9B10000A1B2C3 /* CaPowHrComplicationsExtension.appex */,
+				BA9595E930CA415A00437512 /* CaPowHr iOS UITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -344,6 +366,29 @@
 			productReference = 19D0A0022FB9B10000A1B2C3 /* CaPowHrComplicationsExtension.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
+		BA9595E830CA415A00437512 /* CaPowHr iOS UITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = BA9595F130CA415A00437512 /* Build configuration list for PBXNativeTarget "CaPowHr iOS UITests" */;
+			buildPhases = (
+				BA9595E530CA415A00437512 /* Sources */,
+				BA9595E630CA415A00437512 /* Frameworks */,
+				BA9595E730CA415A00437512 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				BA9595EE30CA415A00437512 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				BA9595EA30CA415A00437512 /* CaPowHr iOS UITests */,
+			);
+			name = "CaPowHr iOS UITests";
+			packageProductDependencies = (
+			);
+			productName = "CaPowHr iOS UITests";
+			productReference = BA9595E930CA415A00437512 /* CaPowHr iOS UITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -351,7 +396,7 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
-				LastSwiftUpdateCheck = 1640;
+				LastSwiftUpdateCheck = 2720;
 				LastUpgradeCheck = 1640;
 				TargetAttributes = {
 					19B1A0C02E78FB0D003B71A0 = {
@@ -367,6 +412,10 @@
 					19B1A0DF2E78FB0E003B71A0 = {
 						CreatedOnToolsVersion = 16.4;
 						TestTargetID = 19B1A0C62E78FB0D003B71A0;
+					};
+					BA9595E830CA415A00437512 = {
+						CreatedOnToolsVersion = 27.2;
+						TestTargetID = 19B1A0C02E78FB0D003B71A0;
 					};
 				};
 			};
@@ -389,6 +438,7 @@
 				19D0A0202FB9B10000A1B2C3 /* CaPowHrComplicationsExtension */,
 				19B1A0D52E78FB0E003B71A0 /* CaPowHr Watch AppTests */,
 				19B1A0DF2E78FB0E003B71A0 /* CaPowHr Watch AppUITests */,
+				BA9595E830CA415A00437512 /* CaPowHr iOS UITests */,
 			);
 		};
 /* End PBXProject section */
@@ -429,6 +479,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		BA9595E730CA415A00437512 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -454,6 +511,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		19D0A0212FB9B10000A1B2C3 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BA9595E530CA415A00437512 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -489,6 +553,11 @@
 			isa = PBXTargetDependency;
 			target = 19D0A0202FB9B10000A1B2C3 /* CaPowHrComplicationsExtension */;
 			targetProxy = 19D0A0402FB9B10000A1B2C3 /* PBXContainerItemProxy */;
+		};
+		BA9595EE30CA415A00437512 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 19B1A0C02E78FB0D003B71A0 /* CaPowHr */;
+			targetProxy = BA9595ED30CA415A00437512 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -890,6 +959,51 @@
 			};
 			name = Release;
 		};
+		BA9595EF30CA415A00437512 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 5PR69DX6MH;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.anishp55.CaPowHr-iOS-UITests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = CaPowHr;
+			};
+			name = Debug;
+		};
+		BA9595F030CA415A00437512 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 5PR69DX6MH;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.anishp55.CaPowHr-iOS-UITests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = CaPowHr;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -943,6 +1057,15 @@
 			buildConfigurations = (
 				19D0A0312FB9B10000A1B2C3 /* Debug */,
 				19D0A0322FB9B10000A1B2C3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		BA9595F130CA415A00437512 /* Build configuration list for PBXNativeTarget "CaPowHr iOS UITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BA9595EF30CA415A00437512 /* Debug */,
+				BA9595F030CA415A00437512 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

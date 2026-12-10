@@ -1,0 +1,35 @@
+=== scripts/verify.sh ===
+=== VERIFY SUMMARY ===
+finished: 2026-12-09 21:17:36 EST
+commit: 5ff248f (feature/ios-companion) + uncommitted changes
+fingerprint: 36c21949a6144db2734807757a1ec9b2a8b2451b
+build+typecheck: PASS (6s)
+ios build: PASS (3s)
+lint: SKIP (no linter configured)
+unit tests: PASS (54s) — 86 passed, 0 failed
+ui tests: SKIP (set VERIFY_UI=1)
+RESULT: PASS
+
+=== VERIFY_UI=1 scripts/verify.sh ===
+=== VERIFY SUMMARY ===
+finished: 2026-12-09 21:24:28 EST
+commit: 5ff248f (feature/ios-companion) + uncommitted changes
+fingerprint: 36c21949a6144db2734807757a1ec9b2a8b2451b
+build+typecheck: PASS (4s)
+ios build: PASS (3s)
+lint: SKIP (no linter configured)
+unit tests: PASS (54s) — 86 passed, 0 failed
+ui tests: PASS (180s) — 3 passed, 0 failed
+ios ui tests: PASS (163s) — 2 passed, 0 failed
+RESULT: PASS
+
+=== iOS UI test results and attachments ===
+Result bundle: build/DerivedData-verify-ios/ios-ui-tests.xcresult
+CompanionUITests/testAC22_startScreenOffersFourWorkouts(): Passed, 1 screenshot (start)
+CompanionUITests/testAC31_demoRideScreens(): Passed, 5 screenshots (live-cycling, stale, paused, run, ended)
+
+=== git state ===
+ M CaPowHr.xcodeproj/project.pbxproj
+ M CaPowHr.xcodeproj/xcshareddata/xcschemes/CaPowHr.xcscheme
+?? docs/diag/ios-companion-ui-tests.log
+5ff248fe34ede3acc7a48c3bfcda5c38b96ad8df
