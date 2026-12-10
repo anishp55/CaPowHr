@@ -1,5 +1,5 @@
 # CaPowHr
-**Last Updated:** 2026-12-09
+**Last Updated:** 2026-12-09 (evening)
 **Status:** active
 
 ### 🎯 Current Phase
@@ -15,15 +15,15 @@ checks (AC21, AC24), and the real-watch ride (AC22, 2026-12-08): 19.6 min at
 Next: the iPhone companion (`docs/specs/ios-companion-brief.md` on
 `feature/ios-companion`).
 
-`feature/ios-companion` passed all 74 unit tests and the demo, watch-started
-ride, and phone-started ride on the primary iPhone 13 and Series 12 simulator
-pair. Both rides saved and the simulator mirroring stand-in delivered live
-power, the power zone, and the ride-ended event to the iPhone.
-
-The owner confirmed live mirroring and saved heart rate for a phone-started
-ride on the iPhone 14 Pro and Series 12 with Debug build `bf62f8c`. The owner
-deferred the watch-started test and reported an iPhone heart-rate zone bar
-color mismatch.
+`feature/ios-companion` (calorie-fix merged in at `1eb7cc5`, so one PR
+carries both) is close to shipping. Tagged `ios-companion-verified-2026-12-09`
+at `e862eee`. Codex verified it: 86/86 unit tests (counted from the
+`.xcresult` now), 3 watch UI tests, 2 iOS UI tests (locked), and Release
+builds for both schemes. On the owner's iPhone 14 Pro and Series 12, a
+phone-started ride mirrored live with heart rate and saved. In the
+simulator, the WatchConnectivity stand-in (AC33) shows the phone's live
+screen, zone-coloured graphs (AC34–AC36) and ride end. Real mirroring
+can't work between simulators (a known Apple issue).
 
 ### ✅ Just Completed
 - [x] Set up the agent workflow: CLAUDE.md, docs/ (PRD draft, ARCHITECTURE, decisions, specs), verify.sh, hooks, reviewer, /spec /build /ship /drift (PR open).
@@ -34,6 +34,10 @@ color mismatch.
 - [x] Released 2.2.1; tagged `v2.2.1` and the `v2.2` baseline.
 
 ### 🚀 Next Steps
+- [ ] Owner device rides: (1) start on the watch with the phone nearby, check the phone shows it live, then turn the phone's Bluetooth off mid-ride and save; (2) a short ride with Bluetooth off from the start (AC28).
+- [ ] Docs for ios-companion: `decisions.md` (watch-only → companion, WatchConnectivity back; phone reads Health, watch applies zones; AC33 stand-in; primary sim pair; HR/power zone colours and graphs), `ARCHITECTURE.md`, a `CLAUDE.md` lesson on simulator mirroring, spec ticks and Deviations.
+- [ ] `/ship ios-companion`: one PR to `main` covering calorie-fix and the companion (Codex runs `VERIFY_UI=1`); then delete `feature/calorie-fix` and `checkpoint/ios-companion-working-e862eee`.
+- [ ] New session: `feature/phone-controls` from `feature/ios-companion` (draft ACs in the claude.ai project: `claude/phone-controls-ACs-draft.md`): Pause/Resume/End from the phone, Save/Discard on both, pairing during a phone-started ride, the re-pairing Start-button bug, and the "phone connects to the bike like FITIV" question.
 - [ ] Review and edit `docs/PRD.md` (DRAFT; Strava and 3.0 scope questions), then merge the workflow PR.
 - [ ] Trial the workflow on a small feature: default the distance unit from the device locale.
 - [ ] On a real watch, confirm a full 20-second BLE log shares intact via Messages and Mail.
@@ -52,4 +56,4 @@ color mismatch.
 - [ ] A few XCUITest flows (start → stop → summary) to replace the template UI tests.
 
 ### 🛑 Blockers & Known Issues
-- None.
+- Since the App Store build: after the watch app sits in the background overnight, connecting to Grupetto again leaves the Start button disabled until the app is force-quit (`connectedDevices` stays empty). Needs a BLE log captured while stuck. Tracked for phone-controls.
