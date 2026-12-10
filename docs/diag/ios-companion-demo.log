@@ -1,4 +1,4 @@
-[sim-companion] scenario=demo phone=84D03353-4D3A-44B4-A59C-188AFA3C2F65 watch=3FA828A1-CC3E-4FC7-A310-179567BEDD69 commit=cf74a10
+[sim-companion] scenario=demo phone=84D03353-4D3A-44B4-A59C-188AFA3C2F65 watch=3FA828A1-CC3E-4FC7-A310-179567BEDD69 commit=11d6057
 [sim-companion] pair state: (active, connected)
 [sim-companion] building CaPowHr (Debug) for the iPhone simulator
 [sim-companion] simctl privacy can't grant Health: Allow Health on both simulators if asked
@@ -6,20 +6,20 @@
 [watch] Filtering the log data using "subsystem == "capowhr""
 [phone] getpwuid_r did not find a match for uid 502
 [phone] Filtering the log data using "subsystem == "capowhr""
-com.anishp55.CaPowHr: 72594
+com.anishp55.CaPowHr: 74441
 [phone] Timestamp               Ty Process[PID:TID]
-[phone] 2026-12-08 23:57:53.221 Df CaPowHr[72594:257e9c] [capowhr:companion] companion demo feed started
-[phone] 2026-12-08 23:57:53.290 Df CaPowHr[72594:257e9c] [capowhr:zones] zone context not sent: watch session not active
-[phone] 2026-12-08 23:58:04.183 Df CaPowHr[72594:257e9c] [capowhr:zones] zone context sent: preferred=false ftp=-1.000000
+[phone] 2026-12-09 19:55:16.539 Df CaPowHr[74441:3f074b] [capowhr:companion] companion demo feed started
+[phone] 2026-12-09 19:55:16.666 Df CaPowHr[74441:3f074b] [capowhr:zones] zone context sent: preferred=false ftp=-1.000000
 [watch] Timestamp               Ty Process[PID:TID]
-[watch] 2026-12-08 23:58:11.361 Df CaPowHr Watch App[72732:25862b] [capowhr:zones] zone context stored: preferred=false ftp=200.000000
-[watch] 2026-12-08 23:58:11.361 Df CaPowHr Watch App[72732:25862b] [capowhr:zones] zone context stored: preferred=false ftp=-1.000000
-[phone] 2026-12-08 23:58:51.254 Df CaPowHr[72594:257e9c] [capowhr:companion] companion demo feed ended
+[watch] 2026-12-09 19:55:20.868 Df CaPowHr Watch App[74540:3f0d69] [capowhr:zones] zone context stored: preferred=false ftp=200.000000
+[watch] 2026-12-09 19:55:20.870 Df CaPowHr Watch App[74540:3f0d69] [capowhr:zones] zone context stored: preferred=false ftp=-1.000000
+[watch] 2026-12-09 19:55:21.057 Df CaPowHr Watch App[74540:3f0d69] [capowhr:zones] zone context stored: preferred=false ftp=-1.000000
+[phone] 2026-12-09 19:56:14.540 Df CaPowHr[74441:3f074b] [capowhr:companion] companion demo feed ended
 
 === SIM-COMPANION SUMMARY ===
-scenario: demo  result: DONE  seconds: 67
+scenario: demo  result: DONE  seconds: 78
 watch: mirroring started=0 sent=0 send failed=0
 phone: mirrored session=0 received=0
 debug transport (AC33): watch sent=0 ended=0 unreachable=0 phone received=0 phone ride ended=0
 zones: zone context sent: preferred=false ftp=-1.000000;zone context stored: preferred=false ftp=-1.000000;zone context stored: preferred=false ftp=200.000000;
-screenshots: 5
+screenshots: 10
