@@ -23,8 +23,16 @@ struct PhoneRootView: View {
             }
         }
         .task {
-            await session.requestAuthorization()
-            zonePublisher.publish()
+            #if DEBUG
+            // UI tests (AC31): skip the Health sheet, which would cover the app.
+            let skipHealth = UserDefaults.standard.bool(forKey: "skipHealthAuthorization")
+            #else
+            let skipHealth = false
+            #endif
+            if !skipHealth {
+                await session.requestAuthorization()
+                zonePublisher.publish()
+            }
             #if DEBUG
             CompanionDemoFeed.startIfRequested(session: session)
             #endif
@@ -204,6 +212,8 @@ private struct HeroMetric: View {
             if let graph {
                 ZoneLineGraph(points: graph, color: graphColor)
                     .frame(height: 72)
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel(idPrefix == "hr" ? "Heart rate graph" : "Power graph")
                     .accessibilityIdentifier("\(idPrefix).graph")
             }
         }

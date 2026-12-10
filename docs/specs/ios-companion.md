@@ -388,9 +388,19 @@ anything.
   already active when the scripted start fires, it now schedules the pause
   and stop anyway instead of doing nothing. `phone-start` relies on this to
   end a ride the phone started.
-- AC31 (iOS UI tests) is written after the screens, not before. The test
-  target doesn't exist yet; its tests will be written and locked once Codex
-  adds it.
+- AC31 (iOS UI tests) is written after the screens, not before, so it has
+  no red phase. The tests are in `CaPowHr iOS UITests/CompanionUITests.swift`
+  (folder-synced; Codex creates the target in Xcode), and they're locked
+  after their first validated run. Two app changes support them: the DEBUG
+  launch argument `-skipHealthAuthorization 1` skips the Health sheet, which
+  would cover the app, and each graph is a single accessibility element. The
+  demo's gap is now 8 s (stale ~24–29 s) so the tests can catch it; the
+  pause, Run and end move to 33–38 s, 43–56 s and 60 s.
+- `verify.sh` test counts now come from each step's `.xcresult` bundle
+  (`xcresulttool`), so an interleaved log line can't drop a test from the
+  count. If the bundle can't be read, the old log count is used and marked
+  "(from log)". `VERIFY_UI=1` also runs the iOS UI tests on the primary
+  iPhone.
 - Phone verify run (`docs/diag/ios-companion-phone-verify.log`, commit
   1080f88): watch build, iOS build and 74 tests passed. All three simulator
   scenarios stopped at install: the iOS `Info.plist` still had

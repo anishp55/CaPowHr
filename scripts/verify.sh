@@ -30,6 +30,7 @@ STATE_DIR="$ROOT/.claude/.verify-state"
 PROJECT="CaPowHr.xcodeproj"
 SCHEME="CaPowHr Watch App"
 IOS_SCHEME="CaPowHr"
+IOS_UI_TARGET="CaPowHr iOS UITests"
 UNIT_TARGET="CaPowHr Watch AppTests"
 UI_TARGET="CaPowHr Watch AppUITests"
 DERIVED="$ROOT/build/DerivedData-verify"
@@ -182,23 +183,36 @@ else
 fi
 
 count_tests() {
-    # Prints "<passed> passed, <failed> failed" for the section of the log after marker $1.
-    # Counts each parameterized case. Matches the "' passed on '" fragment
-    # anywhere in a line, because xcodebuild's own log lines can interleave
-    # with (and split) a "Test case '...'" line.
-    local marker="$1"
+    # Prints "<passed> passed, <failed> failed" for one test step.
+    # $1: the step's log marker; $2: its .xcresult bundle.
+    # The bundle's summary is exact. The log fallback can miss a result when
+    # xcodebuild's own log lines split a "Test case" line, so it says "(from log)".
+    local marker="$1" bundle="${2:-}"
+    if [[ -n "$bundle" && -d "$bundle" ]]; then
+        local counts
+        counts="$(xcrun xcresulttool get test-results summary --path "$bundle" --format json 2>/dev/null |
+            jq -r 'select(.passedTests != null) |
+                "\(.passedTests) passed, \(.failedTests) failed" +
+                (if (.skippedTests // 0) > 0 then ", \(.skippedTests) skipped" else "" end)' 2>/dev/null)"
+        if [[ -n "$counts" ]]; then
+            echo "$counts"
+            return
+        fi
+    fi
     local section
     section="$(awk -v m="$marker" 'index($0, m) {found=1} found' "$LOG" | grep -v "^Test suite '")"
     local passed failed
     passed="$(grep -c "' passed on '" <<<"$section")"
     failed="$(grep -c "' failed on '" <<<"$section")"
-    echo "$passed passed, $failed failed"
+    echo "$passed passed, $failed failed (from log)"
 }
 
 # 3. Unit tests.
 if [[ $BUILD_OK -eq 1 ]]; then
-    run_step "unit tests" "${XCB[@]}" test-without-building -only-testing:"$UNIT_TARGET"
-    SUMMARY[${#SUMMARY[@]}-1]+=" — $(count_tests "--- unit tests:")"
+    rm -rf "$DERIVED/unit-tests.xcresult"
+    run_step "unit tests" "${XCB[@]}" test-without-building -only-testing:"$UNIT_TARGET" \
+        -resultBundlePath "$DERIVED/unit-tests.xcresult"
+    SUMMARY[${#SUMMARY[@]}-1]+=" — $(count_tests "--- unit tests:" "$DERIVED/unit-tests.xcresult")"
 else
     SUMMARY+=("unit tests: NOT RUN (build failed)")
 fi
@@ -206,10 +220,22 @@ fi
 # 4. UI tests (opt-in).
 if [[ "${VERIFY_UI:-0}" == "1" ]]; then
     if [[ $BUILD_OK -eq 1 ]]; then
-        run_step "ui tests" "${XCB[@]}" test-without-building -only-testing:"$UI_TARGET"
-        SUMMARY[${#SUMMARY[@]}-1]+=" — $(count_tests "--- ui tests:")"
+        rm -rf "$DERIVED/ui-tests.xcresult"
+        run_step "ui tests" "${XCB[@]}" test-without-building -only-testing:"$UI_TARGET" \
+            -resultBundlePath "$DERIVED/ui-tests.xcresult"
+        SUMMARY[${#SUMMARY[@]}-1]+=" — $(count_tests "--- ui tests:" "$DERIVED/ui-tests.xcresult")"
     else
         SUMMARY+=("ui tests: NOT RUN (build failed)")
+    fi
+    # 4b. iOS companion UI tests (ios-companion AC31), on the primary iPhone.
+    if [[ $IOS_BUILD_OK -eq 1 ]]; then
+        rm -rf "$DERIVED-ios/ios-ui-tests.xcresult"
+        run_step "ios ui tests" xcodebuild -project "$PROJECT" -scheme "$IOS_SCHEME" \
+            -destination "$IOS_DEST" -derivedDataPath "$DERIVED-ios" \
+            test -only-testing:"$IOS_UI_TARGET" -resultBundlePath "$DERIVED-ios/ios-ui-tests.xcresult"
+        SUMMARY[${#SUMMARY[@]}-1]+=" — $(count_tests "--- ios ui tests:" "$DERIVED-ios/ios-ui-tests.xcresult")"
+    else
+        SUMMARY+=("ios ui tests: NOT RUN (ios build failed)")
     fi
 else
     SUMMARY+=("ui tests: SKIP (set VERIFY_UI=1)")

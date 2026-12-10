@@ -12,13 +12,14 @@
 import Foundation
 
 enum CompanionDemoFeed {
-    /// Seconds 21–25 send nothing, so the screen goes stale (> 3 s).
-    static let gap = 21...25
-    /// Seconds 31–35 are paused.
-    static let paused = 31...35
-    /// Seconds 41–55 are a Run.
-    static let run = 41...55
-    static let endAt = 58
+    /// Seconds 21–28 send nothing, so the screen is stale from ~24 s to 29 s
+    /// (long enough for the UI tests to see it).
+    static let gap = 21...28
+    /// Seconds 33–38 are paused.
+    static let paused = 33...38
+    /// Seconds 43–56 are a Run.
+    static let run = 43...56
+    static let endAt = 60
 
     private static var timer: Timer?
 
