@@ -184,6 +184,31 @@ anything.
     mirroring call itself still needs real devices (AC27). Device builds don't
     compile this code.
 
+**Zone colours and graphs** (added 2026-12-09, owner request; pure parts in
+`Shared/ZonePalette.swift`, `Shared/RideHistory.swift`; tests in
+`CaPowHr Watch AppTests/IOSCompanionChartTests.swift`)
+
+34. AC34: Heart-rate and power zones use separate colour scales, each picked
+    only by its own zone index. HR (5 zones, matching Apple Fitness): Z1 blue,
+    Z2 cyan, Z3 green, Z4 orange, Z5 red. Power (7 zones): Z1 gray, Z2 blue,
+    Z3 green, Z4 yellow, Z5 orange, Z6 red, Z7 purple. No zone → gray. An
+    index outside the scale clamps to its nearest end.
+35. AC35: `RideHistory` keeps power and HR chart points (elapsed seconds,
+    value, zone) from each applied snapshot. A missing value adds no point
+    to that series. Paused snapshots and a repeated elapsed time add nothing.
+    An elapsed time lower than the last one (a new ride) clears both series
+    first. Points more than 10 minutes older than the newest are dropped.
+    `segments` splits a series wherever consecutive points are more than 5 s
+    apart, so a dropout draws as a gap. `CompanionRideState` updates its
+    history only for snapshots it applies (AC7), and clears it when mirroring
+    starts.
+36. AC36: On the ride screen, the hero power and the HR each show a line
+    graph of the last 10 minutes in place of the zone bar. Each part of the
+    line is coloured by that sample's zone (AC34), with a break wherever
+    there's a gap. The zone label ("Z3", "FTP pending") stays as text beside
+    the value. The speed hero for Run and Walk has no graph. (Checked in the
+    simulator screenshots and AC31.)
+
 **End-to-end**
 26. AC26 (simulator, Codex): `scripts/sim-companion.sh ride` and
     `phone-start` each log `mirroring started` and about 180 sent snapshots
@@ -300,6 +325,7 @@ anything.
 - [ ] 12. Codex (Xcode): add the `CaPowHr iOS UITests` target; Claude writes the tests (AC31).
 - [ ] 13. Codex: run `sim-companion.sh` (`demo`, `ride`, `phone-start`) and `VERIFY_UI=1 scripts/verify.sh`; push logs and screenshots. Claude checks them (AC26, AC31).
 - [x] 13b. Simulator stand-in for mirroring (AC33): verified on the primary pair.
+- [ ] 13c. Zone colours and graphs (AC34–AC36): failing tests first, then implementation.
 - [ ] 14. Owner: device rides (AC27, AC28).
 - [ ] 15. Docs: a `decisions.md` entry reversing 2026-09-03 (watch-only) for
       this fork (and WatchConnectivity coming back); update the `CLAUDE.md` boundary ("no code in the iOS
@@ -399,6 +425,11 @@ anything.
 - Mirroring now starts only once the watch session reports `.running`.
   Apple forum reports (thread 804276) say a request made earlier can fail on
   real devices.
+- AC34–AC36 (owner request, 2026-12-09, after the device test showed HR Z2
+  green on the phone but cyan in Apple Fitness): separate HR and power
+  colour scales, and line graphs in place of the zone bars. The tests in
+  `IOSCompanionChartTests.swift` and their stubs are pushed red, like task 1.
+  The graphs are drawn with SwiftUI shapes, so no new framework is needed.
 - AC11 adds two cases the AC text doesn't list: a gap of exactly 5 s still
   holds the watts (the limit is "more than 5 s"), and the best window is found
   inside a longer ride whatever the input order.

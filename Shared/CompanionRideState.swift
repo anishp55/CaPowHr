@@ -25,6 +25,9 @@ struct CompanionRideState: Equatable {
     /// When the last *applied* snapshot arrived (ignored ones don't count).
     private(set) var lastReceivedAt: Date?
     private var lastAppliedSentAt: Date?
+    /// Chart history for the ride screen (AC35). Wired up after the tests
+    /// are locked.
+    private(set) var history = RideHistory()
 
     /// A new mirrored session: forget any previous ride.
     mutating func mirroringStarted(at date: Date) {
