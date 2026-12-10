@@ -1,5 +1,8 @@
 import Foundation
 
+// DEBUG only: simulator test tooling (calorie-fix AC23), never shipped.
+#if DEBUG
+
 /// Fake bike settings for testing in the simulator, which has no Bluetooth.
 /// Read from `UserDefaults`, so launch arguments work, e.g.
 /// `-virtualBikeWatts 150 -virtualBikeCadence 90 -virtualBikeSpeedMps 8.5`.
@@ -65,3 +68,4 @@ struct ScriptedRideConfig {
             : defaults.double(forKey: Self.startDelayKey)
     }
 }
+#endif
