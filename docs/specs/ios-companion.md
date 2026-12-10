@@ -326,7 +326,7 @@ anything.
 - [ ] 12. Codex (Xcode): add the `CaPowHr iOS UITests` target; Claude writes the tests (AC31).
 - [ ] 13. Codex: run `sim-companion.sh` (`demo`, `ride`, `phone-start`) and `VERIFY_UI=1 scripts/verify.sh`; push logs and screenshots. Claude checks them (AC26, AC31).
 - [x] 13b. Simulator stand-in for mirroring (AC33): verified on the primary pair.
-- [ ] 13c. Zone colours and graphs (AC34–AC36): failing tests first, then implementation.
+- [ ] 13c. Zone colours and graphs (AC34–AC36): red run validated (`7b423aa`), tests locked (`219b061`), implemented; awaiting Codex.
 - [ ] 14. Owner: device rides (AC27, AC28).
 - [ ] 15. Docs: a `decisions.md` entry reversing 2026-09-03 (watch-only) for
       this fork (and WatchConnectivity coming back); update the `CLAUDE.md` boundary ("no code in the iOS
@@ -431,6 +431,13 @@ anything.
   colour scales, and line graphs in place of the zone bars. The tests in
   `IOSCompanionChartTests.swift` and their stubs are pushed red, like task 1.
   The graphs are drawn with SwiftUI shapes, so no new framework is needed.
+- AC36 implementation: the graph's x axis fills from the ride's first point
+  across 10 minutes, then scrolls. The y axis fits the visible values with
+  a little padding (at least ±5). Same-colour stretches are drawn as one
+  line, joined to the next colour. The zone label moved beside the big
+  value, in its zone's colour. The demo feed now sweeps power across
+  several zones (FTP 200) and HR across zones 1–2 instead of holding
+  215 W / 142 bpm, so the graphs show colour changes.
 - AC11 adds two cases the AC text doesn't list: a gap of exactly 5 s still
   holds the watts (the limit is "more than 5 s"), and the best window is found
   inside a longer ride whatever the input order.

@@ -25,8 +25,7 @@ struct CompanionRideState: Equatable {
     /// When the last *applied* snapshot arrived (ignored ones don't count).
     private(set) var lastReceivedAt: Date?
     private var lastAppliedSentAt: Date?
-    /// Chart history for the ride screen (AC35). Wired up after the tests
-    /// are locked.
+    /// Chart history for the ride screen (AC35): only applied snapshots.
     private(set) var history = RideHistory()
 
     /// A new mirrored session: forget any previous ride.
@@ -34,6 +33,7 @@ struct CompanionRideState: Equatable {
         phase = .waiting
         lastReceivedAt = nil
         lastAppliedSentAt = nil
+        history = RideHistory()
     }
 
     /// Applies a snapshot unless it isn't newer than the last applied one
@@ -44,6 +44,7 @@ struct CompanionRideState: Equatable {
         lastAppliedSentAt = snapshot.sentAt
         lastReceivedAt = date
         phase = .live(snapshot)
+        history.append(snapshot)
     }
 
     mutating func tick(now: Date) {

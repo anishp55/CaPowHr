@@ -46,26 +46,35 @@ enum CompanionDemoFeed {
         }
     }
 
-    /// Fixed values so the UI tests can check exact text:
-    /// cycling = 215 W, Z3/7 power, 142 bpm, Z2/5 HR; run = 3.0 m/s.
+    /// Power sweeps 100–250 W across power zones (FTP 200), and heart rate
+    /// moves between 116 and 140 bpm across HR zones 1 and 2 (the owner's
+    /// Apple zones: Z2 is 132–142), so the graphs show their colours (AC36).
     static func makeSnapshot(second: Int, sentAt: Date) -> LiveRideSnapshot {
         let isRun = run.contains(second)
+        let t = Double(second)
+        let watts = (175 + 75 * sin(t / 5)).rounded()
+        let bpm = (128 + 12 * sin(t / 8)).rounded()
         return LiveRideSnapshot(
             sentAt: sentAt,
             workoutType: isRun ? "indoorRun" : "indoorCycle",
             distanceUnit: "miles",
             isPaused: paused.contains(second),
-            elapsedSeconds: Double(second),
-            powerWatts: isRun ? nil : 215,
-            heartRateBpm: 142,
+            elapsedSeconds: t,
+            powerWatts: isRun ? nil : watts,
+            heartRateBpm: bpm,
             cadenceRpm: isRun ? nil : 88,
             speedMps: isRun ? 3.0 : 8.13,
-            distanceMeters: Double(second) * 8,
-            activeKcal: Double(second) * 0.2,
-            hrZone: ZoneReading(index: 2, count: 5),
-            powerZone: isRun ? nil : ZoneReading(index: 3, count: 7),
+            distanceMeters: t * 8,
+            activeKcal: t * 0.2,
+            hrZone: ZoneReading(index: zoneIndex(bpm, upperBounds: [131, 142, 153, 164]), count: 5),
+            powerZone: isRun ? nil : ZoneReading(index: zoneIndex(watts, upperBounds: PowerZonePlan.boundaries(ftpWatts: 200)), count: 7),
             powerZoneStatus: isRun ? .unavailable : .custom
         )
+    }
+
+    /// 1-based zone: one more than the number of upper bounds at or below the value.
+    private static func zoneIndex(_ value: Double, upperBounds: [Double]) -> Int {
+        upperBounds.filter { value >= $0 }.count + 1
     }
 }
 #endif

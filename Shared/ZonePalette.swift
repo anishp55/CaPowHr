@@ -21,13 +21,17 @@ enum ZonePalette {
 
     /// nil → gray; an index outside 1...5 clamps to the nearest end.
     static func heartRateColor(_ zone: ZoneReading?) -> ZoneColor {
-        // STUB (red phase): implemented after the tests are locked.
-        .gray
+        color(for: zone, in: heartRate)
     }
 
     /// nil → gray; an index outside 1...7 clamps to the nearest end.
     static func powerColor(_ zone: ZoneReading?) -> ZoneColor {
-        // STUB (red phase): implemented after the tests are locked.
-        .gray
+        color(for: zone, in: power)
+    }
+
+    private static func color(for zone: ZoneReading?, in palette: [ZoneColor]) -> ZoneColor {
+        guard let zone else { return .gray }
+        let position = min(max(zone.index, 1), palette.count) - 1
+        return palette[position]
     }
 }

@@ -123,25 +123,28 @@ struct RideView: View {
                 HeroMetric(
                     value: CompanionFormatter.power(snapshot.powerWatts),
                     zoneLabel: CompanionFormatter.powerZone(snapshot.powerZone, status: snapshot.powerZoneStatus),
-                    zone: snapshot.powerZone,
-                    valueID: "hero.value",
-                    zoneID: "hero.zone"
+                    zoneColor: ZonePalette.powerColor(snapshot.powerZone),
+                    graph: state.history.power,
+                    graphColor: ZonePalette.powerColor,
+                    idPrefix: "hero"
                 )
             } else {
                 HeroMetric(
                     value: CompanionFormatter.speed(snapshot.speedMps, unitRaw: unit),
                     zoneLabel: nil,
-                    zone: nil,
-                    valueID: "hero.value",
-                    zoneID: "hero.zone"
+                    zoneColor: .gray,
+                    graph: nil,
+                    graphColor: ZonePalette.powerColor,
+                    idPrefix: "hero"
                 )
             }
             HeroMetric(
                 value: CompanionFormatter.heartRate(snapshot.heartRateBpm),
                 zoneLabel: CompanionFormatter.zone(snapshot.hrZone),
-                zone: snapshot.hrZone,
-                valueID: "hr.value",
-                zoneID: "hr.zone"
+                zoneColor: ZonePalette.heartRateColor(snapshot.hrZone),
+                graph: state.history.heartRate,
+                graphColor: ZonePalette.heartRateColor,
+                idPrefix: "hr"
             )
             LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible()), GridItem(.flexible())], spacing: 12) {
                 GridMetric(title: "Time", value: CompanionFormatter.elapsed(snapshot.elapsedSeconds), identifier: "grid.time")
@@ -172,59 +175,134 @@ private struct BannerText: View {
     }
 }
 
+/// A big value with its zone label, and a 10-minute line graph (AC36).
 private struct HeroMetric: View {
     let value: String
     let zoneLabel: String?
-    let zone: ZoneReading?
-    let valueID: String
-    let zoneID: String
+    let zoneColor: ZoneColor
+    /// nil: no graph (the speed hero).
+    let graph: [ChartPoint]?
+    let graphColor: (ZoneReading?) -> ZoneColor
+    let idPrefix: String
 
     var body: some View {
-        VStack(spacing: 6) {
-            if let zoneLabel {
-                ZoneBand(label: zoneLabel, zone: zone)
-                    .accessibilityIdentifier(zoneID)
+        VStack(spacing: 4) {
+            HStack(alignment: .firstTextBaseline, spacing: 10) {
+                Text(value)
+                    .font(.system(size: 64, weight: .bold, design: .rounded))
+                    .monospacedDigit()
+                    .minimumScaleFactor(0.5)
+                    .lineLimit(1)
+                    .accessibilityIdentifier("\(idPrefix).value")
+                if let zoneLabel {
+                    Text(zoneLabel)
+                        .font(.title2.bold())
+                        .foregroundStyle(Color(zoneColor))
+                        .accessibilityIdentifier("\(idPrefix).zone")
+                }
             }
-            Text(value)
-                .font(.system(size: 64, weight: .bold, design: .rounded))
-                .monospacedDigit()
-                .minimumScaleFactor(0.5)
-                .lineLimit(1)
-                .accessibilityIdentifier(valueID)
+            if let graph {
+                ZoneLineGraph(points: graph, color: graphColor)
+                    .frame(height: 72)
+                    .accessibilityIdentifier("\(idPrefix).graph")
+            }
         }
         .frame(maxWidth: .infinity)
     }
 }
 
-/// A coloured bar filled up to the current zone, with its label.
-private struct ZoneBand: View {
-    let label: String
-    let zone: ZoneReading?
+/// The last 10 minutes as a line, each stretch coloured by its zone, with a
+/// break at gaps over 5 s (AC35, AC36). Fills left to right, then scrolls.
+private struct ZoneLineGraph: View {
+    let points: [ChartPoint]
+    let color: (ZoneReading?) -> ZoneColor
 
-    var body: some View {
-        HStack(spacing: 8) {
-            Text(label)
-                .font(.headline)
-                .frame(minWidth: 44, alignment: .leading)
-            GeometryReader { proxy in
-                let fraction = zone.map { Double($0.index) / Double(max($0.count, 1)) } ?? 0
-                ZStack(alignment: .leading) {
-                    Capsule().fill(.gray.opacity(0.25))
-                    Capsule().fill(ZoneBand.color(for: zone))
-                        .frame(width: proxy.size.width * fraction)
-                }
-            }
-            .frame(height: 12)
-        }
+    /// Consecutive points that share a colour; each run starts at the last
+    /// point of the run before it, so the line stays joined.
+    private struct Run: Identifiable {
+        let id: Int
+        let color: ZoneColor
+        let points: [ChartPoint]
     }
 
-    static func color(for zone: ZoneReading?) -> Color {
-        guard let zone else { return .gray }
-        let palette: [Color] = [.gray, .blue, .green, .yellow, .orange, .red, .purple]
-        let position = zone.count > 1
-            ? Int((Double(zone.index - 1) / Double(zone.count - 1) * Double(palette.count - 1)).rounded())
-            : 0
-        return palette[min(max(position, 0), palette.count - 1)]
+    private var runs: [Run] {
+        var runs: [Run] = []
+        for segment in RideHistory.segments(points) {
+            var current: [ChartPoint] = []
+            var currentColor: ZoneColor?
+            for point in segment {
+                let pointColor = color(point.zone)
+                if let currentColor, pointColor != currentColor {
+                    runs.append(Run(id: runs.count, color: currentColor, points: current))
+                    current = [current.last!]
+                }
+                current.append(point)
+                currentColor = pointColor
+            }
+            if let currentColor {
+                runs.append(Run(id: runs.count, color: currentColor, points: current))
+            }
+        }
+        return runs
+    }
+
+    var body: some View {
+        GeometryReader { proxy in
+            if let first = points.first, let last = points.last {
+                let start = max(first.elapsed, last.elapsed - RideHistory.window)
+                let values = points.map(\.value)
+                let low = values.min() ?? 0
+                let high = values.max() ?? 0
+                let pad = max((high - low) * 0.15, 5)
+                let yMin = low - pad
+                let yMax = high + pad
+                let place = { (point: ChartPoint) -> CGPoint in
+                    CGPoint(
+                        x: (point.elapsed - start) / RideHistory.window * proxy.size.width,
+                        y: (1 - (point.value - yMin) / (yMax - yMin)) * proxy.size.height
+                    )
+                }
+                ZStack {
+                    RoundedRectangle(cornerRadius: 8).fill(.gray.opacity(0.12))
+                    ForEach(runs) { run in
+                        if run.points.count == 1 {
+                            Circle()
+                                .fill(Color(run.color))
+                                .frame(width: 4, height: 4)
+                                .position(place(run.points[0]))
+                        } else {
+                            Path { path in
+                                path.move(to: place(run.points[0]))
+                                for point in run.points.dropFirst() {
+                                    path.addLine(to: place(point))
+                                }
+                            }
+                            .stroke(Color(run.color), style: StrokeStyle(lineWidth: 3, lineCap: .round, lineJoin: .round))
+                        }
+                    }
+                }
+            } else {
+                RoundedRectangle(cornerRadius: 8).fill(.gray.opacity(0.12))
+            }
+        }
+    }
+}
+
+extension Color {
+    /// Display colours for `ZoneColor` (HR follows Apple Fitness).
+    init(_ zone: ZoneColor) {
+        switch zone {
+        case .gray: self = .gray
+        case .blue: self = Color(red: 0.33, green: 0.60, blue: 0.98)
+        case .cyan: self = Color(red: 0.40, green: 0.90, blue: 0.85)
+        case .lime: self = Color(red: 0.80, green: 0.95, blue: 0.25)
+        case .green: self = .green
+        case .yellow: self = .yellow
+        case .orange: self = .orange
+        case .red: self = .red
+        case .pink: self = Color(red: 0.95, green: 0.20, blue: 0.45)
+        case .purple: self = .purple
+        }
     }
 }
 
