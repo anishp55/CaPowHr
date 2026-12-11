@@ -68,3 +68,9 @@ history and code during workflow setup. **[?]** marks reasons inferred, not reco
 - **Simulator stand-in:** HealthKit mirroring doesn't work between simulators ("Remote device is unreachable"; Apple forum thread 765469, FB12328242, FB14310200). A DEBUG-and-simulator-only WatchConnectivity transport (AC33) sends the same snapshots, so the phone screens can be tested end to end on the primary simulator pair. Real mirroring is proven only on devices.
 - **Zone colours:** HR zones use Apple Fitness's colours (blue, cyan, lime, orange, pink); power zones use their own 7-colour scale, so the two never share a meaning by colour. Line graphs replace the zone bars.
 - **Rejected:** The phone connecting to the bike itself (deferred; question carried to `phone-controls`); the phone recording the workout.
+
+### 2026-12-10 — Fork branch model: `dev` for work, `main` kept upstream-clean
+- **Decision:** All fork work happens on `dev` (the old `feature/ios-companion`, renamed; it already contains calorie-fix). Feature branches come off `dev` and merge back into it. `main` holds only app changes that could go upstream: each reaches `main` as a small PR from a branch cut from `main`, carrying only app files, and the same branches are offered upstream (lmmulcahy/CaPowHr). Fork-only material (Codex workflow and handoffs, `docs/diag/` logs, the simulator pair, the owner's app identity, the cross-machine rules) stays on `dev` only, in separate files so it is easy to leave out.
+- **Why:** PR #1 would have put the fork's identity and workflow on `main`, and from there into any upstream PR.
+- **Consequence:** `main` builds as upstream's app by default; the owner's app builds from `dev` (made flexible by the planned `app-identity` work).
+- **Rejected:** Merging PR #1 into `main` and filtering later (closed unmerged).

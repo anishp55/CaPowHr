@@ -15,16 +15,17 @@ checks (AC21, AC24), and the real-watch ride (AC22, 2026-12-08): 19.6 min at
 Next: the iPhone companion (`docs/specs/ios-companion-brief.md` on
 `feature/ios-companion`).
 
-`feature/ios-companion` (calorie-fix merged in at `1eb7cc5`, so one PR
-carries both) passed Codex's final `VERIFY_UI=1` run on the merged code (`3f2d5da`) and
-is open as PR #1 to `main` (reviewer: PASS WITH NOTES), awaiting the owner's review and merge. Zone data is saved in Fitness (FTP ≈ 91 W zones). Device rides on 2026-12-10 passed: a
-watch-only ride with the phone unreachable saved complete (AC28); a ride
-started on the watch was already live on the phone when its app was opened;
-cutting the link mid-ride (Bluetooth **and** Wi‑Fi off in Settings) showed
-"stale" on the phone, it came back live on reconnect, and the saved workout
-has no gaps. Earlier: phone-started ride mirrored with HR (2026-12-09),
-86/86 unit tests, 3 watch + 2 iOS UI tests. Tag
-`ios-companion-verified-2026-12-09` at `e862eee`.
+**Branch model (2026-12-10):** fork work lives on **`dev`** (formerly
+`feature/ios-companion`; it already contains calorie-fix). `main` stays
+upstream-clean and gets app-only PRs; see `docs/decisions.md`. PR #1 was
+closed unmerged for this.
+
+On `dev`, calorie-fix and the iPhone companion are finished: Codex's final
+`VERIFY_UI=1` run passed on the merged code (`3f2d5da`: 86 unit, 3 watch UI,
+2 iOS UI tests, both Release builds); the independent reviewer gave PASS WITH
+NOTES (`docs/specs/ios-companion.pr.md`). Device rides on 2026-12-10 passed:
+watch-only ride (AC28), watch-started mirroring, mid-ride disconnect and
+recovery, zone data saved in Fitness (FTP ≈ 91 W zones).
 
 ### ✅ Just Completed
 - [x] ios-companion device rides (AC27, AC28) and docs: spec Deviations, `decisions.md`, `ARCHITECTURE.md`, `CLAUDE.md` lesson.
@@ -36,19 +37,12 @@ has no gaps. Earlier: phone-started ride mirrored with HR (2026-12-09),
 - [x] Released 2.2.1; tagged `v2.2.1` and the `v2.2` baseline.
 
 ### 🚀 Next Steps
-- [ ] Owner: review and merge PR #1 (tick Dogfood); then delete `feature/calorie-fix` and `checkpoint/ios-companion-working-e862eee`.
-- [x] `/ship ios-companion`: one PR to `main` covering calorie-fix and the companion (Codex runs `VERIFY_UI=1`); then delete `feature/calorie-fix` and `checkpoint/ios-companion-working-e862eee`.
-- [ ] Follow-on PR `app-identity`: team, bundle-ID prefix and App Group from `Config/Identity.xcconfig` (tracked defaults = owner's app) with an optional gitignored `Identity.local.xcconfig`; App Group read from Info.plist instead of hard-coded. Own spec (risk paths).
-- [ ] Then a PR to the original repo (lmmulcahy/CaPowHr), with upstream's identity in its defaults and the fork-only workflow files left out.
-- [ ] New session: `feature/phone-controls` from `feature/ios-companion` (draft ACs in the claude.ai project: `claude/phone-controls-ACs-draft.md`): Pause/Resume/End from the phone, Save/Discard on both, pairing during a phone-started ride, the re-pairing Start-button bug, and the "phone connects to the bike like FITIV" question.
-- [ ] Review and edit `docs/PRD.md` (DRAFT; Strava and 3.0 scope questions), then merge the workflow PR.
-- [ ] Trial the workflow on a small feature: default the distance unit from the device locale.
-- [ ] On a real watch, confirm a full 20-second BLE log shares intact via Messages and Mail.
-- [ ] Verify on real hardware: FTMS Control Point handshake.
-- [ ] Optional: one real ride with Calories = Apple Watch, then revisit the locked AC3 copy ("Can read near zero on an indoor bike").
-- [ ] Report the calorie bug upstream (missing energy read permission; 2.2.1's joules/4184).
-- [ ] Decide the rest of the 3.0 scope (incl. keep/remove Strava) and trigger an Xcode Cloud build from `main`.
-- [ ] Delete stale local branches: `diag/2.2.1-ble-trace`, `state-refresh-2.2.1-readiness`, `fix/2.2.1-reconnect-and-distance`, `port/2.2.1-ftms-fixes`, `fix/calorie-source-setting`, `ios-companion-strava-wip`, `ble-log-share-sheet`.
+- [ ] Owner: make `dev` the default branch on GitHub; delete `feature/ios-companion` (identical to `dev`), `feature/calorie-fix` and `checkpoint/ios-companion-working-e862eee` (both contained in `dev`). Tell Codex to `git fetch && git switch dev`.
+- [ ] Separate the fork layer on `dev`: move the cross-machine rules out of `CLAUDE.md` into their own file (imported with one line); write `docs/FORK.md` listing every fork-only path.
+- [ ] `app-identity` spec and build (branch off `dev`): team, bundle-ID prefix and App Group from `Config/Identity.xcconfig` with an optional gitignored `Identity.local.xcconfig`; App Group read from Info.plist. `dev` defaults to the owner's app, `main` to upstream's.
+- [ ] Small app-only PRs into `main`, each verified by Codex and reviewed: calorie-fix, app-identity, verify/simulator tooling, companion. Then offer them upstream, calorie-fix first; ask the maintainer about an iPhone companion before that PR (it reverses their 2026-09-03 decision).
+- [ ] TestFlight build for the Apple Watch Ultra (no Developer Mode): paid program confirmed; needs an App Store Connect record for `com.anishp55.CaPowHr`, then Codex archives and uploads. After app-identity.
+- [ ] `feature/phone-controls` from `dev` (draft ACs in the claude.ai project: `claude/phone-controls-ACs-draft.md`), plus the power-zone colour lag and the mirroring-disconnect known issue.
 
 ### 📋 Backlog / Later
 - [ ] Whole-ride BLE logging behind a user-facing debug toggle.

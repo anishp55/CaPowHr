@@ -1,6 +1,6 @@
 # iPhone companion: live ride display and start from phone
 
-**Status:** shipped
+**Status:** in progress (done on `dev`; PR to `main` pending, see `docs/decisions.md` 2026-12-10 branch model)
 **Spec file:** `docs/specs/ios-companion.md`  ·  **Tests:** `CaPowHr Watch AppTests/IOSCompanionTests.swift`
 **Brief:** `docs/specs/ios-companion-brief.md` (decisions carried over unless noted)
 

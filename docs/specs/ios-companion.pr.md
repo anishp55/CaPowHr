@@ -1,3 +1,7 @@
+> **Superseded.** PR #1 (`feature/ios-companion` → `main`) was closed unmerged on
+> 2026-12-10 when the fork moved to the `dev` branch model. Kept as the record
+> of the review; the work reaches `main` in smaller app-only PRs.
+
 ## Summary
 One PR carries two finished features from this fork: **calorie-fix** (merged into
 the companion branch at `1eb7cc5`) and the **iPhone companion**.

@@ -1,6 +1,6 @@
 # Power-based workout calories
 
-**Status:** shipped
+**Status:** in progress (done on `dev`; PR to `main` pending, see `docs/decisions.md` 2026-12-10 branch model)
 **Spec file:** `docs/specs/calorie-fix.md`  ·  **Tests:** `CaPowHr Watch AppTests/CalorieFixTests.swift`
 
 ## Problem / goal

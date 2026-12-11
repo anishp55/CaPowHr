@@ -1,7 +1,7 @@
 # CaPowHr — Architecture (current state)
 
 Describes the code on `main` as of 2026-10-11 (`df2d468`), plus the iPhone
-companion and calorie-fix from `feature/ios-companion` (2026-12-10). Keep it true: update
+companion and calorie-fix on `dev` (2026-12-10). Keep it true: update
 it in the same PR as any structural change. `/drift` audits it.
 
 ## Targets
