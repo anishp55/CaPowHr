@@ -56,17 +56,30 @@ HealthKit ◄──samples── HealthKitManager ◄──── WorkoutManager
   Start/Resume 0x07), auto-reconnects trusted devices after drops.
 - `HealthKitManager`: `HKWorkoutSession` + `HKLiveWorkoutBuilder`. Disables
   automatic collection of HR and distance (app writes its own samples) but
-  leaves active energy to Apple unless the machine takes ownership.
+  leaves active energy to Apple unless power or the machine takes ownership.
+  Requests read access to Active/Basal Energy; without it Apple's live energy
+  estimate isn't collected (calorie-fix AC24).
+- Calories (calorie-fix spec): with Calorie Source = Power (default) on cycling
+  workouts, the first power reading > 0 W takes ownership (`EnergyOwnership`)
+  and `PowerEnergyAccumulator` books watts × s ÷ 1004 J/kcal into
+  `activeEnergyBurned` in 5 s intervals; flushed on pause and before
+  `endWorkoutCollection`.
+- DEBUG-only test tooling (`VirtualBike.swift`): `-virtualBikeWatts/…Cadence/
+  …SpeedMps` feeds fake bike data through the BLE delegate entry points;
+  `-autoRideSeconds/-autoPauseAtSeconds/-autoPauseSeconds` runs a scripted
+  ride (start, pause, stop, save). Energy logs: subsystem `capowhr`, category
+  `energy`.
 - Pure, unit-tested logic: `CyclingSensorParser`, `TreadmillSensorParser`,
   `RowerSensorParser`, `BLEDataReader`, `DistanceEstimator`,
-  `CSCDistanceEstimator`, `EnergyOwnership`, `FITExporter`, `DistanceFormatter`.
+  `CSCDistanceEstimator`, `EnergyOwnership`, `PowerEnergyAccumulator`,
+  `VirtualBikeConfig`, `ScriptedRideConfig`, `FITExporter`, `DistanceFormatter`.
 
 ## Data model & persistence
 | Store | Key / item | Owner | Format |
 |---|---|---|---|
 | UserDefaults.standard | `heartRateSource` | `HeartRateSource` | `"auto"`, `"bike"` (=Equipment, legacy raw value), `"watch"` |
 | | `distanceUnit` | `AppSettings` | `"miles"` / `"kilometers"` (default miles) |
-| | `calorieSource` | `AppSettings` | `"appleWatch"` / `"equipment"` |
+| | `calorieSource` | `AppSettings` | `"power"` (default when unset) / `"appleWatch"` / `"equipment"` |
 | | `workoutSaveMode` | `AppSettings` | `"askEveryTime"` / `"autoSave"` |
 | | `lastWorkoutType` | `AppSettings` | `"indoorCycle"`/`"indoorRun"`/`"indoorWalk"`/`"indoorRow"` |
 | | `fitExportEnabled`, `stravaSyncEnabled` | `@AppStorage` | Bool |
@@ -74,6 +87,7 @@ HealthKit ◄──samples── HealthKitManager ◄──── WorkoutManager
 | | `trustedBLEDevices` | `TrustedDeviceStore` | JSON `[TrustedDevice]` (id, name, deviceType, lastConnectedAt) |
 | App Group `$(CAPOWHR_APP_GROUP)` (Info.plist `CaPowHrAppGroup`) | `lastWorkoutType` | mirrored for the complication | same raw values |
 | Keychain service `com.capowhr.strava` | `strava_access_token`, `strava_refresh_token`, `strava_expires_at`, `strava_athlete_id` | `StravaAuthManager` via `KeychainStore` | strings |
+| HealthKit (read) | heartRate, activeEnergyBurned, basalEnergyBurned | `HealthKitManager` | — |
 | HealthKit (write) | workout; heartRate, cyclingPower, cyclingCadence, activeEnergyBurned, distanceCycling, distanceWalkingRunning, runningSpeed, walkingSpeed | `HealthKitManager` | HK samples |
 | Files | `Documents/BLELogs/ble-session-<ts>.jsonl` | `BluetoothLogManager` | JSON Lines `BLELogRecord` |
 | Files | `tmp/CaPowHr-<epoch>.fit` | `FITExporter` | minimal FIT activity |
