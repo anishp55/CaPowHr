@@ -512,6 +512,10 @@ anything.
   These logs (`CompanionDebugLog`, `PhoneLog`) are DEBUG-only, like AC14's,
   so Release builds log nothing. Accepted: they exist for simulator and
   Xcode-run diagnosis.
+- AC24 / AC27 "screen stays on": on the hour-long ride (2026-12-10, 8:05–9:05
+  pm) the owner left the phone on the ride screen untouched, and the screen
+  stayed on throughout. Clearing the setting in the background has no test or
+  device check; it rests on the `scenePhase` handler in `PhoneViews.swift`.
 - AC27 items not measured on device: the lag (the live screen looked
   current, but no timing was taken) and the phone backgrounded or locked
   mid-ride. Carried to `phone-controls` testing.

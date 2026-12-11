@@ -225,3 +225,11 @@ only) lets all of this be verified in the simulator.
   11.3 min at 80.0 W saved 54.3 vs 54.2. Active and total calories were saved,
   and the Move ring went up on save. A 2-min test ride saved 4.6 vs 7.0
   "expected": power only covered part of it, so averaging overstated it.
+- AC16 (display-only writes nothing) and AC17 (power ownership for cycling
+  only; rower and treadmill unchanged) have no test and no recorded run; the
+  owner has only a bike. The owner accepted them on code inspection
+  (2026-12-10, ios-companion review): `WorkoutManager.resetEnergyTracking()`
+  allows power ownership only when Calorie Source is Power **and** the
+  workout is indoor cycling, and the power-energy path is skipped when
+  `isDisplayOnlyMode`. Tests can be added with a later feature.
+

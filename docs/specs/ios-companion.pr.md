@@ -228,6 +228,10 @@ App Group `group.com.anishp55.CaPowHr`.
   These logs (`CompanionDebugLog`, `PhoneLog`) are DEBUG-only, like AC14's,
   so Release builds log nothing. Accepted: they exist for simulator and
   Xcode-run diagnosis.
+- AC24 / AC27 "screen stays on": on the hour-long ride (2026-12-10, 8:05–9:05
+  pm) the owner left the phone on the ride screen untouched, and the screen
+  stayed on throughout. Clearing the setting in the background has no test or
+  device check; it rests on the `scenePhase` handler in `PhoneViews.swift`.
 - AC27 items not measured on device: the lag (the live screen looked
   current, but no timing was taken) and the phone backgrounded or locked
   mid-ride. Carried to `phone-controls` testing.
@@ -278,6 +282,13 @@ App Group `group.com.anishp55.CaPowHr`.
   11.3 min at 80.0 W saved 54.3 vs 54.2. Active and total calories were saved,
   and the Move ring went up on save. A 2-min test ride saved 4.6 vs 7.0
   "expected": power only covered part of it, so averaging overstated it.
+- AC16 (display-only writes nothing) and AC17 (power ownership for cycling
+  only; rower and treadmill unchanged) have no test and no recorded run; the
+  owner has only a bike. The owner accepted them on code inspection
+  (2026-12-10, ios-companion review): `WorkoutManager.resetEnergyTracking()`
+  allows power ownership only when Calorie Source is Power **and** the
+  workout is indoor cycling, and the power-energy path is skipped when
+  `isDisplayOnlyMode`. Tests can be added with a later feature.
 
 ## Verification evidence
 Verbatim from `docs/diag/ios-companion-ship-verify.log` (Codex, owner's Mac).
