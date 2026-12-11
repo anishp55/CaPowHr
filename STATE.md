@@ -40,16 +40,16 @@ recovery, zone data saved in Fitness (FTP ≈ 91 W zones).
 - [x] Baseline verify on `dev` (`docs/diag/dev-baseline-verify.log`, `df56938`): same fingerprint, 86 unit, 3 watch UI, 2 iOS UI tests, clean tree.
 - [x] Owner: `dev` is the default branch on GitHub; `feature/ios-companion`, `feature/calorie-fix` and `checkpoint/ios-companion-working-e862eee` deleted (2026-12-10).
 - [x] Fork layer separated on `dev`: fork rules (branches, simulator pair, cross-machine) in `CLAUDE.fork.md`, imported by one `CLAUDE.md` line; `docs/FORK.md` lists every fork-only path and maps slices 1–5 to their paths.
-- [ ] `app-identity` spec and build (branch off `dev`): team, bundle-ID prefix and App Group from `Config/Identity.xcconfig` with an optional gitignored `Identity.local.xcconfig`; App Group read from Info.plist. `dev` defaults to the owner's app, `main` to upstream's.
+- [ ] `app-identity` on `feature/app-identity` (`docs/specs/app-identity.md`, **draft, awaiting owner approval**): shared `Config/Identity.xcconfig` with upstream's defaults, fork-only `Identity.fork.xcconfig` with the owner's, gitignored `Identity.local.xcconfig`; App Group read from Info.plist. Red tests + stub pushed (`236c606`); `HANDOFF.md` = Codex red run → `docs/diag/app-identity-red.log` (expect 87 passed, 3 failed).
 - [ ] Small app-only PRs into `main`; each branch is cut from `main`, verified by Codex (log pushed to `dev`), reviewed, merged into the fork's `main`, then offered upstream (lmmulcahy/CaPowHr) from the same branch, in this order:
   | # | Branch | Contents | Depends on |
   |---|---|---|---|
   | 1 | `calorie-fix` | Power calories, Energy read access, tests, spec (diff of `1eb7cc5^2` minus fork setup) | — |
   | 2 | `app-identity` | Identity from `Config/Identity.xcconfig`; upstream IDs as `main`'s defaults | — |
   | 3 | `verify-tooling` | `verify.sh` exact counts and iOS steps; simulator pair optional, no UDIDs | — |
-  | 4 | `watch-zones` | Custom power zones, live zones, Cycling Power read (works without the iPhone app) | 1 |
+  | 4 | `watch-zones` | Custom power zones, live zones, Cycling Power read (one PR with #5) | 1 |
   | 5 | `ios-companion` | iPhone app, mirroring, start from phone, stand-in, UI tests | 2, 3, 4 |
-  Ask the maintainer before #5 (reverses their 2026-09-03 watch-only decision). If #4/#5 can't be split cleanly in the shared files, send them as one. After each upstream merge: Sync fork, merge `main` into `dev`.
+  Ask the maintainer before #5 (reverses their 2026-09-03 watch-only decision). #4 and #5 go as one PR (`watch-zones` + `ios-companion`): the watch's FTP comes only from the iPhone, so zones alone would read "FTP pending". After each upstream merge: Sync fork, merge `main` into `dev`.
 - [ ] `feature/phone-controls` from `dev` (draft ACs: `docs/specs/phone-controls-draft.md`), plus the power-zone colour lag and the mirroring-disconnect known issue.
 
 ### 📋 Backlog / Later
