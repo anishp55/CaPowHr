@@ -42,30 +42,30 @@ are trimmed of Codex, `docs/diag/` and simulator-pair references.
 Order and dependencies: `STATE.md` Next Steps. "Hunks" = only the parts of a
 shared file that belong to that slice; the rest of the file stays out.
 
-### 1. `calorie-fix` (no dependencies)
+### 1. `app-identity` (no dependencies; first, so later slices build as the owner's app via `Identity.local.xcconfig`)
+- New: `Config/Identity.xcconfig` (identical on both branches), `CaPowHr Watch App/AppIdentity.swift`, `CaPowHr Watch AppTests/AppIdentityTests.swift`, `docs/specs/app-identity.md` (trimmed)
+- Changes: `project.pbxproj` (project base configuration, no target-level team, `$(CAPOWHR_BUNDLE_PREFIX)` bundle IDs), both `.entitlements`, `CaPowHr Watch App/Info.plist`, `CaPowHrComplications/Info.plist`, `CaPowHrComplications/CaPowHrComplicationsBundle.swift`, `AppSettings.swift` (`appGroupIdentifier`), `.claude/test-lock` (`AppIdentityTests.swift`), `docs/ARCHITECTURE.md` (identity), `docs/decisions.md` (2026-12-11 entry), `CLAUDE.md` (Signing-tab lesson)
+- Not: `Config/Identity.fork.xcconfig`; `scripts/sim-companion.sh` goes with slice 5
+- `main` has five targets (no iOS UI tests, no `WKCompanionAppBundleIdentifier`), so the pbxproj part is redone there for those only
+
+### 2. `calorie-fix` (no dependencies)
 - New: `CaPowHr Watch App/PowerEnergyAccumulator.swift`, `CaPowHr Watch App/VirtualBike.swift` (DEBUG only), `CaPowHr Watch AppTests/CalorieFixTests.swift`, `docs/specs/calorie-fix.md`
 - Whole-file changes: `CaPowHr Watch App/EnergyOwnership.swift`, `CaPowHr Watch App/SettingsView.swift`
 - Hunks: `AppSettings.swift` (`CalorieSource.power`, `resolve`), `HealthKitManager.swift` (Active/Basal Energy read access; `addEnergyBurnedSample` completion), `WorkoutManager.swift` (power-energy ownership and booking; DEBUG virtual bike and scripted ride, minus the "phone-start" branch), `CaPowHrApp.swift` (DEBUG `runScriptedRideIfConfigured`), `.claude/test-lock` (`CalorieFixTests.swift`), `docs/decisions.md` (2026-12-08 entry), `docs/ARCHITECTURE.md` (calorie parts), `CLAUDE.md` (calorie lesson)
 - Also needed: the watch `NSHealthShareUsageDescription` in `project.pbxproj` should mention energy. On `dev` it changed with ios-companion (`f16bf2d`), together with cycling power
 - Source: `git diff 8c79e93 87c332b` minus the fork setup (`2256d68`, `3b2de70`, `6c491a6`), `HANDOFF.md`, `STATE.md` and `docs/diag/`; plus `4364769` (VirtualBike DEBUG-only)
 
-### 2. `app-identity` (no dependencies)
-- New: `Config/Identity.xcconfig` (identical on both branches), `CaPowHr Watch App/AppIdentity.swift`, `CaPowHr Watch AppTests/AppIdentityTests.swift`, `docs/specs/app-identity.md` (trimmed)
-- Changes: `project.pbxproj` (project base configuration, no target-level team, `$(CAPOWHR_BUNDLE_PREFIX)` bundle IDs), both `.entitlements`, `CaPowHr Watch App/Info.plist`, `CaPowHrComplications/Info.plist`, `CaPowHrComplications/CaPowHrComplicationsBundle.swift`, `AppSettings.swift` (`appGroupIdentifier`), `.claude/test-lock` (`AppIdentityTests.swift`), `docs/ARCHITECTURE.md` (identity), `docs/decisions.md` (2026-12-11 entry), `CLAUDE.md` (Signing-tab lesson)
-- Not: `Config/Identity.fork.xcconfig`; `scripts/sim-companion.sh` goes with slice 5
-- `main` has five targets (no iOS UI tests, no `WKCompanionAppBundleIdentifier`), so the pbxproj part is redone there for those only
-
 ### 3. `verify-tooling` (no dependencies)
 - `scripts/verify.sh`: exact counts from the `.xcresult`, iOS build and iOS UI-test steps; `source sim-pair.env` only if the file exists; iOS UI-test step skips when its target is absent
 - `CLAUDE.md`: the "Pick simulators by UDID…" line (`VERIFY_IOS_DEST`, never erase a simulator)
 - Not `scripts/sim-pair.env` (fork-only)
 
-### 4. `watch-zones` (needs 1; sent with 5)
+### 4. `watch-zones` (needs 2; sent with 5)
 - New: `Shared/PowerZonePlan.swift`, `Shared/PowerZoneContext.swift`, `Shared/BestTwentyMinutePower.swift`
 - Hunks: `HealthKitManager.swift` (Cycling Power read; `setCustomZoneConfiguration` before collection; `didUpdateWorkoutZone` and `ZoneReading`), `WorkoutManager.swift` (zone status at start, current HR/power zone), `AppSettings.swift` (`powerZoneContext` storage), watch `NSHealthShareUsageDescription` (cycling power), `docs/ARCHITECTURE.md` and `docs/decisions.md` (zone parts of the 2026-12-10 companion entry)
 - Goes upstream **together with slice 5** (owner, 2026-12-10). The behaviour is already proven on `dev`; the reason is that the watch gets its FTP only from the iPhone (ios-companion AC13), so without slice 5 the zones would almost always read "FTP pending". One PR also keeps `IOSCompanionTests.swift` whole.
 
-### 5. `ios-companion` (needs 2, 3; one PR with 4)
+### 5. `ios-companion` (needs 1, 3; one PR with 4)
 - iPhone app: `CaPowHr/` (all files, incl. `Info.plist`, `CaPowHr.entitlements`), `CaPowHr iOS UITests/`, `CaPowHr.xcodeproj/xcshareddata/xcschemes/CaPowHr.xcscheme`
 - Shared: `LiveRideSnapshot.swift`, `CompanionRideState.swift`, `CompanionFormatter.swift`, `RideHistory.swift`, `ZonePalette.swift`, `SimulatorCompanionTransport.swift`
 - Watch, new: `AppDelegate.swift`, `CompanionSender.swift`, `WorkoutStartRequest.swift`, `ZoneContextReceiver.swift`
