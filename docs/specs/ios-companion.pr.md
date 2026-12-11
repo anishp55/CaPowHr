@@ -40,6 +40,11 @@ the companion branch at `1eb7cc5`) and the **iPhone companion**.
   estimate saved 0 kcal (AC24). DEBUG virtual bike and scripted ride (AC18–AC20,
   AC23).
 
+**Workflow docs:** `AGENTS.md` (new, rules for Codex and other non-Claude
+agents); `CLAUDE.md` gains the cross-machine workflow section, the iOS target
+boundary, the primary simulator pair and two lessons. `HANDOFF.md` is removed
+now that its work is done.
+
 **Fork setup** (`3b2de70`): owner signing team, `com.anishp55.*` bundle IDs and
 App Group `group.com.anishp55.CaPowHr`.
 
@@ -215,6 +220,20 @@ App Group `group.com.anishp55.CaPowHr`.
   - The best-20-minute FTP fallback (AC13) gave about 91 W from easy rides,
     which squeezes the zones low. Working as specified; the owner can set an
     FTP in Health, which takes priority.
+- AC16 hypothesis: HR zone updates arrive on the watch **without** reading
+  Resting HR or Date of Birth. The watch reads only Heart Rate, Active and
+  Basal Energy, and Cycling Power, and the phone showed live HR zones on
+  device (2026-12-09 and 2026-12-10). Those types were not added.
+- AC17, AC18 and AC20 say failures and ignored start requests "are logged".
+  These logs (`CompanionDebugLog`, `PhoneLog`) are DEBUG-only, like AC14's,
+  so Release builds log nothing. Accepted: they exist for simulator and
+  Xcode-run diagnosis.
+- AC27 items not measured on device: the lag (the live screen looked
+  current, but no timing was taken) and the phone backgrounded or locked
+  mid-ride. Carried to `phone-controls` testing.
+- Stale comments, left so the verified fingerprint doesn't change:
+  `CompanionDemoFeed.swift` and the locked `CompanionUITests.swift` say
+  "5 s gap"; the demo gap is 8 s (21–28 s).
 - Final gate (`docs/diag/ios-companion-ship-verify.log`): Codex ran
   `VERIFY_UI=1 scripts/verify.sh` at `3f2d5da`, the merged calorie-fix +
   companion code: 86 unit, 3 watch UI and 2 iOS UI tests passed, and both
@@ -291,11 +310,12 @@ nothing to commit, working tree clean
 ```
 
 ## Tests
-- Added (all locked in `.claude/test-lock` by the owner after validated red runs):
+- Added (all locked in `.claude/test-lock` by the owner; the unit-test files
+  after validated red runs, the UI tests after their first validated run):
   - `CaPowHr Watch AppTests/CalorieFixTests.swift` (calorie-fix)
-  - `CaPowHr Watch AppTests/IOSCompanionTests.swift`: 33 tests (AC1–AC12, AC19, AC20)
-  - `CaPowHr Watch AppTests/IOSCompanionChartTests.swift`: 12 tests (AC34–AC36)
-  - `CaPowHr iOS UITests/CompanionUITests.swift`: 2 tests (AC31), new target
+  - `CaPowHr Watch AppTests/IOSCompanionTests.swift`: 33 tests (AC1–AC12, AC19)
+  - `CaPowHr Watch AppTests/IOSCompanionChartTests.swift`: 12 tests (AC34, AC35)
+  - `CaPowHr iOS UITests/CompanionUITests.swift`: 2 tests (AC22, AC23, AC25, AC31, AC36), new target
 - Changed assertions: none. Pre-existing suites are untouched.
 - Manual / simulator ACs: AC26 (simulator logs, `docs/diag/`), AC27 and AC28
   (owner's devices, 2026-12-10, see Deviations).
@@ -304,7 +324,8 @@ nothing to commit, working tree clean
 - `CaPowHr.xcodeproj/project.pbxproj`: new iOS app settings (iOS 18.0,
   entitlements, Health usage strings), iOS UI-test target; watch app
   `WKWatchOnly` NO, `WKRunsIndependentlyOfCompanionApp` YES,
-  `WKCompanionAppBundleIdentifier`; **fork bundle IDs `com.anishp55.*` and team
+  `WKCompanionAppBundleIdentifier`; the watch's Health read usage text now
+  mentions energy and cycling power; **fork bundle IDs `com.anishp55.*` and team
   `5PR69DX6MH`** replacing upstream's (from `3b2de70`). Merging puts the fork's
   identity on `main`.
 - `CaPowHr.xcodeproj/xcshareddata/xcschemes/CaPowHr.xcscheme`: iOS UI tests in the Test action.
@@ -315,10 +336,12 @@ nothing to commit, working tree clean
   `CaPowHrComplications/CaPowHrComplicationsBundle.swift`: App Group renamed to
   `group.com.anishp55.CaPowHr`. The complication's stored `lastWorkoutType`
   under the old group doesn't carry over (a different app ID anyway).
-- `CaPowHr Watch App/AppSettings.swift`: new UserDefaults keys
+- `CaPowHr Watch App/AppSettings.swift`: `appGroupIdentifier` renamed to the fork's App Group; new UserDefaults keys
   `powerZoneContext` (JSON) and Calorie Source raw value `"power"` (default when unset).
 - `CaPowHr Watch App/HealthKitManager.swift`: Cycling Power and Active/Basal
-  Energy reads; power-based energy samples; custom power zones; mirroring.
+  Energy reads; power-based energy samples (final write ordered before `endWorkoutCollection`); custom
+  power zones; mirroring. `discardWorkout` (deletes user data) now also clears
+  the mirroring flags; what it deletes is unchanged.
 - `CaPowHr Watch App/WorkoutManager.swift`: energy ownership, zones, snapshots.
   `HeartRateSource` raw values unchanged.
 - `scripts/verify.sh`, `scripts/sim-companion.sh` (new), `scripts/sim-pair.env` (new): workflow tooling.

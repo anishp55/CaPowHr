@@ -16,8 +16,8 @@ Next: the iPhone companion (`docs/specs/ios-companion-brief.md` on
 `feature/ios-companion`).
 
 `feature/ios-companion` (calorie-fix merged in at `1eb7cc5`, so one PR
-carries both) is ready to ship once Codex's final `VERIFY_UI=1` run on the
-merged code passes (`HANDOFF.md`). Device rides on 2026-12-10 passed: a
+carries both) passed Codex's final `VERIFY_UI=1` run on the merged code (`3f2d5da`) and
+is in `/ship`. Zone data is saved in Fitness (FTP ≈ 91 W zones). Device rides on 2026-12-10 passed: a
 watch-only ride with the phone unreachable saved complete (AC28); a ride
 started on the watch was already live on the phone when its app was opened;
 cutting the link mid-ride (Bluetooth **and** Wi‑Fi off in Settings) showed
@@ -36,8 +36,6 @@ has no gaps. Earlier: phone-started ride mirrored with HR (2026-12-09),
 - [x] Released 2.2.1; tagged `v2.2.1` and the `v2.2` baseline.
 
 ### 🚀 Next Steps
-- [ ] Codex: final gate per `HANDOFF.md` → `docs/diag/ios-companion-ship-verify.log`.
-- [ ] Owner, when convenient: check the 2026-12-10 rides in Fitness show zone data (AC27's watchOS 27 clause).
 - [ ] `/ship ios-companion`: one PR to `main` covering calorie-fix and the companion (Codex runs `VERIFY_UI=1`); then delete `feature/calorie-fix` and `checkpoint/ios-companion-working-e862eee`.
 - [ ] New session: `feature/phone-controls` from `feature/ios-companion` (draft ACs in the claude.ai project: `claude/phone-controls-ACs-draft.md`): Pause/Resume/End from the phone, Save/Discard on both, pairing during a phone-started ride, the re-pairing Start-button bug, and the "phone connects to the bike like FITIV" question.
 - [ ] Review and edit `docs/PRD.md` (DRAFT; Strava and 3.0 scope questions), then merge the workflow PR.

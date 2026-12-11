@@ -1,6 +1,6 @@
 # Power-based workout calories
 
-**Status:** done
+**Status:** shipped
 **Spec file:** `docs/specs/calorie-fix.md`  ·  **Tests:** `CaPowHr Watch AppTests/CalorieFixTests.swift`
 
 ## Problem / goal

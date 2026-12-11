@@ -504,6 +504,20 @@ anything.
   - The best-20-minute FTP fallback (AC13) gave about 91 W from easy rides,
     which squeezes the zones low. Working as specified; the owner can set an
     FTP in Health, which takes priority.
+- AC16 hypothesis: HR zone updates arrive on the watch **without** reading
+  Resting HR or Date of Birth. The watch reads only Heart Rate, Active and
+  Basal Energy, and Cycling Power, and the phone showed live HR zones on
+  device (2026-12-09 and 2026-12-10). Those types were not added.
+- AC17, AC18 and AC20 say failures and ignored start requests "are logged".
+  These logs (`CompanionDebugLog`, `PhoneLog`) are DEBUG-only, like AC14's,
+  so Release builds log nothing. Accepted: they exist for simulator and
+  Xcode-run diagnosis.
+- AC27 items not measured on device: the lag (the live screen looked
+  current, but no timing was taken) and the phone backgrounded or locked
+  mid-ride. Carried to `phone-controls` testing.
+- Stale comments, left so the verified fingerprint doesn't change:
+  `CompanionDemoFeed.swift` and the locked `CompanionUITests.swift` say
+  "5 s gap"; the demo gap is 8 s (21–28 s).
 - Final gate (`docs/diag/ios-companion-ship-verify.log`): Codex ran
   `VERIFY_UI=1 scripts/verify.sh` at `3f2d5da`, the merged calorie-fix +
   companion code: 86 unit, 3 watch UI and 2 iOS UI tests passed, and both
