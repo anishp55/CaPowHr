@@ -1,5 +1,5 @@
 # CaPowHr
-**Last Updated:** 2026-12-10 (late evening)
+**Last Updated:** 2026-12-11
 **Status:** active
 
 ### 🎯 Current Phase
@@ -40,7 +40,7 @@ recovery, zone data saved in Fitness (FTP ≈ 91 W zones).
 - [x] Baseline verify on `dev` (`docs/diag/dev-baseline-verify.log`, `df56938`): same fingerprint, 86 unit, 3 watch UI, 2 iOS UI tests, clean tree.
 - [x] Owner: `dev` is the default branch on GitHub; `feature/ios-companion`, `feature/calorie-fix` and `checkpoint/ios-companion-working-e862eee` deleted (2026-12-10).
 - [x] Fork layer separated on `dev`: fork rules (branches, simulator pair, cross-machine) in `CLAUDE.fork.md`, imported by one `CLAUDE.md` line; `docs/FORK.md` lists every fork-only path and maps slices 1–5 to their paths.
-- [ ] `app-identity` on `feature/app-identity` (`docs/specs/app-identity.md`, in review): identity from `Config/Identity.xcconfig` (upstream defaults, same on both branches) + fork-only `Identity.fork.xcconfig`. Tests locked; green run `4b43ddf` (90 unit, 3 watch UI, 2 iOS UI; AC5–AC9 pass); docs done. Device install done; AC10 confirmed except the complication check (Dogfood, next real ride). PR into `dev` (reviewer: PASS WITH NOTES) waiting for the owner to merge.
+- [x] `app-identity` merged into `dev` (PR #2, 2026-12-11): identity from `Config/Identity.xcconfig` + fork-only `Identity.fork.xcconfig`. Dogfood still open: on the next real ride, check the complication follows a new workout type.
 - [ ] Small app-only PRs into `main`; each branch is cut from `main`, verified by Codex (log pushed to `dev`), reviewed, merged into the fork's `main`, then offered upstream (lmmulcahy/CaPowHr) from the same branch, in this order:
   | # | Branch | Contents | Depends on |
   |---|---|---|---|
