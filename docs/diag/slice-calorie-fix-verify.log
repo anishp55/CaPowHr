@@ -1,0 +1,49 @@
+calorie-fix commit: 37b7ec6faf7ee2728d18bf48425b16ebfa239234
+
+=== VERIFY SUMMARY ===
+finished: 2026-12-11 02:05:45 EST
+commit: 6f9edb5 (calorie-fix) + uncommitted changes
+fingerprint: 81499393195c0c9beaf3ead4471624f76c3eccc2
+build+typecheck: PASS (11s)
+lint: SKIP (no linter configured)
+unit tests: PASS (30s) — 45 passed, 0 failed
+ui tests: PASS (171s) — 4 passed, 0 failed
+RESULT: PASS
+
+=== Xcode result bundle counts (unit, then Watch UI) ===
+Test-CaPowHr Watch App-2026.12.11_02-02-25--0500.xcresult
+{"passedTests":45,"failedTests":0,"skippedTests":0,"result":"Passed"}
+Test-CaPowHr Watch App-2026.12.11_02-02-56--0500.xcresult
+{"passedTests":3,"failedTests":0,"skippedTests":0,"result":"Passed"}
+The verify script counts pass lines. The Watch UI result bundle reports three passing tests.
+
+=== project.pbxproj diff ===
+diff --git a/CaPowHr.xcodeproj/project.pbxproj b/CaPowHr.xcodeproj/project.pbxproj
+index 5573abe..14e11a9 100644
+--- a/CaPowHr.xcodeproj/project.pbxproj
++++ b/CaPowHr.xcodeproj/project.pbxproj
+@@ -612,7 +612,7 @@
+ 				INFOPLIST_FILE = "CaPowHr Watch App/Info.plist";
+ 				INFOPLIST_KEY_CFBundleDisplayName = CaPowHr;
+ 				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "CaPowHr uses Bluetooth to connect to indoor bikes, treadmills, rowers, and cycling power and cadence sensors for accurate workout tracking.";
+-				INFOPLIST_KEY_NSHealthShareUsageDescription = "CaPowHr reads your heart rate during indoor workouts so it can be shown to you and saved with your workout.";
++				INFOPLIST_KEY_NSHealthShareUsageDescription = "CaPowHr reads your heart rate and energy during indoor workouts to show them and your calories.";
+ 				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "CaPowHr saves your indoor workouts, with heart rate, power, cadence, distance, and calories.";
+ 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+ 				INFOPLIST_KEY_WKBackgroundModes = "workout-processing";
+@@ -655,7 +655,7 @@
+ 				INFOPLIST_FILE = "CaPowHr Watch App/Info.plist";
+ 				INFOPLIST_KEY_CFBundleDisplayName = CaPowHr;
+ 				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "CaPowHr uses Bluetooth to connect to indoor bikes, treadmills, rowers, and cycling power and cadence sensors for accurate workout tracking.";
+-				INFOPLIST_KEY_NSHealthShareUsageDescription = "CaPowHr reads your heart rate during indoor workouts so it can be shown to you and saved with your workout.";
++				INFOPLIST_KEY_NSHealthShareUsageDescription = "CaPowHr reads your heart rate and energy during indoor workouts to show them and your calories.";
+ 				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "CaPowHr saves your indoor workouts, with heart rate, power, cadence, distance, and calories.";
+ 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+ 				INFOPLIST_KEY_WKBackgroundModes = "workout-processing";
+
+=== git status --porcelain on calorie-fix after verify ===
+ M CaPowHr.xcodeproj/project.pbxproj
+
+=== git status --porcelain on dev before writing this log ===
+(empty)
+The gitignored Config/Identity.local.xcconfig was present and unchanged.
