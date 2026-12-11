@@ -130,7 +130,7 @@ processed entitlements; logged in `docs/diag/app-identity-green.log`)
 - [x] 1. Failing tests for AC1–AC4 in `CaPowHr Watch AppTests/AppIdentityTests.swift` and an `AppIdentity` stub; Codex red run (`docs/diag/app-identity-red.log`); Claude validates; owner locks
 - [x] 2. Claude: `AppIdentity`, `AppSettings`, complication read, both Info.plists, both entitlements, `Config/Identity.xcconfig`, `Config/Identity.fork.xcconfig`, `scripts/sim-companion.sh` (pushed unbuilt: the build only resolves once task 3 wires the project)
 - [x] 3. Codex: project wiring in Xcode; `VERIFY_UI=1 scripts/verify.sh` green; AC5–AC9 checks (`docs/diag/app-identity-green.log`)
-- [ ] 4. Device install over the current build (AC10)
+- [x] 4. Device install over the current build (AC10; part 3 moved to Dogfood)
 - [x] 5. Docs: `docs/ARCHITECTURE.md` (identity), `docs/FORK.md` (identity now one file), `docs/decisions.md`, `CLAUDE.md` lesson (Signing tab), Deviations; then `/ship`
 
 ## Deviations
@@ -139,4 +139,5 @@ processed entitlements; logged in `docs/diag/app-identity-green.log`)
 - Task 2 is pushed unbuilt: until task 3 bases the project on `Config/Identity.xcconfig`, `$(CAPOWHR_APP_GROUP)` in the plists and entitlements is empty.
 - Task 3 green run `docs/diag/app-identity-green.log` (`4b43ddf`, tested tree = committed tree, fingerprint `d2757111`): 90 unit, 3 watch UI, 2 iOS UI tests pass; AC5–AC9 pass. Simulator builds put entitlements in `*-Simulated.xcent` (the plain `.xcent` is empty), which is where AC5's App Group shows.
 - AC10 install (`docs/diag/app-identity-device-install.log`, `f557f51`): both apps installed in place on iPhone 14 Pro and S12 (iOS/watchOS 27.2.1), no signing changes, clean tree. The signed watch app and complication both carry `group.com.anishp55.CaPowHr`, which proves the App Group provisions through the variable. The complication check (AC10 part 3) needs a connected machine to start a workout; it moves to the next real ride (PR Dogfood).
+- AC10 parts 1, 2 and 4 confirmed by the owner on the devices after the install (2026-12-11, in the Claude session): watch settings unchanged, Strava still connected, no new Health prompt on the watch or the iPhone. Not in the install log, which only Codex writes.
 - Docs (task 5) done before the device install (task 4) so Codex can log AC10 without a concurrent commit.

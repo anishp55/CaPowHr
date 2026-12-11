@@ -19,8 +19,10 @@ owner's devices: same team, IDs and App Group.
   or scripts.
 - (AC9) `scripts/sim-companion.sh` reads both bundle IDs from the built apps.
 - (AC10) Installed in place on iPhone 14 Pro and S12: signing unchanged, the
-  signed watch app and complication carry the App Group, settings, Strava and
-  Health permissions kept.
+  signed watch app and complication carry the App Group (install log). The
+  owner then checked on the devices: settings unchanged, Strava still
+  connected, no new Health prompt (his confirmation, recorded in the spec's
+  Deviations; not in the log).
 
 Spec: `docs/specs/app-identity.md`
 
@@ -34,6 +36,10 @@ Spec: `docs/specs/app-identity.md`
   `4b43ddf`. Its fingerprint `d2757111…` equals this PR's HEAD: every later
   commit is docs only. A unit-only re-run on `f557f51` (same fingerprint)
   also passed (`docs/diag/app-identity-device-install.log`).
+- The green log has no per-test lines; AC1–AC4 passing is from the count
+  (90 = 86 existing + 4 new, 0 failed).
+- AC6/AC7 are checked through build settings only: simulator builds aren't
+  signed under the other teams.
 
 ## Verification evidence
 ```
