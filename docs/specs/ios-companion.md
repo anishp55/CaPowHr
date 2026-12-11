@@ -1,6 +1,6 @@
 # iPhone companion: live ride display and start from phone
 
-**Status:** approved
+**Status:** shipped
 **Spec file:** `docs/specs/ios-companion.md`  ·  **Tests:** `CaPowHr Watch AppTests/IOSCompanionTests.swift`
 **Brief:** `docs/specs/ios-companion-brief.md` (decisions carried over unless noted)
 
@@ -490,7 +490,26 @@ anything.
     were turned back on. The saved workout (4:29, 7:57–8:01 pm) has HR and
     power for every minute, including the disconnected stretch: HR avg 100
     (83–110), power ~69–72 W, 18.3 kcal (power formula ≈ 18.7), 1.64 km.
-  - Not checked: whether the saved workout carries zone data in Health
-    (AC27's watchOS 27 clause). The Health query available to Claude doesn't
-    return workout zones; check it in Fitness when convenient.
+  - Zone data in Health (AC27's watchOS 27 clause): confirmed in Fitness on
+    an hour-long ride the same evening (8:05–9:05 pm, 90 W average). It shows
+    seven power zones with boundaries 50 / 68 / 82 / 96 / 110 / 137 W, which
+    are the AC10 cut points for an FTP of about 91 W, so the watch applied the
+    phone's custom zones.
+  - Owner observation, carried to `phone-controls`: the phone's power zone
+    colour and label can disagree with the displayed watts (90 W shown as Z3
+    or Z5). Each graph point pairs the live watts with the last zone HealthKit
+    reported, which trails the watts; with FTP 91 W, 90 W sits within about
+    7 W of both Z4 boundaries. Proposed fix: colour from the watts on the
+    phone using the same boundaries. Not a defect against any AC here.
+  - The best-20-minute FTP fallback (AC13) gave about 91 W from easy rides,
+    which squeezes the zones low. Working as specified; the owner can set an
+    FTP in Health, which takes priority.
+- Final gate (`docs/diag/ios-companion-ship-verify.log`): Codex ran
+  `VERIFY_UI=1 scripts/verify.sh` at `3f2d5da`, the merged calorie-fix +
+  companion code: 86 unit, 3 watch UI and 2 iOS UI tests passed, and both
+  Release builds succeeded, with a clean tree. Later commits change only
+  docs and logs; `scripts/verify.sh --fingerprint` at the PR's HEAD gives
+  the same `36c21949…` as that run. Claude can't run `verify.sh` (no
+  Xcode), so the PR's evidence is that run plus the matching fingerprint,
+  not a run at HEAD.
 
