@@ -1,6 +1,6 @@
 # App identity from one config file
 
-**Status:** in progress <!-- draft | approved | in progress | shipped -->
+**Status:** shipped <!-- draft | approved | in progress | shipped -->
 **Spec file:** `docs/specs/app-identity.md`  ·  **Tests:** `CaPowHr Watch AppTests/AppIdentityTests.swift`
 
 ## Problem / goal
@@ -81,7 +81,7 @@ Nothing changes for the shipped app: same team, bundle IDs and App Group.
 ## Plan
 - [x] 1. Failing tests for AC1–AC4 in `CaPowHr Watch AppTests/AppIdentityTests.swift`; locked
 - [x] 2. `AppIdentity`, `AppSettings`, complication read, both Info.plists, both entitlements, `Config/Identity.xcconfig`
-- [ ] 3. Project wiring in Xcode; `VERIFY_UI=1 scripts/verify.sh` green; AC5–AC7 checks
+- [x] 3. Project wiring in Xcode; `VERIFY_UI=1 scripts/verify.sh` green; AC5–AC7 checks
 - [x] 4. Docs: `docs/ARCHITECTURE.md`, `docs/decisions.md`, `CLAUDE.md` lesson
 
 ## Deviations
