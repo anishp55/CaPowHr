@@ -1,0 +1,41 @@
+verify-tooling commit tested: d25104740c0d84d6bcae4438eef53ea67e306a9a
+
+=== Run A: temporary primary-pair config, VERIFY_UI=1 ===
+destination: id=3FA828A1-CC3E-4FC7-A310-179567BEDD69
+ios destination: id=84D03353-4D3A-44B4-A59C-188AFA3C2F65
+
+=== VERIFY SUMMARY ===
+finished: 2026-12-11 02:22:11 EST
+commit: d251047 (verify-tooling) + uncommitted changes
+fingerprint: 81499393195c0c9beaf3ead4471624f76c3eccc2
+build+typecheck: PASS (7s)
+ios build: PASS (12s)
+lint: SKIP (no linter configured)
+unit tests: PASS (55s) — 45 passed, 0 failed
+ui tests: PASS (68s) — 3 passed, 0 failed
+ios ui tests: SKIP (no CaPowHr iOS UITests target)
+RESULT: PASS
+
+=== Run B: automatic destination selection ===
+destination: id=3FA828A1-CC3E-4FC7-A310-179567BEDD69
+ios destination: id=CF16E6AE-55C8-47BC-ACC1-CA0830C0751D
+
+=== VERIFY SUMMARY ===
+finished: 2026-12-11 02:23:34 EST
+commit: d251047 (verify-tooling)
+fingerprint: 81499393195c0c9beaf3ead4471624f76c3eccc2
+build+typecheck: PASS (3s)
+ios build: PASS (3s)
+lint: SKIP (no linter configured)
+unit tests: PASS (53s) — 45 passed, 0 failed
+ui tests: SKIP (set VERIFY_UI=1)
+RESULT: PASS
+
+=== Run B simulators from xcrun simctl list devices ===
+-- iOS 27.2 --
+    iPhone Duo (CF16E6AE-55C8-47BC-ACC1-CA0830C0751D) (Shutdown)
+-- watchOS 27.2 --
+    Apple Watch Series 12 (46mm) (3FA828A1-CC3E-4FC7-A310-179567BEDD69) (Shutdown)
+
+=== git status --porcelain on verify-tooling after both runs ===
+(empty)
