@@ -85,6 +85,7 @@
 		19B1A0FA2E78FB0E003B71A0 /* CoreBluetooth.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreBluetooth.framework; path = System/Library/Frameworks/CoreBluetooth.framework; sourceTree = SDKROOT; };
 		19C7A5C92FB9A01100A1B2C3 /* Secrets.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = Secrets.xcconfig; path = Config/Secrets.xcconfig; sourceTree = "<group>"; };
 		19D0A0022FB9B10000A1B2C3 /* CaPowHrComplicationsExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = CaPowHrComplicationsExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		BA3305F530CBBE5D0089B715 /* Identity.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = Identity.xcconfig; path = Config/Identity.xcconfig; sourceTree = "<group>"; };
 		BA9595E930CA415A00437512 /* CaPowHr iOS UITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "CaPowHr iOS UITests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -210,6 +211,7 @@
 		19B1A0BA2E78FB0D003B71A0 = {
 			isa = PBXGroup;
 			children = (
+				BA3305F530CBBE5D0089B715 /* Identity.xcconfig */,
 				19C7A5C92FB9A01100A1B2C3 /* Secrets.xcconfig */,
 				19D0A0122FB9B10000A1B2C3 /* CaPowHr */,
 				19B1A0CB2E78FB0D003B71A0 /* CaPowHr Watch App */,
@@ -564,6 +566,7 @@
 /* Begin XCBuildConfiguration section */
 		19B1A0E82E78FB0E003B71A0 /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = BA3305F530CBBE5D0089B715 /* Identity.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
@@ -626,6 +629,7 @@
 		};
 		19B1A0E92E78FB0E003B71A0 /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = BA3305F530CBBE5D0089B715 /* Identity.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
@@ -688,7 +692,6 @@
 				CODE_SIGN_ENTITLEMENTS = "CaPowHr Watch App/CaPowHr.entitlements";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 5PR69DX6MH;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "CaPowHr Watch App/Info.plist";
@@ -698,7 +701,7 @@
 				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "CaPowHr saves your indoor workouts, with heart rate, power, cadence, distance, and calories.";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				INFOPLIST_KEY_WKBackgroundModes = "workout-processing";
-				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.anishp55.CaPowHr;
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = "$(CAPOWHR_BUNDLE_PREFIX).CaPowHr";
 				INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp = YES;
 				INFOPLIST_KEY_WKWatchOnly = NO;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -713,7 +716,7 @@
 					"-framework",
 					CoreBluetooth,
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.anishp55.CaPowHr.watchkitapp;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(CAPOWHR_BUNDLE_PREFIX).CaPowHr.watchkitapp";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = watchos;
 				SKIP_INSTALL = YES;
@@ -734,7 +737,6 @@
 				CODE_SIGN_ENTITLEMENTS = "CaPowHr Watch App/CaPowHr.entitlements";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 5PR69DX6MH;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "CaPowHr Watch App/Info.plist";
@@ -744,7 +746,7 @@
 				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "CaPowHr saves your indoor workouts, with heart rate, power, cadence, distance, and calories.";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				INFOPLIST_KEY_WKBackgroundModes = "workout-processing";
-				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.anishp55.CaPowHr;
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = "$(CAPOWHR_BUNDLE_PREFIX).CaPowHr";
 				INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp = YES;
 				INFOPLIST_KEY_WKWatchOnly = NO;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -759,7 +761,7 @@
 					"-framework",
 					CoreBluetooth,
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.anishp55.CaPowHr.watchkitapp;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(CAPOWHR_BUNDLE_PREFIX).CaPowHr.watchkitapp";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = watchos;
 				SKIP_INSTALL = YES;
@@ -779,7 +781,6 @@
 				CODE_SIGN_ENTITLEMENTS = CaPowHr/CaPowHr.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 5PR69DX6MH;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = CaPowHr/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = CaPowHr;
@@ -788,7 +789,7 @@
 				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "CaPowHr starts and shows indoor workouts recorded by your Apple Watch.";
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				MARKETING_VERSION = 3.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.anishp55.CaPowHr;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(CAPOWHR_BUNDLE_PREFIX).CaPowHr";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				SWIFT_VERSION = 5.0;
@@ -803,7 +804,6 @@
 				CODE_SIGN_ENTITLEMENTS = CaPowHr/CaPowHr.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 5PR69DX6MH;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = CaPowHr/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = CaPowHr;
@@ -812,7 +812,7 @@
 				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "CaPowHr starts and shows indoor workouts recorded by your Apple Watch.";
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				MARKETING_VERSION = 3.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.anishp55.CaPowHr;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(CAPOWHR_BUNDLE_PREFIX).CaPowHr";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				SWIFT_VERSION = 5.0;
@@ -826,10 +826,9 @@
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 5PR69DX6MH;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "com.anishp55.CaPowHr-Watch-AppTests";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(CAPOWHR_BUNDLE_PREFIX).CaPowHr-Watch-AppTests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = watchos;
 				SWIFT_EMIT_LOC_STRINGS = NO;
@@ -846,10 +845,9 @@
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 5PR69DX6MH;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "com.anishp55.CaPowHr-Watch-AppTests";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(CAPOWHR_BUNDLE_PREFIX).CaPowHr-Watch-AppTests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = watchos;
 				SWIFT_EMIT_LOC_STRINGS = NO;
@@ -866,10 +864,9 @@
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 5PR69DX6MH;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "com.anishp55.CaPowHr-Watch-AppUITests";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(CAPOWHR_BUNDLE_PREFIX).CaPowHr-Watch-AppUITests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = watchos;
 				SWIFT_EMIT_LOC_STRINGS = NO;
@@ -885,10 +882,9 @@
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 5PR69DX6MH;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "com.anishp55.CaPowHr-Watch-AppUITests";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(CAPOWHR_BUNDLE_PREFIX).CaPowHr-Watch-AppUITests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = watchos;
 				SWIFT_EMIT_LOC_STRINGS = NO;
@@ -906,7 +902,6 @@
 				CODE_SIGN_ENTITLEMENTS = CaPowHrComplications/CaPowHrComplications.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 5PR69DX6MH;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = CaPowHrComplications/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = CaPowHr;
@@ -918,7 +913,7 @@
 					"@executable_path/../../../../Frameworks",
 				);
 				MARKETING_VERSION = 3.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.anishp55.CaPowHr.watchkitapp.complications;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(CAPOWHR_BUNDLE_PREFIX).CaPowHr.watchkitapp.complications";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = watchos;
 				SKIP_INSTALL = YES;
@@ -935,7 +930,6 @@
 				CODE_SIGN_ENTITLEMENTS = CaPowHrComplications/CaPowHrComplications.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 5PR69DX6MH;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = CaPowHrComplications/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = CaPowHr;
@@ -947,7 +941,7 @@
 					"@executable_path/../../../../Frameworks",
 				);
 				MARKETING_VERSION = 3.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.anishp55.CaPowHr.watchkitapp.complications;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(CAPOWHR_BUNDLE_PREFIX).CaPowHr.watchkitapp.complications";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = watchos;
 				SKIP_INSTALL = YES;
@@ -964,11 +958,10 @@
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 5PR69DX6MH;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "com.anishp55.CaPowHr-iOS-UITests";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(CAPOWHR_BUNDLE_PREFIX).CaPowHr-iOS-UITests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
@@ -986,11 +979,10 @@
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 5PR69DX6MH;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "com.anishp55.CaPowHr-iOS-UITests";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(CAPOWHR_BUNDLE_PREFIX).CaPowHr-iOS-UITests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
