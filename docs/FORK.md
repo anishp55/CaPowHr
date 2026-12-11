@@ -21,14 +21,14 @@ move a slice's paths when the slice merges.
 | `docs/specs/ios-companion-brief.md` | Owner's kickoff brief (team, bundle prefix) |
 | `docs/specs/ios-companion.pr.md` | Draft text of closed PR #1 |
 | `docs/specs/phone-controls-draft.md` | Draft ACs for fork work not yet planned as a slice |
-| `Config/Identity.fork.xcconfig` | *Planned by `app-identity`:* the owner's team and bundle prefix |
+| `Config/Identity.fork.xcconfig` | The owner's team and bundle prefix; overrides `Config/Identity.xcconfig` |
 
 ### Fork-only lines inside shared files
 | File | Fork-only content |
 |---|---|
 | `CLAUDE.md` | The `@CLAUDE.fork.md` import line |
 | `docs/decisions.md` | 2026-12-10 "Fork branch model" entry |
-| Owner's identity, **until `app-identity` lands** | `DEVELOPMENT_TEAM = 5PR69DX6MH` and `com.anishp55.*` bundle IDs (12 target configs) in `CaPowHr.xcodeproj/project.pbxproj`; `group.com.anishp55.CaPowHr` in `CaPowHr Watch App/CaPowHr.entitlements`, `CaPowHrComplications/CaPowHrComplications.entitlements`, `CaPowHr Watch App/AppSettings.swift` (`appGroupIdentifier`), `CaPowHrComplications/CaPowHrComplicationsBundle.swift`; bundle IDs in `scripts/sim-companion.sh`; identity mentions in `docs/ARCHITECTURE.md` (targets table, App Group row). After `app-identity` all of this is `Config/Identity.fork.xcconfig` |
+| `docs/specs/app-identity.md` | The `dev` values and `Identity.fork.xcconfig` mentions; trim for slice 2 |
 | Specs (`calorie-fix.md`, `ios-companion.md`) | Deviations and plan notes that cite Codex, `HANDOFF.md`, `docs/diag/` or the simulator pair. Trim them when the spec goes upstream with its slice |
 
 ## 2. Upstream slices → paths
@@ -44,8 +44,10 @@ shared file that belong to that slice; the rest of the file stays out.
 - Source: `git diff 8c79e93 87c332b` minus the fork setup (`2256d68`, `3b2de70`, `6c491a6`), `HANDOFF.md`, `STATE.md` and `docs/diag/`; plus `4364769` (VirtualBike DEBUG-only)
 
 ### 2. `app-identity` (no dependencies)
-- Paths per `docs/specs/app-identity.md` (Design → Affected files), with upstream's identity as the defaults in `Config/Identity.xcconfig` and **without** `Config/Identity.fork.xcconfig`
-- `main` has no iOS UI test target and no companion keys: the slice covers only `main`'s five targets
+- New: `Config/Identity.xcconfig` (identical on both branches), `CaPowHr Watch App/AppIdentity.swift`, `CaPowHr Watch AppTests/AppIdentityTests.swift`, `docs/specs/app-identity.md` (trimmed)
+- Changes: `project.pbxproj` (project base configuration, no target-level team, `$(CAPOWHR_BUNDLE_PREFIX)` bundle IDs), both `.entitlements`, `CaPowHr Watch App/Info.plist`, `CaPowHrComplications/Info.plist`, `CaPowHrComplications/CaPowHrComplicationsBundle.swift`, `AppSettings.swift` (`appGroupIdentifier`), `.claude/test-lock` (`AppIdentityTests.swift`), `docs/ARCHITECTURE.md` (identity), `docs/decisions.md` (2026-12-11 entry), `CLAUDE.md` (Signing-tab lesson)
+- Not: `Config/Identity.fork.xcconfig`; `scripts/sim-companion.sh` goes with slice 5
+- `main` has five targets (no iOS UI tests, no `WKCompanionAppBundleIdentifier`), so the pbxproj part is redone there for those only
 
 ### 3. `verify-tooling` (no dependencies)
 - `scripts/verify.sh`: exact counts from the `.xcresult`, iOS build and iOS UI-test steps; `source sim-pair.env` only if the file exists; iOS UI-test step skips when its target is absent

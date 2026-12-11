@@ -129,11 +129,13 @@ processed entitlements; logged in `docs/diag/app-identity-green.log`)
 ## Plan
 - [x] 1. Failing tests for AC1–AC4 in `CaPowHr Watch AppTests/AppIdentityTests.swift` and an `AppIdentity` stub; Codex red run (`docs/diag/app-identity-red.log`); Claude validates; owner locks
 - [x] 2. Claude: `AppIdentity`, `AppSettings`, complication read, both Info.plists, both entitlements, `Config/Identity.xcconfig`, `Config/Identity.fork.xcconfig`, `scripts/sim-companion.sh` (pushed unbuilt: the build only resolves once task 3 wires the project)
-- [ ] 3. Codex: project wiring in Xcode; `VERIFY_UI=1 scripts/verify.sh` green; AC5–AC9 checks (`docs/diag/app-identity-green.log`)
+- [x] 3. Codex: project wiring in Xcode; `VERIFY_UI=1 scripts/verify.sh` green; AC5–AC9 checks (`docs/diag/app-identity-green.log`)
 - [ ] 4. Device install over the current build (AC10)
-- [ ] 5. Docs: `docs/ARCHITECTURE.md` (identity), `docs/FORK.md` (identity now one file), `docs/decisions.md`, `CLAUDE.md` lesson (Signing tab), Deviations; then `/ship`
+- [x] 5. Docs: `docs/ARCHITECTURE.md` (identity), `docs/FORK.md` (identity now one file), `docs/decisions.md`, `CLAUDE.md` lesson (Signing tab), Deviations; then `/ship`
 
 ## Deviations
 <!-- Filled in during /build: what departed from this spec, where, and why. "none" if none. -->
 - Task 1 tests and stub are pushed red (cross-machine rule, `CLAUDE.fork.md`). Red run `docs/diag/app-identity-red.log` (`236c606`): builds pass, 86 existing tests pass, AC1/AC3/AC4 fail and AC2 passes as predicted; locked `800c209`.
 - Task 2 is pushed unbuilt: until task 3 bases the project on `Config/Identity.xcconfig`, `$(CAPOWHR_APP_GROUP)` in the plists and entitlements is empty.
+- Task 3 green run `docs/diag/app-identity-green.log` (`4b43ddf`, tested tree = committed tree, fingerprint `d2757111`): 90 unit, 3 watch UI, 2 iOS UI tests pass; AC5–AC9 pass. Simulator builds put entitlements in `*-Simulated.xcent` (the plain `.xcent` is empty), which is where AC5's App Group shows.
+- Docs (task 5) done before the device install (task 4) so Codex can log AC10 without a concurrent commit.

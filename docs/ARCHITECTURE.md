@@ -7,12 +7,14 @@ it in the same PR as any structural change. `/drift` audits it.
 ## Targets
 | Target | Platform | Role |
 |---|---|---|
-| `CaPowHr Watch App` | watchOS 11.5+ | The app: recorder and BLE hub. Bundle `com.anishp55.CaPowHr.watchkitapp` in this fork (upstream `com.MulcahyHeavyIndustries.CaPowHr.watchkitapp`), version 3.0. Runs without the phone (`WKRunsIndependentlyOfCompanionApp`) |
+| `CaPowHr Watch App` | watchOS 11.5+ | The app: recorder and BLE hub. Bundle `<prefix>.CaPowHr.watchkitapp` (identity below), version 3.0. Runs without the phone (`WKRunsIndependentlyOfCompanionApp`) |
 | `CaPowHrComplicationsExtension` | watchOS | WidgetKit complication: "Start <last type>" deep link |
-| `CaPowHr` | iOS 18.0+ | iPhone companion (`com.anishp55.CaPowHr`): live ride via workout mirroring, start a ride on the watch, Health reads for power zones. Embeds the watch app |
+| `CaPowHr` | iOS 18.0+ | iPhone companion (`<prefix>.CaPowHr`): live ride via workout mirroring, start a ride on the watch, Health reads for power zones. Embeds the watch app |
 | `CaPowHr Watch AppTests` | watchOS | Swift Testing unit tests (parsers, estimators, energy, FIT) |
 | `CaPowHr Watch AppUITests` | watchOS | Xcode-template launch tests only |
 | `CaPowHr iOS UITests` | iOS | Companion UI tests on the demo feed (stale, paused, ended, graphs) |
+
+**Identity** (`docs/specs/app-identity.md`): the project's base configuration is `Config/Identity.xcconfig`, which sets `DEVELOPMENT_TEAM`, `CAPOWHR_BUNDLE_PREFIX` and `CAPOWHR_APP_GROUP = group.<prefix>.CaPowHr` (upstream's values), then includes `Identity.fork.xcconfig` (a fork's own values, on the fork's branch only) and gitignored `Identity.local.xcconfig`. Bundle IDs, the companion ID, both entitlements and the `CaPowHrAppGroup` Info.plist key use these settings; Swift reads the App Group through `AppIdentity`.
 
 Scheme `CaPowHr Watch App` builds/tests the watch side; scheme `CaPowHr` builds the iPhone app and runs its UI tests. Unit tests for `Shared/` run in the watch test target. Swift 5 mode, no third-party dependencies.
 
@@ -108,7 +110,7 @@ HealthKit ◄──samples── HealthKitManager ◄──── WorkoutManager
 | | `bikeMetricsLayout`, `treadmillMetricsLayout`, `rowerMetricsLayout` | `WorkoutMetricsLayout` | `[String]` of 4 metric raw values |
 | | `trustedBLEDevices` | `TrustedDeviceStore` | JSON `[TrustedDevice]` (id, name, deviceType, lastConnectedAt) |
 | | `powerZoneContext` | `AppSettings.powerZoneContext` | JSON `PowerZoneContext` v1 (preferred-zones flag, FTP) from the phone |
-| App Group `group.com.anishp55.CaPowHr` (this fork; upstream `group.com.MulcahyHeavyIndustries.CaPowHr`) | `lastWorkoutType` | mirrored for the complication | same raw values |
+| App Group `$(CAPOWHR_APP_GROUP)` (Info.plist `CaPowHrAppGroup`) | `lastWorkoutType` | mirrored for the complication | same raw values |
 | Keychain service `com.capowhr.strava` | `strava_access_token`, `strava_refresh_token`, `strava_expires_at`, `strava_athlete_id` | `StravaAuthManager` via `KeychainStore` | strings |
 | HealthKit (read, watch) | heartRate, activeEnergyBurned, basalEnergyBurned, cyclingPower | `HealthKitManager` | — |
 | HealthKit (iPhone) | read: workouts, cyclingPower, cyclingFunctionalThresholdPower (FTP, or 95% of best 20 min over 90 days); share: workouts | `CompanionSession`, `ZoneContextPublisher` | — |
