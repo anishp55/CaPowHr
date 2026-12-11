@@ -1,0 +1,363 @@
+app-identity commit: 8f91fc9a9d4afc6353feb7cabd9dcba8278c74b6
+Primary Watch simulator: 3FA828A1-CC3E-4FC7-A310-179567BEDD69
+
+=== upstream verification ===
+=== VERIFY SUMMARY ===
+finished: 2026-12-11 01:34:24 EST
+commit: a29d807 (app-identity) + uncommitted changes
+fingerprint: def2f2bfc93cfb9f55007c27ff9748f46b29b77a
+build+typecheck: PASS (9s)
+lint: SKIP (no linter configured)
+unit tests: PASS (57s) — 27 passed, 0 failed
+ui tests: PASS (174s) — 4 passed, 0 failed
+RESULT: PASS
+
+Xcode result bundles (unit tests, then Watch UI tests)
+Test-CaPowHr Watch App-2026.12.11_01-30-34--0500.xcresult
+{"passedTests":27,"failedTests":0,"skippedTests":0,"result":"Passed"}
+Test-CaPowHr Watch App-2026.12.11_01-31-32--0500.xcresult
+{"passedTests":3,"failedTests":0,"skippedTests":0,"result":"Passed"}
+
+=== owner verification ===
+=== VERIFY SUMMARY ===
+finished: 2026-12-11 01:43:20 EST
+commit: a29d807 (app-identity) + uncommitted changes
+fingerprint: def2f2bfc93cfb9f55007c27ff9748f46b29b77a
+build+typecheck: PASS (5s)
+lint: SKIP (no linter configured)
+unit tests: PASS (57s) — 27 passed, 0 failed
+ui tests: PASS (170s) — 4 passed, 0 failed
+RESULT: PASS
+
+Xcode result bundles (unit tests, then Watch UI tests)
+Test-CaPowHr Watch App-2026.12.11_01-39-34--0500.xcresult
+{"passedTests":27,"failedTests":0,"skippedTests":0,"result":"Passed"}
+Test-CaPowHr Watch App-2026.12.11_01-40-32--0500.xcresult
+{"passedTests":3,"failedTests":0,"skippedTests":0,"result":"Passed"}
+
+The verify script counts the duplicate launch-test pass line. Xcode records three passing Watch UI tests in each successful run.
+
+=== Owner UI runner failure on first attempt ===
+=== VERIFY SUMMARY ===
+finished: 2026-12-11 01:39:05 EST
+commit: a29d807 (app-identity) + uncommitted changes
+fingerprint: def2f2bfc93cfb9f55007c27ff9748f46b29b77a
+build+typecheck: PASS (11s)
+lint: SKIP (no linter configured)
+unit tests: PASS (57s) — 27 passed, 0 failed
+ui tests: FAIL exit 65 (178s) — 4 passed, 0 failed
+RESULT: FAIL
+	CaPowHr Watch AppUITests-Runner (76690) encountered an error (Test crashed with signal kill before establishing connection.)
+Crash diagnostic: FrontBoard killed the XCTest runner after it exceeded the 20-second process-launch watchdog.
+A separate InputUI crash (SIGTRAP) occurred in a simulator during the retry. The retry then finished with RESULT: PASS.
+
+=== project.pbxproj diff ===
+diff --git a/CaPowHr.xcodeproj/project.pbxproj b/CaPowHr.xcodeproj/project.pbxproj
+index fd3c449..5573abe 100644
+--- a/CaPowHr.xcodeproj/project.pbxproj
++++ b/CaPowHr.xcodeproj/project.pbxproj
+@@ -78,6 +78,7 @@
+ 		19B1A0FA2E78FB0E003B71A0 /* CoreBluetooth.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreBluetooth.framework; path = System/Library/Frameworks/CoreBluetooth.framework; sourceTree = SDKROOT; };
+ 		19C7A5C92FB9A01100A1B2C3 /* Secrets.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = Secrets.xcconfig; path = Config/Secrets.xcconfig; sourceTree = "<group>"; };
+ 		19D0A0022FB9B10000A1B2C3 /* CaPowHrComplicationsExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = CaPowHrComplicationsExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
++		BA33070430CBCF2A0089B715 /* Identity.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = Identity.xcconfig; path = Config/Identity.xcconfig; sourceTree = "<group>"; };
+ /* End PBXFileReference section */
+ 
+ /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+@@ -183,6 +184,7 @@
+ 		19B1A0BA2E78FB0D003B71A0 = {
+ 			isa = PBXGroup;
+ 			children = (
++				BA33070430CBCF2A0089B715 /* Identity.xcconfig */,
+ 				19C7A5C92FB9A01100A1B2C3 /* Secrets.xcconfig */,
+ 				19D0A0122FB9B10000A1B2C3 /* CaPowHr */,
+ 				19B1A0CB2E78FB0D003B71A0 /* CaPowHr Watch App */,
+@@ -479,6 +481,7 @@
+ /* Begin XCBuildConfiguration section */
+ 		19B1A0E82E78FB0E003B71A0 /* Debug */ = {
+ 			isa = XCBuildConfiguration;
++			baseConfigurationReference = BA33070430CBCF2A0089B715 /* Identity.xcconfig */;
+ 			buildSettings = {
+ 				ALWAYS_SEARCH_USER_PATHS = NO;
+ 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+@@ -541,6 +544,7 @@
+ 		};
+ 		19B1A0E92E78FB0E003B71A0 /* Release */ = {
+ 			isa = XCBuildConfiguration;
++			baseConfigurationReference = BA33070430CBCF2A0089B715 /* Identity.xcconfig */;
+ 			buildSettings = {
+ 				ALWAYS_SEARCH_USER_PATHS = NO;
+ 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+@@ -603,7 +607,6 @@
+ 				CODE_SIGN_ENTITLEMENTS = "CaPowHr Watch App/CaPowHr.entitlements";
+ 				CODE_SIGN_STYLE = Automatic;
+ 				CURRENT_PROJECT_VERSION = 1;
+-				DEVELOPMENT_TEAM = UX8Q7W992R;
+ 				ENABLE_PREVIEWS = YES;
+ 				GENERATE_INFOPLIST_FILE = YES;
+ 				INFOPLIST_FILE = "CaPowHr Watch App/Info.plist";
+@@ -626,7 +629,7 @@
+ 					"-framework",
+ 					CoreBluetooth,
+ 				);
+-				PRODUCT_BUNDLE_IDENTIFIER = com.MulcahyHeavyIndustries.CaPowHr.watchkitapp;
++				PRODUCT_BUNDLE_IDENTIFIER = "$(CAPOWHR_BUNDLE_PREFIX).CaPowHr.watchkitapp";
+ 				PRODUCT_NAME = "$(TARGET_NAME)";
+ 				SDKROOT = watchos;
+ 				SKIP_INSTALL = YES;
+@@ -647,7 +650,6 @@
+ 				CODE_SIGN_ENTITLEMENTS = "CaPowHr Watch App/CaPowHr.entitlements";
+ 				CODE_SIGN_STYLE = Automatic;
+ 				CURRENT_PROJECT_VERSION = 1;
+-				DEVELOPMENT_TEAM = UX8Q7W992R;
+ 				ENABLE_PREVIEWS = YES;
+ 				GENERATE_INFOPLIST_FILE = YES;
+ 				INFOPLIST_FILE = "CaPowHr Watch App/Info.plist";
+@@ -670,7 +672,7 @@
+ 					"-framework",
+ 					CoreBluetooth,
+ 				);
+-				PRODUCT_BUNDLE_IDENTIFIER = com.MulcahyHeavyIndustries.CaPowHr.watchkitapp;
++				PRODUCT_BUNDLE_IDENTIFIER = "$(CAPOWHR_BUNDLE_PREFIX).CaPowHr.watchkitapp";
+ 				PRODUCT_NAME = "$(TARGET_NAME)";
+ 				SDKROOT = watchos;
+ 				SKIP_INSTALL = YES;
+@@ -689,13 +691,12 @@
+ 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+ 				CODE_SIGN_STYLE = Automatic;
+ 				CURRENT_PROJECT_VERSION = 1;
+-				DEVELOPMENT_TEAM = UX8Q7W992R;
+ 				GENERATE_INFOPLIST_FILE = YES;
+ 				INFOPLIST_FILE = CaPowHr/Info.plist;
+ 				INFOPLIST_KEY_CFBundleDisplayName = CaPowHr;
+ 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+ 				MARKETING_VERSION = 3.0;
+-				PRODUCT_BUNDLE_IDENTIFIER = com.MulcahyHeavyIndustries.CaPowHr;
++				PRODUCT_BUNDLE_IDENTIFIER = "$(CAPOWHR_BUNDLE_PREFIX).CaPowHr";
+ 				PRODUCT_NAME = "$(TARGET_NAME)";
+ 				SDKROOT = iphoneos;
+ 				SWIFT_VERSION = 5.0;
+@@ -709,13 +710,12 @@
+ 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+ 				CODE_SIGN_STYLE = Automatic;
+ 				CURRENT_PROJECT_VERSION = 1;
+-				DEVELOPMENT_TEAM = UX8Q7W992R;
+ 				GENERATE_INFOPLIST_FILE = YES;
+ 				INFOPLIST_FILE = CaPowHr/Info.plist;
+ 				INFOPLIST_KEY_CFBundleDisplayName = CaPowHr;
+ 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+ 				MARKETING_VERSION = 3.0;
+-				PRODUCT_BUNDLE_IDENTIFIER = com.MulcahyHeavyIndustries.CaPowHr;
++				PRODUCT_BUNDLE_IDENTIFIER = "$(CAPOWHR_BUNDLE_PREFIX).CaPowHr";
+ 				PRODUCT_NAME = "$(TARGET_NAME)";
+ 				SDKROOT = iphoneos;
+ 				SWIFT_VERSION = 5.0;
+@@ -731,7 +731,7 @@
+ 				CURRENT_PROJECT_VERSION = 1;
+ 				GENERATE_INFOPLIST_FILE = YES;
+ 				MARKETING_VERSION = 1.0;
+-				PRODUCT_BUNDLE_IDENTIFIER = "com.MulcahyHeavyIndustries.CaPowHr-Watch-AppTests";
++				PRODUCT_BUNDLE_IDENTIFIER = "$(CAPOWHR_BUNDLE_PREFIX).CaPowHr-Watch-AppTests";
+ 				PRODUCT_NAME = "$(TARGET_NAME)";
+ 				SDKROOT = watchos;
+ 				SWIFT_EMIT_LOC_STRINGS = NO;
+@@ -750,7 +750,7 @@
+ 				CURRENT_PROJECT_VERSION = 1;
+ 				GENERATE_INFOPLIST_FILE = YES;
+ 				MARKETING_VERSION = 1.0;
+-				PRODUCT_BUNDLE_IDENTIFIER = "com.MulcahyHeavyIndustries.CaPowHr-Watch-AppTests";
++				PRODUCT_BUNDLE_IDENTIFIER = "$(CAPOWHR_BUNDLE_PREFIX).CaPowHr-Watch-AppTests";
+ 				PRODUCT_NAME = "$(TARGET_NAME)";
+ 				SDKROOT = watchos;
+ 				SWIFT_EMIT_LOC_STRINGS = NO;
+@@ -769,7 +769,7 @@
+ 				CURRENT_PROJECT_VERSION = 1;
+ 				GENERATE_INFOPLIST_FILE = YES;
+ 				MARKETING_VERSION = 1.0;
+-				PRODUCT_BUNDLE_IDENTIFIER = "com.MulcahyHeavyIndustries.CaPowHr-Watch-AppUITests";
++				PRODUCT_BUNDLE_IDENTIFIER = "$(CAPOWHR_BUNDLE_PREFIX).CaPowHr-Watch-AppUITests";
+ 				PRODUCT_NAME = "$(TARGET_NAME)";
+ 				SDKROOT = watchos;
+ 				SWIFT_EMIT_LOC_STRINGS = NO;
+@@ -787,7 +787,7 @@
+ 				CURRENT_PROJECT_VERSION = 1;
+ 				GENERATE_INFOPLIST_FILE = YES;
+ 				MARKETING_VERSION = 1.0;
+-				PRODUCT_BUNDLE_IDENTIFIER = "com.MulcahyHeavyIndustries.CaPowHr-Watch-AppUITests";
++				PRODUCT_BUNDLE_IDENTIFIER = "$(CAPOWHR_BUNDLE_PREFIX).CaPowHr-Watch-AppUITests";
+ 				PRODUCT_NAME = "$(TARGET_NAME)";
+ 				SDKROOT = watchos;
+ 				SWIFT_EMIT_LOC_STRINGS = NO;
+@@ -805,7 +805,6 @@
+ 				CODE_SIGN_ENTITLEMENTS = CaPowHrComplications/CaPowHrComplications.entitlements;
+ 				CODE_SIGN_STYLE = Automatic;
+ 				CURRENT_PROJECT_VERSION = 1;
+-				DEVELOPMENT_TEAM = UX8Q7W992R;
+ 				GENERATE_INFOPLIST_FILE = YES;
+ 				INFOPLIST_FILE = CaPowHrComplications/Info.plist;
+ 				INFOPLIST_KEY_CFBundleDisplayName = CaPowHr;
+@@ -817,7 +816,7 @@
+ 					"@executable_path/../../../../Frameworks",
+ 				);
+ 				MARKETING_VERSION = 3.0;
+-				PRODUCT_BUNDLE_IDENTIFIER = com.MulcahyHeavyIndustries.CaPowHr.watchkitapp.complications;
++				PRODUCT_BUNDLE_IDENTIFIER = "$(CAPOWHR_BUNDLE_PREFIX).CaPowHr.watchkitapp.complications";
+ 				PRODUCT_NAME = "$(TARGET_NAME)";
+ 				SDKROOT = watchos;
+ 				SKIP_INSTALL = YES;
+@@ -834,7 +833,6 @@
+ 				CODE_SIGN_ENTITLEMENTS = CaPowHrComplications/CaPowHrComplications.entitlements;
+ 				CODE_SIGN_STYLE = Automatic;
+ 				CURRENT_PROJECT_VERSION = 1;
+-				DEVELOPMENT_TEAM = UX8Q7W992R;
+ 				GENERATE_INFOPLIST_FILE = YES;
+ 				INFOPLIST_FILE = CaPowHrComplications/Info.plist;
+ 				INFOPLIST_KEY_CFBundleDisplayName = CaPowHr;
+@@ -846,7 +844,7 @@
+ 					"@executable_path/../../../../Frameworks",
+ 				);
+ 				MARKETING_VERSION = 3.0;
+-				PRODUCT_BUNDLE_IDENTIFIER = com.MulcahyHeavyIndustries.CaPowHr.watchkitapp.complications;
++				PRODUCT_BUNDLE_IDENTIFIER = "$(CAPOWHR_BUNDLE_PREFIX).CaPowHr.watchkitapp.complications";
+ 				PRODUCT_NAME = "$(TARGET_NAME)";
+ 				SDKROOT = watchos;
+ 				SKIP_INSTALL = YES;
+
+=== Step 5: upstream identity and processed entitlements ===
+== CaPowHr (Debug)
+    CAPOWHR_APP_GROUP = group.com.MulcahyHeavyIndustries.CaPowHr
+    DEVELOPMENT_TEAM = UX8Q7W992R
+    PRODUCT_BUNDLE_IDENTIFIER = com.MulcahyHeavyIndustries.CaPowHr
+== CaPowHr Watch App (Debug)
+    CAPOWHR_APP_GROUP = group.com.MulcahyHeavyIndustries.CaPowHr
+    DEVELOPMENT_TEAM = UX8Q7W992R
+    PRODUCT_BUNDLE_IDENTIFIER = com.MulcahyHeavyIndustries.CaPowHr.watchkitapp
+== CaPowHrComplicationsExtension (Debug)
+    CAPOWHR_APP_GROUP = group.com.MulcahyHeavyIndustries.CaPowHr
+    DEVELOPMENT_TEAM = UX8Q7W992R
+    PRODUCT_BUNDLE_IDENTIFIER = com.MulcahyHeavyIndustries.CaPowHr.watchkitapp.complications
+== CaPowHr Watch AppTests (Debug)
+    CAPOWHR_APP_GROUP = group.com.MulcahyHeavyIndustries.CaPowHr
+    DEVELOPMENT_TEAM = UX8Q7W992R
+    PRODUCT_BUNDLE_IDENTIFIER = com.MulcahyHeavyIndustries.CaPowHr-Watch-AppTests
+== CaPowHr Watch AppUITests (Debug)
+    CAPOWHR_APP_GROUP = group.com.MulcahyHeavyIndustries.CaPowHr
+    DEVELOPMENT_TEAM = UX8Q7W992R
+    PRODUCT_BUNDLE_IDENTIFIER = com.MulcahyHeavyIndustries.CaPowHr-Watch-AppUITests
+== CaPowHr (Release)
+    CAPOWHR_APP_GROUP = group.com.MulcahyHeavyIndustries.CaPowHr
+    DEVELOPMENT_TEAM = UX8Q7W992R
+    PRODUCT_BUNDLE_IDENTIFIER = com.MulcahyHeavyIndustries.CaPowHr
+== CaPowHr Watch App (Release)
+    CAPOWHR_APP_GROUP = group.com.MulcahyHeavyIndustries.CaPowHr
+    DEVELOPMENT_TEAM = UX8Q7W992R
+    PRODUCT_BUNDLE_IDENTIFIER = com.MulcahyHeavyIndustries.CaPowHr.watchkitapp
+== CaPowHrComplicationsExtension (Release)
+    CAPOWHR_APP_GROUP = group.com.MulcahyHeavyIndustries.CaPowHr
+    DEVELOPMENT_TEAM = UX8Q7W992R
+    PRODUCT_BUNDLE_IDENTIFIER = com.MulcahyHeavyIndustries.CaPowHr.watchkitapp.complications
+== CaPowHr Watch AppTests (Release)
+    CAPOWHR_APP_GROUP = group.com.MulcahyHeavyIndustries.CaPowHr
+    DEVELOPMENT_TEAM = UX8Q7W992R
+    PRODUCT_BUNDLE_IDENTIFIER = com.MulcahyHeavyIndustries.CaPowHr-Watch-AppTests
+== CaPowHr Watch AppUITests (Release)
+    CAPOWHR_APP_GROUP = group.com.MulcahyHeavyIndustries.CaPowHr
+    DEVELOPMENT_TEAM = UX8Q7W992R
+    PRODUCT_BUNDLE_IDENTIFIER = com.MulcahyHeavyIndustries.CaPowHr-Watch-AppUITests
+== build/DerivedData-verify/Build/Intermediates.noindex/CaPowHr.build/Debug-watchsimulator/CaPowHrComplicationsExtension.build/CaPowHrComplicationsExtension.appex-Simulated.xcent
+{
+  "application-identifier" => "UX8Q7W992R.com.MulcahyHeavyIndustries.CaPowHr.watchkitapp.complications"
+  "com.apple.security.application-groups" => [
+    0 => "group.com.MulcahyHeavyIndustries.CaPowHr"
+  ]
+}
+== build/DerivedData-verify/Build/Intermediates.noindex/CaPowHr.build/Debug-watchsimulator/CaPowHr Watch App.build/CaPowHr Watch App.app-Simulated.xcent
+{
+  "application-identifier" => "UX8Q7W992R.com.MulcahyHeavyIndustries.CaPowHr.watchkitapp"
+  "com.apple.developer.healthkit" => true
+  "com.apple.developer.healthkit.access" => [
+  ]
+  "com.apple.security.application-groups" => [
+    0 => "group.com.MulcahyHeavyIndustries.CaPowHr"
+  ]
+}
+== build/DerivedData-verify/Build/Intermediates.noindex/CaPowHr.build/Debug-watchsimulator/CaPowHr Watch AppUITests.build/CaPowHr Watch AppUITests.xctest-Simulated.xcent
+{
+  "application-identifier" => "UX8Q7W992R.com.MulcahyHeavyIndustries.CaPowHr-Watch-AppUITests.xctrunner"
+  "keychain-access-groups" => [
+    0 => "UX8Q7W992R.com.MulcahyHeavyIndustries.CaPowHr-Watch-AppUITests.xctrunner"
+  ]
+}
+
+=== Step 6: owner identity and processed entitlements ===
+== CaPowHr (Debug)
+    CAPOWHR_APP_GROUP = group.com.anishp55.CaPowHr
+    DEVELOPMENT_TEAM = 5PR69DX6MH
+    PRODUCT_BUNDLE_IDENTIFIER = com.anishp55.CaPowHr
+== CaPowHr Watch App (Debug)
+    CAPOWHR_APP_GROUP = group.com.anishp55.CaPowHr
+    DEVELOPMENT_TEAM = 5PR69DX6MH
+    PRODUCT_BUNDLE_IDENTIFIER = com.anishp55.CaPowHr.watchkitapp
+== CaPowHrComplicationsExtension (Debug)
+    CAPOWHR_APP_GROUP = group.com.anishp55.CaPowHr
+    DEVELOPMENT_TEAM = 5PR69DX6MH
+    PRODUCT_BUNDLE_IDENTIFIER = com.anishp55.CaPowHr.watchkitapp.complications
+== CaPowHr Watch AppTests (Debug)
+    CAPOWHR_APP_GROUP = group.com.anishp55.CaPowHr
+    DEVELOPMENT_TEAM = 5PR69DX6MH
+    PRODUCT_BUNDLE_IDENTIFIER = com.anishp55.CaPowHr-Watch-AppTests
+== CaPowHr Watch AppUITests (Debug)
+    CAPOWHR_APP_GROUP = group.com.anishp55.CaPowHr
+    DEVELOPMENT_TEAM = 5PR69DX6MH
+    PRODUCT_BUNDLE_IDENTIFIER = com.anishp55.CaPowHr-Watch-AppUITests
+== CaPowHr (Release)
+    CAPOWHR_APP_GROUP = group.com.anishp55.CaPowHr
+    DEVELOPMENT_TEAM = 5PR69DX6MH
+    PRODUCT_BUNDLE_IDENTIFIER = com.anishp55.CaPowHr
+== CaPowHr Watch App (Release)
+    CAPOWHR_APP_GROUP = group.com.anishp55.CaPowHr
+    DEVELOPMENT_TEAM = 5PR69DX6MH
+    PRODUCT_BUNDLE_IDENTIFIER = com.anishp55.CaPowHr.watchkitapp
+== CaPowHrComplicationsExtension (Release)
+    CAPOWHR_APP_GROUP = group.com.anishp55.CaPowHr
+    DEVELOPMENT_TEAM = 5PR69DX6MH
+    PRODUCT_BUNDLE_IDENTIFIER = com.anishp55.CaPowHr.watchkitapp.complications
+== CaPowHr Watch AppTests (Release)
+    CAPOWHR_APP_GROUP = group.com.anishp55.CaPowHr
+    DEVELOPMENT_TEAM = 5PR69DX6MH
+    PRODUCT_BUNDLE_IDENTIFIER = com.anishp55.CaPowHr-Watch-AppTests
+== CaPowHr Watch AppUITests (Release)
+    CAPOWHR_APP_GROUP = group.com.anishp55.CaPowHr
+    DEVELOPMENT_TEAM = 5PR69DX6MH
+    PRODUCT_BUNDLE_IDENTIFIER = com.anishp55.CaPowHr-Watch-AppUITests
+== build/DerivedData-verify/Build/Intermediates.noindex/CaPowHr.build/Debug-watchsimulator/CaPowHrComplicationsExtension.build/CaPowHrComplicationsExtension.appex-Simulated.xcent
+{
+  "application-identifier" => "5PR69DX6MH.com.anishp55.CaPowHr.watchkitapp.complications"
+  "com.apple.security.application-groups" => [
+    0 => "group.com.anishp55.CaPowHr"
+  ]
+}
+== build/DerivedData-verify/Build/Intermediates.noindex/CaPowHr.build/Debug-watchsimulator/CaPowHr Watch App.build/CaPowHr Watch App.app-Simulated.xcent
+{
+  "application-identifier" => "5PR69DX6MH.com.anishp55.CaPowHr.watchkitapp"
+  "com.apple.developer.healthkit" => true
+  "com.apple.developer.healthkit.access" => [
+  ]
+  "com.apple.security.application-groups" => [
+    0 => "group.com.anishp55.CaPowHr"
+  ]
+}
+== build/DerivedData-verify/Build/Intermediates.noindex/CaPowHr.build/Debug-watchsimulator/CaPowHr Watch AppUITests.build/CaPowHr Watch AppUITests.xctest-Simulated.xcent
+{
+  "application-identifier" => "5PR69DX6MH.com.anishp55.CaPowHr-Watch-AppUITests.xctrunner"
+  "keychain-access-groups" => [
+    0 => "5PR69DX6MH.com.anishp55.CaPowHr-Watch-AppUITests.xctrunner"
+  ]
+}
+
+Slice git status --porcelain after owner verify
+ M CaPowHr.xcodeproj/project.pbxproj
+Config/Identity.local.xcconfig is gitignored and remains on this Mac.
+
+=== Step 7: AC7 identity scan ===
+No matches (git grep exit 1).
