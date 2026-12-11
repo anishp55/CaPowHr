@@ -45,7 +45,7 @@ recovery, zone data saved in Fitness (FTP ≈ 91 W zones).
   | # | Branch | Contents | Depends on |
   |---|---|---|---|
   | 1 | `app-identity` | Identity from `Config/Identity.xcconfig`; upstream IDs as `main`'s defaults; merged into our `main` (PR #3); upstream PR lmmulcahy/CaPowHr#18 open. Merge `main` into `dev` after upstream decides. (verified: builds and tests with upstream's team and with the Mac's `Identity.local.xcconfig`; log `docs/diag/slice-app-identity-verify.log`) | — |
-  | 2 | `calorie-fix` | Power calories, Energy read access, tests, spec (diff of `1eb7cc5^2` minus fork setup) | — |
+  | 2 | `calorie-fix` | Power calories, Energy read access, tests, spec; PR #4 into our `main` open (45 unit tests, log `docs/diag/slice-calorie-fix-verify.log`) | — |
   | 3 | `verify-tooling` | `verify.sh` exact counts and iOS steps; simulator pair optional, no UDIDs | — |
   | 4 | `watch-zones` | Custom power zones, live zones, Cycling Power read (one PR with #5) | 2 |
   | 5 | `ios-companion` | iPhone app, mirroring, start from phone, stand-in, UI tests | 1, 3, 4 |
