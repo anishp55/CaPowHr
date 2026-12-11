@@ -289,6 +289,10 @@ App Group `group.com.anishp55.CaPowHr`.
   allows power ownership only when Calorie Source is Power **and** the
   workout is indoor cycling, and the power-energy path is skipped when
   `isDisplayOnlyMode`. Tests can be added with a later feature.
+- `VirtualBike.swift` (configs and drivers) is now compiled only in DEBUG
+  builds (ios-companion, commit 4364769), not just the drivers as the Design
+  says. `ScriptedRideConfig` has no unit test; the AC21 unattended runs
+  exercise it.
 
 ## Verification evidence
 Verbatim from `docs/diag/ios-companion-ship-verify.log` (Codex, owner's Mac).
