@@ -52,13 +52,12 @@ shared file that belong to that slice; the rest of the file stays out.
 - `CLAUDE.md`: the "Pick simulators by UDID…" line (`VERIFY_IOS_DEST`, never erase a simulator)
 - Not `scripts/sim-pair.env` (fork-only)
 
-### 4. `watch-zones` (needs 1)
+### 4. `watch-zones` (needs 1; sent with 5)
 - New: `Shared/PowerZonePlan.swift`, `Shared/PowerZoneContext.swift`, `Shared/BestTwentyMinutePower.swift`
 - Hunks: `HealthKitManager.swift` (Cycling Power read; `setCustomZoneConfiguration` before collection; `didUpdateWorkoutZone` and `ZoneReading`), `WorkoutManager.swift` (zone status at start, current HR/power zone), `AppSettings.swift` (`powerZoneContext` storage), watch `NSHealthShareUsageDescription` (cycling power), `docs/ARCHITECTURE.md` and `docs/decisions.md` (zone parts of the 2026-12-10 companion entry)
-- Open: today the FTP reaches the watch only from the iPhone (ios-companion AC13). Standing alone needs a watch-side FTP source
-- Tests: AC9–AC12 sit in `IOSCompanionTests.swift` (locked) next to companion ACs. Splitting needs the owner to unlock and move them; otherwise send 4 and 5 together (`STATE.md` allows it)
+- Goes upstream **together with slice 5** (owner, 2026-12-10). The behaviour is already proven on `dev`; the reason is that the watch gets its FTP only from the iPhone (ios-companion AC13), so without slice 5 the zones would almost always read "FTP pending". One PR also keeps `IOSCompanionTests.swift` whole.
 
-### 5. `ios-companion` (needs 2, 3, 4)
+### 5. `ios-companion` (needs 2, 3; one PR with 4)
 - iPhone app: `CaPowHr/` (all files, incl. `Info.plist`, `CaPowHr.entitlements`), `CaPowHr iOS UITests/`, `CaPowHr.xcodeproj/xcshareddata/xcschemes/CaPowHr.xcscheme`
 - Shared: `LiveRideSnapshot.swift`, `CompanionRideState.swift`, `CompanionFormatter.swift`, `RideHistory.swift`, `ZonePalette.swift`, `SimulatorCompanionTransport.swift`
 - Watch, new: `AppDelegate.swift`, `CompanionSender.swift`, `WorkoutStartRequest.swift`, `ZoneContextReceiver.swift`

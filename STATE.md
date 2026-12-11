@@ -47,9 +47,9 @@ recovery, zone data saved in Fitness (FTP ≈ 91 W zones).
   | 1 | `calorie-fix` | Power calories, Energy read access, tests, spec (diff of `1eb7cc5^2` minus fork setup) | — |
   | 2 | `app-identity` | Identity from `Config/Identity.xcconfig`; upstream IDs as `main`'s defaults | — |
   | 3 | `verify-tooling` | `verify.sh` exact counts and iOS steps; simulator pair optional, no UDIDs | — |
-  | 4 | `watch-zones` | Custom power zones, live zones, Cycling Power read (works without the iPhone app) | 1 |
+  | 4 | `watch-zones` | Custom power zones, live zones, Cycling Power read (one PR with #5) | 1 |
   | 5 | `ios-companion` | iPhone app, mirroring, start from phone, stand-in, UI tests | 2, 3, 4 |
-  Ask the maintainer before #5 (reverses their 2026-09-03 watch-only decision). If #4/#5 can't be split cleanly in the shared files, send them as one. After each upstream merge: Sync fork, merge `main` into `dev`.
+  Ask the maintainer before #5 (reverses their 2026-09-03 watch-only decision). #4 and #5 go as one PR (`watch-zones` + `ios-companion`): the watch's FTP comes only from the iPhone, so zones alone would read "FTP pending". After each upstream merge: Sync fork, merge `main` into `dev`.
 - [ ] `feature/phone-controls` from `dev` (draft ACs: `docs/specs/phone-controls-draft.md`), plus the power-zone colour lag and the mirroring-disconnect known issue.
 
 ### 📋 Backlog / Later
