@@ -38,6 +38,8 @@ has no gaps. Earlier: phone-started ride mirrored with HR (2026-12-09),
 ### 🚀 Next Steps
 - [ ] Owner: review and merge PR #1 (tick Dogfood); then delete `feature/calorie-fix` and `checkpoint/ios-companion-working-e862eee`.
 - [x] `/ship ios-companion`: one PR to `main` covering calorie-fix and the companion (Codex runs `VERIFY_UI=1`); then delete `feature/calorie-fix` and `checkpoint/ios-companion-working-e862eee`.
+- [ ] Follow-on PR `app-identity`: team, bundle-ID prefix and App Group from `Config/Identity.xcconfig` (tracked defaults = owner's app) with an optional gitignored `Identity.local.xcconfig`; App Group read from Info.plist instead of hard-coded. Own spec (risk paths).
+- [ ] Then a PR to the original repo (lmmulcahy/CaPowHr), with upstream's identity in its defaults and the fork-only workflow files left out.
 - [ ] New session: `feature/phone-controls` from `feature/ios-companion` (draft ACs in the claude.ai project: `claude/phone-controls-ACs-draft.md`): Pause/Resume/End from the phone, Save/Discard on both, pairing during a phone-started ride, the re-pairing Start-button bug, and the "phone connects to the bike like FITIV" question.
 - [ ] Review and edit `docs/PRD.md` (DRAFT; Strava and 3.0 scope questions), then merge the workflow PR.
 - [ ] Trial the workflow on a small feature: default the distance unit from the device locale.
