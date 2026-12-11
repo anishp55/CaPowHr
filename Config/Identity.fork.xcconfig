@@ -1,0 +1,4 @@
+// anishp55/CaPowHr fork identity. Fork-only: stays on `dev`, never on `main`
+// or upstream (docs/FORK.md). Overrides Config/Identity.xcconfig.
+DEVELOPMENT_TEAM = 5PR69DX6MH
+CAPOWHR_BUNDLE_PREFIX = com.anishp55

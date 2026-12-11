@@ -6,8 +6,6 @@
 //  (docs/specs/app-identity.md). Config/Identity.xcconfig sets
 //  CAPOWHR_APP_GROUP; Info.plist carries it under `appGroupInfoKey`.
 //
-//  RED-PHASE STUB: `appGroup(in:)` always returns nil.
-//
 
 import Foundation
 
@@ -18,6 +16,8 @@ enum AppIdentity {
     /// The App Group in an Info dictionary; nil if missing, empty, not a
     /// string, or an unexpanded build setting.
     static func appGroup(in info: [String: Any]?) -> String? {
-        nil
+        guard let value = info?[appGroupInfoKey] as? String,
+              !value.isEmpty, !value.contains("$(") else { return nil }
+        return value
     }
 }

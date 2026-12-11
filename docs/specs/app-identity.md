@@ -1,6 +1,6 @@
 # App identity from one config file
 
-**Status:** draft <!-- draft | approved | in progress | shipped -->
+**Status:** in progress <!-- draft | approved | in progress | shipped --> (approved by the owner 2026-12-11, with the test lock)
 **Spec file:** `docs/specs/app-identity.md`  ·  **Tests:** `CaPowHr Watch AppTests/AppIdentityTests.swift`
 **Branch:** `feature/app-identity` (from `dev`) → PR into `dev`. Upstream slice 2 is cut from `main` later (`docs/FORK.md`).
 
@@ -127,12 +127,13 @@ processed entitlements; logged in `docs/diag/app-identity-green.log`)
   Hard-coding the App Group with `#if` (still an identity in Swift).
 
 ## Plan
-- [ ] 1. Failing tests for AC1–AC4 in `CaPowHr Watch AppTests/AppIdentityTests.swift` and an `AppIdentity` stub; Codex red run (`docs/diag/app-identity-red.log`); Claude validates; owner locks
-- [ ] 2. Claude: `AppIdentity`, `AppSettings`, complication read, both Info.plists, both entitlements, `Config/Identity.xcconfig`, `Config/Identity.fork.xcconfig`, `scripts/sim-companion.sh` (pushed unbuilt: the build only resolves once task 3 wires the project)
+- [x] 1. Failing tests for AC1–AC4 in `CaPowHr Watch AppTests/AppIdentityTests.swift` and an `AppIdentity` stub; Codex red run (`docs/diag/app-identity-red.log`); Claude validates; owner locks
+- [x] 2. Claude: `AppIdentity`, `AppSettings`, complication read, both Info.plists, both entitlements, `Config/Identity.xcconfig`, `Config/Identity.fork.xcconfig`, `scripts/sim-companion.sh` (pushed unbuilt: the build only resolves once task 3 wires the project)
 - [ ] 3. Codex: project wiring in Xcode; `VERIFY_UI=1 scripts/verify.sh` green; AC5–AC9 checks (`docs/diag/app-identity-green.log`)
 - [ ] 4. Device install over the current build (AC10)
 - [ ] 5. Docs: `docs/ARCHITECTURE.md` (identity), `docs/FORK.md` (identity now one file), `docs/decisions.md`, `CLAUDE.md` lesson (Signing tab), Deviations; then `/ship`
 
 ## Deviations
 <!-- Filled in during /build: what departed from this spec, where, and why. "none" if none. -->
-- Task 1 tests and stub are pushed red (cross-machine rule, `CLAUDE.fork.md`).
+- Task 1 tests and stub are pushed red (cross-machine rule, `CLAUDE.fork.md`). Red run `docs/diag/app-identity-red.log` (`236c606`): builds pass, 86 existing tests pass, AC1/AC3/AC4 fail and AC2 passes as predicted; locked `800c209`.
+- Task 2 is pushed unbuilt: until task 3 bases the project on `Config/Identity.xcconfig`, `$(CAPOWHR_APP_GROUP)` in the plists and entitlements is empty.

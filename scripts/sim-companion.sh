@@ -29,8 +29,6 @@ esac
 ROOT="$(git rev-parse --show-toplevel)"
 cd "$ROOT"
 PROJECT="CaPowHr.xcodeproj"
-PHONE_BUNDLE="com.anishp55.CaPowHr"
-WATCH_BUNDLE="com.anishp55.CaPowHr.watchkitapp"
 DERIVED="$ROOT/build/DerivedData-sim"
 OUT="$ROOT/docs/diag"
 SHOTS="$OUT/ios-companion"
@@ -92,6 +90,14 @@ if ! xcodebuild -project "$PROJECT" -scheme CaPowHr -configuration Debug \
 fi
 PHONE_APP="$DERIVED/Build/Products/Debug-iphonesimulator/CaPowHr.app"
 WATCH_APP="$DERIVED/Build/Products/Debug-watchsimulator/CaPowHr Watch App.app"
+# Bundle IDs come from the build (Config/Identity.xcconfig; app-identity spec).
+PHONE_BUNDLE="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$PHONE_APP/Info.plist")"
+WATCH_BUNDLE="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$WATCH_APP/Info.plist")"
+if [[ -z "$PHONE_BUNDLE" || -z "$WATCH_BUNDLE" ]]; then
+    say "could not read bundle IDs from the built apps"
+    exit 1
+fi
+say "bundle IDs: $PHONE_BUNDLE, $WATCH_BUNDLE"
 xcrun simctl install "$PHONE" "$PHONE_APP" >>"$LOG" 2>&1 || { say "phone install failed"; exit 1; }
 xcrun simctl install "$WATCH" "$WATCH_APP" >>"$LOG" 2>&1 || { say "watch install failed"; exit 1; }
 
