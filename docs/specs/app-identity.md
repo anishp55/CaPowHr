@@ -1,6 +1,6 @@
 # App identity from one config file
 
-**Status:** in progress <!-- draft | approved | in progress | shipped --> (approved by the owner 2026-12-11, with the test lock)
+**Status:** shipped <!-- draft | approved | in progress | shipped --> (approved by the owner 2026-12-11 with the test lock; PR into `dev`)
 **Spec file:** `docs/specs/app-identity.md`  ·  **Tests:** `CaPowHr Watch AppTests/AppIdentityTests.swift`
 **Branch:** `feature/app-identity` (from `dev`) → PR into `dev`. Upstream slice 2 is cut from `main` later (`docs/FORK.md`).
 
@@ -139,5 +139,5 @@ processed entitlements; logged in `docs/diag/app-identity-green.log`)
 - Task 2 is pushed unbuilt: until task 3 bases the project on `Config/Identity.xcconfig`, `$(CAPOWHR_APP_GROUP)` in the plists and entitlements is empty.
 - Task 3 green run `docs/diag/app-identity-green.log` (`4b43ddf`, tested tree = committed tree, fingerprint `d2757111`): 90 unit, 3 watch UI, 2 iOS UI tests pass; AC5–AC9 pass. Simulator builds put entitlements in `*-Simulated.xcent` (the plain `.xcent` is empty), which is where AC5's App Group shows.
 - AC10 install (`docs/diag/app-identity-device-install.log`, `f557f51`): both apps installed in place on iPhone 14 Pro and S12 (iOS/watchOS 27.2.1), no signing changes, clean tree. The signed watch app and complication both carry `group.com.anishp55.CaPowHr`, which proves the App Group provisions through the variable. The complication check (AC10 part 3) needs a connected machine to start a workout; it moves to the next real ride (PR Dogfood).
-- AC10 parts 1, 2 and 4 confirmed by the owner on the devices after the install (2026-12-11, in the Claude session): watch settings unchanged, Strava still connected, no new Health prompt on the watch or the iPhone. Not in the install log, which only Codex writes.
+- AC10's kept-state checks confirmed by the owner on the devices after the install (2026-12-11, in the Claude session): watch settings unchanged, Strava still connected, no new Health prompt on the watch or the iPhone. Not in the install log, which only Codex writes.
 - Docs (task 5) done before the device install (task 4) so Codex can log AC10 without a concurrent commit.

@@ -75,7 +75,19 @@ outputs), `app-identity-device-install.log`.
 - `.claude/test-lock`: adds `AppIdentityTests.swift` (owner's lock commit).
 
 ## Reviewer verdict
-pending
+**PASS WITH NOTES** (round 2, HEAD 8ffb601; round 1 FAILed on the PR claiming
+the install log showed settings/Strava/Health kept: reworded to the owner's
+on-device confirmation).
+
+Notes:
+- The verify block is for `a38ddc3` + the pbxproj later committed as
+  `4b43ddf`; the reviewer recomputed the fingerprint at HEAD
+  (`d2757111…`, match) and found every later commit docs only.
+- AC1–AC4 passing is inferred from the count (90 = 86 + 4); AC6/AC7 rest on
+  build settings only. Both disclosed above.
+- AC10's kept-state checks rest on the owner's confirmation, not a log.
+- No scope creep; pbxproj diff limited to the planned settings; test file
+  unchanged since the lock; no assertion weakened.
 
 ## Dogfood
 - [ ] On the next real ride, ride a different workout type than last time and check the complication button follows it (AC10 part 3).
