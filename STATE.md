@@ -42,7 +42,7 @@ recovery, zone data saved in Fitness (FTP ≈ 91 W zones).
 - [ ] `app-identity` spec and build (branch off `dev`): team, bundle-ID prefix and App Group from `Config/Identity.xcconfig` with an optional gitignored `Identity.local.xcconfig`; App Group read from Info.plist. `dev` defaults to the owner's app, `main` to upstream's.
 - [ ] Small app-only PRs into `main`, each verified by Codex and reviewed: calorie-fix, app-identity, verify/simulator tooling, companion. Then offer them upstream, calorie-fix first; ask the maintainer about an iPhone companion before that PR (it reverses their 2026-09-03 decision).
 - [ ] TestFlight build for the Apple Watch Ultra (no Developer Mode): paid program confirmed; needs an App Store Connect record for `com.anishp55.CaPowHr`, then Codex archives and uploads. After app-identity.
-- [ ] `feature/phone-controls` from `dev` (draft ACs in the claude.ai project: `claude/phone-controls-ACs-draft.md`), plus the power-zone colour lag and the mirroring-disconnect known issue.
+- [ ] `feature/phone-controls` from `dev` (draft ACs: `docs/specs/phone-controls-draft.md`), plus the power-zone colour lag and the mirroring-disconnect known issue.
 
 ### 📋 Backlog / Later
 - [ ] Whole-ride BLE logging behind a user-facing debug toggle.
