@@ -1,0 +1,20 @@
+HEAD tested: df56938a7a85177967ab7018b4b59e75ba4e2930
+Baseline fingerprint: 36c21949a6144db2734807757a1ec9b2a8b2451b
+
+=== VERIFY SUMMARY ===
+finished: 2026-12-10 23:08:32 EST
+commit: df56938 (dev)
+fingerprint: 36c21949a6144db2734807757a1ec9b2a8b2451b
+build+typecheck: PASS (8s)
+ios build: PASS (5s)
+lint: SKIP (no linter configured)
+unit tests: PASS (55s) — 86 passed, 0 failed
+ui tests: PASS (185s) — 3 passed, 0 failed
+ios ui tests: PASS (151s) — 2 passed, 0 failed
+RESULT: PASS
+
+=== git status after the run ===
+On branch dev
+Your branch is up to date with 'origin/dev'.
+
+nothing to commit, working tree clean
