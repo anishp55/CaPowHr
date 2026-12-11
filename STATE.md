@@ -37,14 +37,23 @@ recovery, zone data saved in Fitness (FTP ≈ 91 W zones).
 - [x] Released 2.2.1; tagged `v2.2.1` and the `v2.2` baseline.
 
 ### 🚀 Next Steps
-- [ ] Owner: make `dev` the default branch on GitHub; delete `feature/ios-companion` (identical to `dev`), `feature/calorie-fix` and `checkpoint/ios-companion-working-e862eee` (both contained in `dev`). Tell Codex to `git fetch && git switch dev`.
+- [x] Baseline verify on `dev` (`docs/diag/dev-baseline-verify.log`, `df56938`): same fingerprint, 86 unit, 3 watch UI, 2 iOS UI tests, clean tree.
+- [ ] Owner: make `dev` the default branch on GitHub (if not done); delete `feature/ios-companion` (identical to `dev`), `feature/calorie-fix` and `checkpoint/ios-companion-working-e862eee` (both contained in `dev`). Tell Codex to `git fetch && git switch dev`.
 - [ ] Separate the fork layer on `dev`: move the cross-machine rules out of `CLAUDE.md` into their own file (imported with one line); write `docs/FORK.md` listing every fork-only path.
 - [ ] `app-identity` spec and build (branch off `dev`): team, bundle-ID prefix and App Group from `Config/Identity.xcconfig` with an optional gitignored `Identity.local.xcconfig`; App Group read from Info.plist. `dev` defaults to the owner's app, `main` to upstream's.
-- [ ] Small app-only PRs into `main`, each verified by Codex and reviewed: calorie-fix, app-identity, verify/simulator tooling, companion. Then offer them upstream, calorie-fix first; ask the maintainer about an iPhone companion before that PR (it reverses their 2026-09-03 decision).
-- [ ] TestFlight build for the Apple Watch Ultra (no Developer Mode): paid program confirmed; needs an App Store Connect record for `com.anishp55.CaPowHr`, then Codex archives and uploads. After app-identity.
+- [ ] Small app-only PRs into `main`; each branch is cut from `main`, verified by Codex (log pushed to `dev`), reviewed, merged into the fork's `main`, then offered upstream (lmmulcahy/CaPowHr) from the same branch, in this order:
+  | # | Branch | Contents | Depends on |
+  |---|---|---|---|
+  | 1 | `calorie-fix` | Power calories, Energy read access, tests, spec (diff of `1eb7cc5^2` minus fork setup) | — |
+  | 2 | `app-identity` | Identity from `Config/Identity.xcconfig`; upstream IDs as `main`'s defaults | — |
+  | 3 | `verify-tooling` | `verify.sh` exact counts and iOS steps; simulator pair optional, no UDIDs | — |
+  | 4 | `watch-zones` | Custom power zones, live zones, Cycling Power read (works without the iPhone app) | 1 |
+  | 5 | `ios-companion` | iPhone app, mirroring, start from phone, stand-in, UI tests | 2, 3, 4 |
+  Ask the maintainer before #5 (reverses their 2026-09-03 watch-only decision). If #4/#5 can't be split cleanly in the shared files, send them as one. After each upstream merge: Sync fork, merge `main` into `dev`.
 - [ ] `feature/phone-controls` from `dev` (draft ACs: `docs/specs/phone-controls-draft.md`), plus the power-zone colour lag and the mirroring-disconnect known issue.
 
 ### 📋 Backlog / Later
+- [ ] Next version of the app (new repo, built from this one's lessons): TestFlight distribution from day one (paid program confirmed). A `docs/LESSONS.md` here can seed it.
 - [ ] Whole-ride BLE logging behind a user-facing debug toggle.
 - [ ] `didFailToConnect` fallback retry handling.
 - [ ] FTMS resistance/incline control, now that the Control Point handshake exists.
