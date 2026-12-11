@@ -1,22 +1,28 @@
 # CaPowHr — Architecture (current state)
 
-Describes the code on `main` as of 2026-10-11 (`df2d468`). Keep it true: update
+Describes the code on `main` as of 2026-10-11 (`df2d468`), plus the iPhone
+companion and calorie-fix from `feature/ios-companion` (2026-12-10). Keep it true: update
 it in the same PR as any structural change. `/drift` audits it.
 
 ## Targets
 | Target | Platform | Role |
 |---|---|---|
-| `CaPowHr Watch App` | watchOS 11.5+ | The app. Bundle `com.MulcahyHeavyIndustries.CaPowHr.watchkitapp`, version 3.0 |
+| `CaPowHr Watch App` | watchOS 11.5+ | The app: recorder and BLE hub. Bundle `com.anishp55.CaPowHr.watchkitapp` in this fork (upstream `com.MulcahyHeavyIndustries.CaPowHr.watchkitapp`), version 3.0. Runs without the phone (`WKRunsIndependentlyOfCompanionApp`) |
 | `CaPowHrComplicationsExtension` | watchOS | WidgetKit complication: "Start <last type>" deep link |
-| `CaPowHr` | iOS | Empty App Store container for the watch-only app (no code) |
+| `CaPowHr` | iOS 18.0+ | iPhone companion (`com.anishp55.CaPowHr`): live ride via workout mirroring, start a ride on the watch, Health reads for power zones. Embeds the watch app |
 | `CaPowHr Watch AppTests` | watchOS | Swift Testing unit tests (parsers, estimators, energy, FIT) |
 | `CaPowHr Watch AppUITests` | watchOS | Xcode-template launch tests only |
+| `CaPowHr iOS UITests` | iOS | Companion UI tests on the demo feed (stale, paused, ended, graphs) |
 
-Scheme `CaPowHr Watch App` builds/tests everything. Swift 5 mode, no third-party dependencies.
+Scheme `CaPowHr Watch App` builds/tests the watch side; scheme `CaPowHr` builds the iPhone app and runs its UI tests. Unit tests for `Shared/` run in the watch test target. Swift 5 mode, no third-party dependencies.
 
 ## Directory conventions
 - `CaPowHr Watch App/`: all app code, flat (no subfolders). Views are `*View.swift`.
-- `Shared/`: `KeychainStore`, `StravaConfig` (shared when an iOS companion existed).
+- `CaPowHr/`: iPhone-only code (`CompanionSession`, `ZoneContextPublisher`, `PhoneViews`, `CompanionDemoFeed`).
+- `Shared/`: code compiled into both apps: the companion message and state types
+  (`LiveRideSnapshot`, `CompanionRideState`, `RideHistory`, `CompanionFormatter`,
+  `ZonePalette`), zone maths (`PowerZonePlan`, `BestTwentyMinutePower`,
+  `PowerZoneContext`), the DEBUG simulator transport, plus `KeychainStore`, `StravaConfig`.
 - `CaPowHrComplications/`: the widget extension.
 - `Config/`: `Secrets.xcconfig` (tracked, blank) includes gitignored `Secrets.local.xcconfig` (real Strava keys).
 - `docs/`: PRD, this file, decisions, `specs/<feature>.md`, `drift/`.
@@ -41,8 +47,10 @@ HealthKit ◄──samples── HealthKitManager ◄──── WorkoutManager
                                                     ▼
                                 StravaUploader → StravaClient → Strava API
 ```
-- `CaPowHr_Watch_AppApp` owns one `WorkoutManager` (environment object) and
-  handles the `capowhr://start?type=` deep link from the complication.
+- The watch `AppDelegate` (`@WKApplicationDelegateAdaptor`) owns the one
+  `WorkoutManager` (environment object), so a start request from the phone
+  (`handle(_ workoutConfiguration:)`) reaches it even with no view on screen.
+  The app handles the `capowhr://start?type=` deep link from the complication.
 - `ContentView` is a state machine over `WorkoutManager` flags:
   summary → awaiting save → active workout (Bike/Treadmill/Rower view by type) → `StartView`.
 - `WorkoutManager` (~950 lines) is the coordinator: workout lifecycle, scan/connect,
@@ -67,10 +75,26 @@ HealthKit ◄──samples── HealthKitManager ◄──── WorkoutManager
   `-autoRideSeconds/-autoPauseAtSeconds/-autoPauseSeconds` runs a scripted
   ride (start, pause, stop, save). Energy logs: subsystem `capowhr`, category
   `energy`.
+- iPhone companion (spec `ios-companion`):
+  ```
+  iPhone ZoneContextPublisher ─Health reads─► FTP ─WCSession applicationContext─► watch ZoneContextReceiver
+                                                                                  └► AppSettings.powerZoneContext
+  watch WorkoutManager ─1 Hz LiveRideSnapshot─► HKWorkoutSession.sendToRemoteWorkoutSession
+        (mirroring starts once the session is .running)        │
+                                                               ▼
+  iPhone CompanionSession (workoutSessionMirroringStartHandler) ─► CompanionRideState ─► RideView
+  iPhone StartView ─HKHealthStore.startWatchApp(with:)─► watch AppDelegate.handle(_ workoutConfiguration:)
+  ```
+  The watch applies custom power zones before `beginCollection` and sends HR and
+  power zones (from `workoutBuilder(_:didUpdateWorkoutZone:)`) in the snapshot.
+  The phone marks the ride stale after 3 s without a snapshot. Simulators can't
+  mirror, so DEBUG simulator builds send the same snapshots over
+  WatchConnectivity instead (`SimulatorCompanionTransport`, AC33).
 - Pure, unit-tested logic: `CyclingSensorParser`, `TreadmillSensorParser`,
   `RowerSensorParser`, `BLEDataReader`, `DistanceEstimator`,
   `CSCDistanceEstimator`, `EnergyOwnership`, `PowerEnergyAccumulator`,
-  `VirtualBikeConfig`, `ScriptedRideConfig`, `FITExporter`, `DistanceFormatter`.
+  `VirtualBikeConfig`, `ScriptedRideConfig`, `FITExporter`, `DistanceFormatter`,
+  and the `Shared/` companion and zone types listed above.
 
 ## Data model & persistence
 | Store | Key / item | Owner | Format |
@@ -83,9 +107,13 @@ HealthKit ◄──samples── HealthKitManager ◄──── WorkoutManager
 | | `fitExportEnabled`, `stravaSyncEnabled` | `@AppStorage` | Bool |
 | | `bikeMetricsLayout`, `treadmillMetricsLayout`, `rowerMetricsLayout` | `WorkoutMetricsLayout` | `[String]` of 4 metric raw values |
 | | `trustedBLEDevices` | `TrustedDeviceStore` | JSON `[TrustedDevice]` (id, name, deviceType, lastConnectedAt) |
+| | `powerZoneContext` | `AppSettings.powerZoneContext` | JSON `PowerZoneContext` v1 (preferred-zones flag, FTP) from the phone |
 | App Group `group.com.anishp55.CaPowHr` (this fork; upstream `group.com.MulcahyHeavyIndustries.CaPowHr`) | `lastWorkoutType` | mirrored for the complication | same raw values |
 | Keychain service `com.capowhr.strava` | `strava_access_token`, `strava_refresh_token`, `strava_expires_at`, `strava_athlete_id` | `StravaAuthManager` via `KeychainStore` | strings |
-| HealthKit (read) | heartRate, activeEnergyBurned, basalEnergyBurned | `HealthKitManager` | — |
+| HealthKit (read, watch) | heartRate, activeEnergyBurned, basalEnergyBurned, cyclingPower | `HealthKitManager` | — |
+| HealthKit (iPhone) | read: workouts, cyclingPower, cyclingFunctionalThresholdPower (FTP, or 95% of best 20 min over 90 days); share: workouts | `CompanionSession`, `ZoneContextPublisher` | — |
+| WatchConnectivity | application context key `powerZoneContext` | iPhone → watch | JSON `PowerZoneContext` |
+| Workout mirroring | `LiveRideSnapshot` v1 | watch → iPhone, 1 Hz | JSON |
 | HealthKit (write) | workout; heartRate, cyclingPower, cyclingCadence, activeEnergyBurned, distanceCycling, distanceWalkingRunning, runningSpeed, walkingSpeed | `HealthKitManager` | HK samples |
 | Files | `Documents/BLELogs/ble-session-<ts>.jsonl` | `BluetoothLogManager` | JSON Lines `BLELogRecord` |
 | Files | `tmp/CaPowHr-<epoch>.fit` | `FITExporter` | minimal FIT activity |

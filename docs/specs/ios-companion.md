@@ -317,18 +317,18 @@ anything.
 - [x] 3. `LiveRideSnapshot` + `CompanionFormatter` (AC1–AC3, AC8).
 - [x] 4. `CompanionRideState` (AC4–AC7).
 - [x] 5. `PowerZonePlan`, `BestTwentyMinutePower`, `PowerZoneContext` + `AppSettings.powerZoneContext` (AC9–AC12).
-- [ ] 6. Watch: start from configuration (AC19 done; AC20 written, awaiting Codex).
-- [ ] 7. Watch: receive and store the zone context, custom zones, zone updates, Cycling Power read (AC13–AC16).
-- [ ] 8. Watch: mirroring and 1 Hz send (AC17, AC18).
-- [ ] 9. iOS: Health permissions, FTP and context publishing (AC13, AC16). Written; awaiting Codex.
-- [ ] 10. iOS: mirroring handler, start screen, ride screen, idle timer, demo feed (AC21–AC25). Written; awaiting Codex.
-- [ ] 11. DEBUG hooks `-autoStartWatch`, `-zoneContextFTP` (AC29, AC30); `scripts/sim-companion.sh` (AC32). Written; awaiting Codex.
-- [ ] 12. Codex (Xcode): add the `CaPowHr iOS UITests` target; Claude writes the tests (AC31).
-- [ ] 13. Codex: run `sim-companion.sh` (`demo`, `ride`, `phone-start`) and `VERIFY_UI=1 scripts/verify.sh`; push logs and screenshots. Claude checks them (AC26, AC31).
+- [x] 6. Watch: start from configuration (AC19, AC20).
+- [x] 7. Watch: receive and store the zone context, custom zones, zone updates, Cycling Power read (AC13–AC16).
+- [x] 8. Watch: mirroring and 1 Hz send (AC17, AC18).
+- [x] 9. iOS: Health permissions, FTP and context publishing (AC13, AC16).
+- [x] 10. iOS: mirroring handler, start screen, ride screen, idle timer, demo feed (AC21–AC25).
+- [x] 11. DEBUG hooks `-autoStartWatch`, `-zoneContextFTP` (AC29, AC30); `scripts/sim-companion.sh` (AC32).
+- [x] 12. Codex (Xcode): add the `CaPowHr iOS UITests` target; Claude writes the tests (AC31).
+- [x] 13. Codex: run `sim-companion.sh` (`demo`, `ride`, `phone-start`) and `VERIFY_UI=1 scripts/verify.sh`; push logs and screenshots. Claude checks them (AC26, AC31).
 - [x] 13b. Simulator stand-in for mirroring (AC33): verified on the primary pair.
-- [ ] 13c. Zone colours and graphs (AC34–AC36): red run validated (`7b423aa`), tests locked (`219b061`), implemented; awaiting Codex.
-- [ ] 14. Owner: device rides (AC27, AC28).
-- [ ] 15. Docs: a `decisions.md` entry reversing 2026-09-03 (watch-only) for
+- [x] 13c. Zone colours and graphs (AC34–AC36): red run validated (`7b423aa`), tests locked (`219b061`), implemented and green.
+- [x] 14. Owner: device rides (AC27, AC28), 2026-12-10.
+- [x] 15. Docs: a `decisions.md` entry reversing 2026-09-03 (watch-only) for
       this fork (and WatchConnectivity coming back); update the `CLAUDE.md` boundary ("no code in the iOS
       target") and the `ARCHITECTURE.md` targets, data flow and persistence
       tables.
@@ -473,3 +473,24 @@ anything.
   HR Zone 2 in green where Apple Fitness showed cyan. The owner deferred
   the watch-started HR check and the Zone 2 threshold investigation.
   See [hardware test notes](../diag/ios-companion-hr-bisect.md).
+- AC27/AC28 device rides (owner, 2026-12-10, iPhone 14 Pro + Series 12 +
+  Bike+/Grupetto, branch `feature/ios-companion` with calorie-fix merged):
+  - AC28: a ride started on the watch with the phone unreachable (3:05,
+    7:48–7:51 pm) recorded and saved: HR avg 102 (90–108), power ~73–75 W,
+    12.5 kcal (power formula ≈ 12), 1.10 km. It synced to the phone once
+    the phone reconnected.
+  - Watch-started mirroring (the case deferred on 2026-12-09): with the phone
+    app closed, a ride started on the watch was already live on the phone when
+    the owner opened the app, so iOS launched the companion in the background
+    through `workoutSessionMirroringStartHandler`.
+  - Mid-ride disconnect: turning the phone's Bluetooth off in **Control
+    Center** did not cut the link (it carried on over Wi‑Fi, and Control
+    Center keeps Apple Watch connected). Turning both off in the Settings app
+    did: the phone showed the stale banner, and went back to live when they
+    were turned back on. The saved workout (4:29, 7:57–8:01 pm) has HR and
+    power for every minute, including the disconnected stretch: HR avg 100
+    (83–110), power ~69–72 W, 18.3 kcal (power formula ≈ 18.7), 1.64 km.
+  - Not checked: whether the saved workout carries zone data in Health
+    (AC27's watchOS 27 clause). The Health query available to Claude doesn't
+    return workout zones; check it in Fitness when convenient.
+
