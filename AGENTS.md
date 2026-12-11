@@ -15,6 +15,11 @@ Claude. Follow it: commands, architecture boundaries, change rules, risk paths,
 testing rules and lessons. The points below restate the ones that matter most
 for Codex, plus Codex-specific rules.
 
+On `dev`, `CLAUDE.md` pulls in `CLAUDE.fork.md` with an `@CLAUDE.fork.md`
+line. That is a Claude Code import, so read `CLAUDE.fork.md` yourself: it
+holds this fork's branch, simulator and cross-machine rules. `docs/FORK.md`
+lists the fork-only paths that never go to `main`.
+
 ## Every session
 1. `git pull` on the branch you were asked to work on.
 2. If the branch has a `HANDOFF.md`, follow it exactly. It names the task, the

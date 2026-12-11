@@ -4,13 +4,15 @@ Standalone Apple Watch app (watchOS 11.5+) that records indoor workouts from BLE
 gym equipment (FTMS bikes/treadmills/rowers, power, CSC) into Apple Health.
 Product: `docs/PRD.md`. How the loop works: `docs/WORKFLOW.md`.
 
+This fork's own rules (`dev` only, never upstream): @CLAUDE.fork.md
+
 ## Commands
 - **Verify (the gate):** `scripts/verify.sh` (build + typecheck + lint + unit tests, ~80s).
   `VERIFY_UI=1 scripts/verify.sh` adds UI tests. Evidence → `.claude/last-verify.log`.
 - Build: `xcodebuild build-for-testing -project CaPowHr.xcodeproj -scheme "CaPowHr Watch App" -destination id=<watch sim udid>`
 - Unit tests: `... test-without-building -only-testing:"CaPowHr Watch AppTests"`
 - Typecheck = the build. Lint: none configured (SwiftLint not installed).
-- Pick simulators by **UDID**, not name; two watchOS 27.0 runtimes make names ambiguous. **All testing uses the primary pair** in `scripts/sim-pair.env` (Apple Watch Series 12 46mm + iPhone 13); `verify.sh` and `sim-companion.sh` default to it. Override: `VERIFY_DEST=id=<udid>` / `VERIFY_IOS_DEST`, or `SIM_WATCH` / `SIM_PHONE`. Never erase a simulator.
+- Pick simulators by **UDID**, not name; two watchOS 27.0 runtimes make names ambiguous. Override: `VERIFY_DEST=id=<udid>` / `VERIFY_IOS_DEST`. Never erase a simulator.
 - New clone/worktree: `scripts/setup.sh` (installs `.githooks/`).
 
 ## Architecture boundaries (details: `docs/ARCHITECTURE.md`)
@@ -42,28 +44,6 @@ Product: `docs/PRD.md`. How the loop works: `docs/WORKFLOW.md`.
 - New feature tests go in `CaPowHr Watch AppTests/<Feature>Tests.swift` (Swift Testing). Name tests after ACs.
 - **Never weaken, delete, or skip an existing assertion** to make a test pass. If a test seems wrong, stop and say so.
 - Files in `.claude/test-lock` are uneditable (hook-enforced). Only the human runs `scripts/lock-tests.sh` / `scripts/unlock-tests.sh`.
-
-## Cross-machine workflow (this fork)
-- **Claude runs only as a cloud session in the owner's browser.** It has no
-  Xcode, simulator or device, so it cannot build, run tests or check its own
-  code. The owner can't run Claude Code locally (no desktop app, no CLI).
-- **Codex on the owner's Mac is the only builder.** It runs `scripts/verify.sh`,
-  simulator runs and device installs, following the branch's `HANDOFF.md`
-  (rules in `AGENTS.md`). Results come back only through files Codex pushes.
-- Every `HANDOFF.md` names the `docs/diag/` file Codex must push results to,
-  and tells Codex to report every file it changed, with its diff, even when a
-  commit was blocked (the pre-commit hook blocks commits while tests are red).
-- Red-phase tests and stubs are pushed red (they can't stay uncommitted
-  across machines). Note it in the spec's Deviations.
-- **Test locking:** never ask the owner to lock tests until Claude has
-  validated Codex's red-run log from `docs/diag/`: build passed, every
-  pre-existing test passed, each new test failed or passed exactly as predicted
-  from the stubs, and nothing changed locally that isn't committed. If anything
-  is off, fix it first; don't hand the owner a problem to diagnose. When asking
-  for the lock, give (1) a one-line plain-English rule per test mapped to its
-  AC, (2) which tests pass on stubs and why that's expected, and (3) the exact
-  commands. The owner approves the rules, not the Swift.
-- Same standard for any other decision: validate the evidence first, then ask.
 
 ## Docs duty
 When a task finishes: update `docs/specs/<feature>.md` (tick plan boxes, record Deviations).

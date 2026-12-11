@@ -1,0 +1,70 @@
+# Fork layer (`dev` only)
+
+What on `dev` must never reach `main` or upstream (lmmulcahy/CaPowHr), and
+which paths make up each upstream slice. Branch model: `docs/decisions.md`,
+2026-12-10. Rules: `CLAUDE.fork.md`. Baseline: `main` = upstream `8c79e93`.
+
+Keep this file current: add a path here the moment it becomes fork-only, and
+move a slice's paths when the slice merges.
+
+## 1. Fork-only paths (never on `main`)
+
+| Path | What it is |
+|---|---|
+| `CLAUDE.fork.md` | Fork rules: branches, simulator pair, cross-machine workflow (imported by `CLAUDE.md`) |
+| `docs/FORK.md` | This file |
+| `AGENTS.md` | Codex rules |
+| `HANDOFF.md` | Codex task file; exists only while a handoff is open |
+| `docs/diag/` | Codex result logs and screenshots |
+| `scripts/sim-pair.env` | The owner's primary simulator pair (UDIDs) |
+| `STATE.md` (dev's content) | Fork snapshot. The file exists on `main` too, with upstream's content: never carry dev's version over |
+| `docs/specs/ios-companion-brief.md` | Owner's kickoff brief (team, bundle prefix) |
+| `docs/specs/ios-companion.pr.md` | Draft text of closed PR #1 |
+| `docs/specs/phone-controls-draft.md` | Draft ACs for fork work not yet planned as a slice |
+| `Config/Identity.fork.xcconfig` | *Planned by `app-identity`:* the owner's team and bundle prefix |
+
+### Fork-only lines inside shared files
+| File | Fork-only content |
+|---|---|
+| `CLAUDE.md` | The `@CLAUDE.fork.md` import line |
+| `docs/decisions.md` | 2026-12-10 "Fork branch model" entry |
+| Owner's identity, **until `app-identity` lands** | `DEVELOPMENT_TEAM = 5PR69DX6MH` and `com.anishp55.*` bundle IDs (12 target configs) in `CaPowHr.xcodeproj/project.pbxproj`; `group.com.anishp55.CaPowHr` in `CaPowHr Watch App/CaPowHr.entitlements`, `CaPowHrComplications/CaPowHrComplications.entitlements`, `CaPowHr Watch App/AppSettings.swift` (`appGroupIdentifier`), `CaPowHrComplications/CaPowHrComplicationsBundle.swift`; bundle IDs in `scripts/sim-companion.sh`; identity mentions in `docs/ARCHITECTURE.md` (targets table, App Group row). After `app-identity` all of this is `Config/Identity.fork.xcconfig` |
+| Specs (`calorie-fix.md`, `ios-companion.md`) | Deviations and plan notes that cite Codex, `HANDOFF.md`, `docs/diag/` or the simulator pair. Trim them when the spec goes upstream with its slice |
+
+## 2. Upstream slices → paths
+
+Order and dependencies: `STATE.md` Next Steps. "Hunks" = only the parts of a
+shared file that belong to that slice; the rest of the file stays out.
+
+### 1. `calorie-fix` (no dependencies)
+- New: `CaPowHr Watch App/PowerEnergyAccumulator.swift`, `CaPowHr Watch App/VirtualBike.swift` (DEBUG only), `CaPowHr Watch AppTests/CalorieFixTests.swift`, `docs/specs/calorie-fix.md`
+- Whole-file changes: `CaPowHr Watch App/EnergyOwnership.swift`, `CaPowHr Watch App/SettingsView.swift`
+- Hunks: `AppSettings.swift` (`CalorieSource.power`, `resolve`), `HealthKitManager.swift` (Active/Basal Energy read access; `addEnergyBurnedSample` completion), `WorkoutManager.swift` (power-energy ownership and booking; DEBUG virtual bike and scripted ride, minus the "phone-start" branch), `CaPowHrApp.swift` (DEBUG `runScriptedRideIfConfigured`), `.claude/test-lock` (`CalorieFixTests.swift`), `docs/decisions.md` (2026-12-08 entry), `docs/ARCHITECTURE.md` (calorie parts), `CLAUDE.md` (calorie lesson)
+- Also needed: the watch `NSHealthShareUsageDescription` in `project.pbxproj` should mention energy. On `dev` it changed with ios-companion (`f16bf2d`), together with cycling power
+- Source: `git diff 8c79e93 87c332b` minus the fork setup (`2256d68`, `3b2de70`, `6c491a6`), `HANDOFF.md`, `STATE.md` and `docs/diag/`; plus `4364769` (VirtualBike DEBUG-only)
+
+### 2. `app-identity` (no dependencies)
+- Paths per `docs/specs/app-identity.md` (Design → Affected files), with upstream's identity as the defaults in `Config/Identity.xcconfig` and **without** `Config/Identity.fork.xcconfig`
+- `main` has no iOS UI test target and no companion keys: the slice covers only `main`'s five targets
+
+### 3. `verify-tooling` (no dependencies)
+- `scripts/verify.sh`: exact counts from the `.xcresult`, iOS build and iOS UI-test steps; `source sim-pair.env` only if the file exists; iOS UI-test step skips when its target is absent
+- `CLAUDE.md`: the "Pick simulators by UDID…" line (`VERIFY_IOS_DEST`, never erase a simulator)
+- Not `scripts/sim-pair.env` (fork-only)
+
+### 4. `watch-zones` (needs 1)
+- New: `Shared/PowerZonePlan.swift`, `Shared/PowerZoneContext.swift`, `Shared/BestTwentyMinutePower.swift`
+- Hunks: `HealthKitManager.swift` (Cycling Power read; `setCustomZoneConfiguration` before collection; `didUpdateWorkoutZone` and `ZoneReading`), `WorkoutManager.swift` (zone status at start, current HR/power zone), `AppSettings.swift` (`powerZoneContext` storage), watch `NSHealthShareUsageDescription` (cycling power), `docs/ARCHITECTURE.md` and `docs/decisions.md` (zone parts of the 2026-12-10 companion entry)
+- Open: today the FTP reaches the watch only from the iPhone (ios-companion AC13). Standing alone needs a watch-side FTP source
+- Tests: AC9–AC12 sit in `IOSCompanionTests.swift` (locked) next to companion ACs. Splitting needs the owner to unlock and move them; otherwise send 4 and 5 together (`STATE.md` allows it)
+
+### 5. `ios-companion` (needs 2, 3, 4)
+- iPhone app: `CaPowHr/` (all files, incl. `Info.plist`, `CaPowHr.entitlements`), `CaPowHr iOS UITests/`, `CaPowHr.xcodeproj/xcshareddata/xcschemes/CaPowHr.xcscheme`
+- Shared: `LiveRideSnapshot.swift`, `CompanionRideState.swift`, `CompanionFormatter.swift`, `RideHistory.swift`, `ZonePalette.swift`, `SimulatorCompanionTransport.swift`
+- Watch, new: `AppDelegate.swift`, `CompanionSender.swift`, `WorkoutStartRequest.swift`, `ZoneContextReceiver.swift`
+- Watch, hunks: `CaPowHrApp.swift` (app delegate), `HealthKitManager.swift` (mirroring: `startMirroring`, `sendToCompanion`, remote-device disconnect), `WorkoutManager.swift` (snapshots, AC33 stand-in, phone-start branch of the scripted ride)
+- Project: iOS target settings, iOS UI test target, `WKCompanionAppBundleIdentifier`, `WKRunsIndependentlyOfCompanionApp`, `WKWatchOnly = NO` in `project.pbxproj`
+- Tests: `IOSCompanionTests.swift`, `IOSCompanionChartTests.swift`; `.claude/test-lock` lines for them and `CaPowHr iOS UITests/*.swift`
+- Tooling: `scripts/sim-companion.sh` (needs the simulator pair made optional and its output folder moved out of `docs/diag/` first)
+- Docs: `docs/specs/ios-companion.md`, `docs/decisions.md` (2026-12-10 companion entry, reworded: upstream's 2026-09-03 watch-only decision is theirs to reverse), `docs/ARCHITECTURE.md` (companion parts), `CLAUDE.md` (WatchConnectivity, the iOS-target line, the mirroring lesson)
+- Ask the maintainer before sending (reverses their 2026-09-03 decision)
