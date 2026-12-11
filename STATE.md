@@ -40,7 +40,7 @@ recovery, zone data saved in Fitness (FTP ≈ 91 W zones).
 - [x] Baseline verify on `dev` (`docs/diag/dev-baseline-verify.log`, `df56938`): same fingerprint, 86 unit, 3 watch UI, 2 iOS UI tests, clean tree.
 - [x] Owner: `dev` is the default branch on GitHub; `feature/ios-companion`, `feature/calorie-fix` and `checkpoint/ios-companion-working-e862eee` deleted (2026-12-10).
 - [x] Fork layer separated on `dev`: fork rules (branches, simulator pair, cross-machine) in `CLAUDE.fork.md`, imported by one `CLAUDE.md` line; `docs/FORK.md` lists every fork-only path and maps slices 1–5 to their paths.
-- [ ] `app-identity` spec and build (branch off `dev`): team, bundle-ID prefix and App Group from `Config/Identity.xcconfig` with an optional gitignored `Identity.local.xcconfig`; App Group read from Info.plist. `dev` defaults to the owner's app, `main` to upstream's.
+- [ ] `app-identity` on `feature/app-identity` (`docs/specs/app-identity.md`, **draft, awaiting owner approval**): shared `Config/Identity.xcconfig` with upstream's defaults, fork-only `Identity.fork.xcconfig` with the owner's, gitignored `Identity.local.xcconfig`; App Group read from Info.plist. Red tests + stub pushed (`236c606`); `HANDOFF.md` = Codex red run → `docs/diag/app-identity-red.log` (expect 87 passed, 3 failed).
 - [ ] Small app-only PRs into `main`; each branch is cut from `main`, verified by Codex (log pushed to `dev`), reviewed, merged into the fork's `main`, then offered upstream (lmmulcahy/CaPowHr) from the same branch, in this order:
   | # | Branch | Contents | Depends on |
   |---|---|---|---|
