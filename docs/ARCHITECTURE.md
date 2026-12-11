@@ -93,7 +93,7 @@ HealthKit ◄──samples── HealthKitManager ◄──── WorkoutManager
 - Pure, unit-tested logic: `CyclingSensorParser`, `TreadmillSensorParser`,
   `RowerSensorParser`, `BLEDataReader`, `DistanceEstimator`,
   `CSCDistanceEstimator`, `EnergyOwnership`, `PowerEnergyAccumulator`,
-  `VirtualBikeConfig`, `ScriptedRideConfig`, `FITExporter`, `DistanceFormatter`,
+  `VirtualBikeConfig`, `ScriptedRideConfig` (no unit test; DEBUG only), `FITExporter`, `DistanceFormatter`,
   and the `Shared/` companion and zone types listed above.
 
 ## Data model & persistence

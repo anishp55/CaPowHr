@@ -42,8 +42,8 @@ the companion branch at `1eb7cc5`) and the **iPhone companion**.
 
 **Workflow docs:** `AGENTS.md` (new, rules for Codex and other non-Claude
 agents); `CLAUDE.md` gains the cross-machine workflow section, the iOS target
-boundary, the primary simulator pair and two lessons. `HANDOFF.md` is removed
-now that its work is done.
+boundary, the primary simulator pair, a new lesson on simulator mirroring, and
+an updated calories lesson.
 
 **Fork setup** (`3b2de70`): owner signing team, `com.anishp55.*` bundle IDs and
 App Group `group.com.anishp55.CaPowHr`.
@@ -358,8 +358,37 @@ nothing to commit, working tree clean
 - `scripts/verify.sh`, `scripts/sim-companion.sh` (new), `scripts/sim-pair.env` (new): workflow tooling.
 - `.claude/test-lock`: four new locked test globs (owner's locks).
 
+## Known issue (found in review, not fixed here)
+After HealthKit reports the mirroring link disconnected
+(`HealthKitManager.workoutSession(_:didDisconnectFromRemoteDeviceWithError:)`
+sets `isMirroring = false`), nothing restarts mirroring, so the phone stays
+stale for the rest of that ride. Recording on the watch is unaffected. In the
+device test the phone recovered after Bluetooth and Wi-Fi came back, so that
+callback apparently didn't fire there. Fix and test in `phone-controls`.
+
 ## Reviewer verdict
-pending
+Round 1: FAIL. No evidence for companion AC24 (screen stays on), or for
+calorie-fix AC16/AC17 (display-only and non-cycling unchanged); PR text
+inaccuracies. Fixed: AC24 recorded on device, the owner accepted AC16/AC17 on
+code inspection, text corrected. Its "missing history" note came from a
+shallow clone; with full history every cited commit is an ancestor.
+
+Round 2: **PASS WITH NOTES** (independent reviewer, HEAD `bdd44a0`). Notes:
+- Sub-clauses with no test or recorded run, matching by code inspection, for
+  the owner to accept at merge: AC24 (cleared in background), AC22 ("Couldn't
+  reach the watch" error), AC18 (immediate send on pause and resume), AC17
+  (display-only not mirrored), AC20 (start request ignored while active),
+  AC27 (lag timing; phone backgrounded or locked).
+- Mirroring-disconnect handler: see Known issue above.
+- Fork identity (team, `com.anishp55.*`, App Group), `AGENTS.md` and the
+  `CLAUDE.md` workflow section belong to neither spec; disclosed above.
+- `VirtualBike.swift` is wholly DEBUG now, but the calorie-fix Design still
+  calls its configs "pure", and `ARCHITECTURE.md` lists `ScriptedRideConfig`
+  as unit-tested when it has no test.
+- Stale "5 s gap" comments (disclosed in Deviations).
+- Test weakening: none. Each test-lock line was committed by the owner; no
+  locked file changed after its lock.
+- Evidence holds for HEAD: same fingerprint `36c21949…`, clean tree.
 
 ## Dogfood
 - [ ] Ran it on a real device/build and used the feature.
