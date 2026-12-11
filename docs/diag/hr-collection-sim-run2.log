@@ -1,0 +1,41 @@
+Filtering the log data using "subsystem == "capowhr.diag""
+Timestamp               Ty Process[PID:TID]
+2026-12-07 23:03:12.427 Df CaPowHr Watch App[49894:32087ae] [capowhr.diag:energy] DIAG begin: keepHRCollection=false disabled=HKQuantityTypeIdentifierHeartRate,HKQuantityTypeIdentifierDistanceCycling,HKQuantityTypeIdentifierDistanceWalkingRunning
+2026-12-07 23:03:18.029 Df CaPowHr Watch App[49894:32087c1] [capowhr.diag:energy] DIAG collected=HKQuantityTypeIdentifierHeartRate energyKcal=-1.000000 hrBpm=131.000000
+2026-12-07 23:03:23.124 Df CaPowHr Watch App[49894:32087ca] [capowhr.diag:energy] DIAG collected=HKQuantityTypeIdentifierHeartRate energyKcal=-1.000000 hrBpm=136.000000
+2026-12-07 23:03:28.254 Df CaPowHr Watch App[49894:32087ca] [capowhr.diag:energy] DIAG collected=HKQuantityTypeIdentifierHeartRate energyKcal=-1.000000 hrBpm=115.000000
+2026-12-07 23:03:33.375 Df CaPowHr Watch App[49894:32089c4] [capowhr.diag:energy] DIAG collected=HKQuantityTypeIdentifierHeartRate energyKcal=-1.000000 hrBpm=136.000000
+2026-12-07 23:03:38.487 Df CaPowHr Watch App[49894:32087ca] [capowhr.diag:energy] DIAG collected=HKQuantityTypeIdentifierHeartRate energyKcal=-1.000000 hrBpm=109.000000
+2026-12-07 23:03:43.468 Df CaPowHr Watch App[49894:3208a03] [capowhr.diag:energy] DIAG collected=HKQuantityTypeIdentifierHeartRate energyKcal=-1.000000 hrBpm=133.000000
+2026-12-07 23:03:48.731 Df CaPowHr Watch App[49894:32087ca] [capowhr.diag:energy] DIAG collected=HKQuantityTypeIdentifierHeartRate energyKcal=-1.000000 hrBpm=124.000000
+2026-12-07 23:03:53.856 Df CaPowHr Watch App[49894:3208b4a] [capowhr.diag:energy] DIAG collected=HKQuantityTypeIdentifierHeartRate energyKcal=-1.000000 hrBpm=118.000000
+2026-12-07 23:03:58.971 Df CaPowHr Watch App[49894:3208bc0] [capowhr.diag:energy] DIAG collected=HKQuantityTypeIdentifierHeartRate energyKcal=-1.000000 hrBpm=116.000000
+2026-12-07 23:04:04.095 Df CaPowHr Watch App[49894:3208ac4] [capowhr.diag:energy] DIAG collected=HKQuantityTypeIdentifierHeartRate energyKcal=-1.000000 hrBpm=128.000000
+2026-12-07 23:04:09.215 Df CaPowHr Watch App[49894:3208bc1] [capowhr.diag:energy] DIAG collected=HKQuantityTypeIdentifierHeartRate energyKcal=-1.000000 hrBpm=121.000000
+2026-12-07 23:04:13.569 Df CaPowHr Watch App[49894:3208c13] [capowhr.diag:energy] DIAG collected=HKQuantityTypeIdentifierHeartRate energyKcal=-1.000000 hrBpm=113.000000
+2026-12-07 23:04:19.455 Df CaPowHr Watch App[49894:3208cf8] [capowhr.diag:energy] DIAG collected=HKQuantityTypeIdentifierHeartRate energyKcal=-1.000000 hrBpm=116.000000
+2026-12-07 23:04:24.573 Df CaPowHr Watch App[49894:3208c13] [capowhr.diag:energy] DIAG collected=HKQuantityTypeIdentifierHeartRate energyKcal=-1.000000 hrBpm=107.000000
+2026-12-07 23:04:29.693 Df CaPowHr Watch App[49894:3208d90] [capowhr.diag:energy] DIAG collected=HKQuantityTypeIdentifierHeartRate energyKcal=-1.000000 hrBpm=115.000000
+2026-12-07 23:04:34.813 Df CaPowHr Watch App[49894:3208d42] [capowhr.diag:energy] DIAG collected=HKQuantityTypeIdentifierHeartRate energyKcal=-1.000000 hrBpm=121.000000
+2026-12-07 23:04:39.911 Df CaPowHr Watch App[49894:3208d90] [capowhr.diag:energy] DIAG collected=HKQuantityTypeIdentifierHeartRate energyKcal=-1.000000 hrBpm=104.000000
+2026-12-07 23:04:44.906 Df CaPowHr Watch App[49894:3208e2d] [capowhr.diag:energy] DIAG collected=HKQuantityTypeIdentifierHeartRate energyKcal=-1.000000 hrBpm=121.000000
+2026-12-07 23:04:48.467 Df CaPowHr Watch App[49894:3208d90] [capowhr.diag:energy] DIAG collected=HKQuantityTypeIdentifierHeartRate energyKcal=-1.000000 hrBpm=124.000000
+2026-12-07 23:04:53.462 Df CaPowHr Watch App[49894:3208d90] [capowhr.diag:energy] DIAG collected=HKQuantityTypeIdentifierHeartRate energyKcal=-1.000000 hrBpm=129.000000
+2026-12-07 23:04:58.472 Df CaPowHr Watch App[49894:3208de6] [capowhr.diag:energy] DIAG collected=HKQuantityTypeIdentifierHeartRate energyKcal=-1.000000 hrBpm=125.000000
+2026-12-07 23:05:02.968 Df CaPowHr Watch App[49894:3208e2e] [capowhr.diag:energy] DIAG collected=HKQuantityTypeIdentifierHeartRate energyKcal=-1.000000 hrBpm=134.000000
+2026-12-07 23:05:08.091 Df CaPowHr Watch App[49894:3208fa7] [capowhr.diag:energy] DIAG collected=HKQuantityTypeIdentifierHeartRate energyKcal=-1.000000 hrBpm=120.000000
+2026-12-07 23:05:13.210 Df CaPowHr Watch App[49894:32090a0] [capowhr.diag:energy] DIAG collected=HKQuantityTypeIdentifierHeartRate energyKcal=-1.000000 hrBpm=120.000000
+2026-12-07 23:05:18.330 Df CaPowHr Watch App[49894:3209015] [capowhr.diag:energy] DIAG collected=HKQuantityTypeIdentifierHeartRate energyKcal=-1.000000 hrBpm=128.000000
+2026-12-07 23:05:23.455 Df CaPowHr Watch App[49894:3209015] [capowhr.diag:energy] DIAG collected=HKQuantityTypeIdentifierHeartRate energyKcal=-1.000000 hrBpm=133.000000
+2026-12-07 23:05:28.573 Df CaPowHr Watch App[49894:320921d] [capowhr.diag:energy] DIAG collected=HKQuantityTypeIdentifierHeartRate energyKcal=-1.000000 hrBpm=129.000000
+2026-12-07 23:05:33.695 Df CaPowHr Watch App[49894:320921d] [capowhr.diag:energy] DIAG collected=HKQuantityTypeIdentifierHeartRate energyKcal=-1.000000 hrBpm=133.000000
+2026-12-07 23:05:38.815 Df CaPowHr Watch App[49894:320929e] [capowhr.diag:energy] DIAG collected=HKQuantityTypeIdentifierHeartRate energyKcal=-1.000000 hrBpm=119.000000
+2026-12-07 23:05:43.928 Df CaPowHr Watch App[49894:320929e] [capowhr.diag:energy] DIAG collected=HKQuantityTypeIdentifierHeartRate energyKcal=-1.000000 hrBpm=108.000000
+2026-12-07 23:05:48.427 Df CaPowHr Watch App[49894:320929e] [capowhr.diag:energy] DIAG collected=HKQuantityTypeIdentifierHeartRate energyKcal=-1.000000 hrBpm=107.000000
+2026-12-07 23:05:54.176 Df CaPowHr Watch App[49894:32094eb] [capowhr.diag:energy] DIAG collected=HKQuantityTypeIdentifierHeartRate energyKcal=-1.000000 hrBpm=123.000000
+2026-12-07 23:05:59.278 Df CaPowHr Watch App[49894:32094eb] [capowhr.diag:energy] DIAG collected=HKQuantityTypeIdentifierHeartRate energyKcal=-1.000000 hrBpm=110.000000
+2026-12-07 23:06:04.410 Df CaPowHr Watch App[49894:32094eb] [capowhr.diag:energy] DIAG collected=HKQuantityTypeIdentifierHeartRate energyKcal=-1.000000 hrBpm=113.000000
+2026-12-07 23:06:09.530 Df CaPowHr Watch App[49894:3209658] [capowhr.diag:energy] DIAG collected=HKQuantityTypeIdentifierHeartRate energyKcal=-1.000000 hrBpm=104.000000
+2026-12-07 23:06:13.504 Df CaPowHr Watch App[49894:32096d6] [capowhr.diag:energy] DIAG collected=HKQuantityTypeIdentifierHeartRate energyKcal=-1.000000 hrBpm=108.000000
+2026-12-07 23:06:14.623 Df CaPowHr Watch App[49894:32096d6] [capowhr.diag:energy] DIAG endCollection success=true energyKcal=-1.000000 hrBpm=108.000000
+2026-12-07 23:06:30.889 Df CaPowHr Watch App[49894:32098c4] [capowhr.diag:energy] DIAG finishWorkout: saved=true energyKcal=-1.000000 error=none

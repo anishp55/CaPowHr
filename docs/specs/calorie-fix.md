@@ -21,8 +21,8 @@ Causes:
 2. **3.0** stopped writing energy and left `activeEnergyBurned` to
    `HKLiveWorkoutDataSource`. For these indoor cycling workouts that source
    produces **no energy samples**: none on the real watch (with watch HR
-   collection on or off), and none in the simulator (`docs/diag/` on
-   `diag/hr-collection`). So 3.0 saves 0.
+   collection on or off), and none in the simulator (`docs/diag/hr-collection-sim-run1.log`,
+   `-sim-run2.log`, copied from the deleted `diag/hr-collection` branch, `ab3868a`). So 3.0 saves 0.
 3. The 2026-08-08 decision diagnosed "power-integrated energy reads far low". That
    was cause 1 (the 4184 divisor), not a problem with power as a source.
 
