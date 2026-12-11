@@ -38,7 +38,7 @@ recovery, zone data saved in Fitness (FTP ≈ 91 W zones).
 
 ### 🚀 Next Steps
 - [x] Baseline verify on `dev` (`docs/diag/dev-baseline-verify.log`, `df56938`): same fingerprint, 86 unit, 3 watch UI, 2 iOS UI tests, clean tree.
-- [ ] Owner: make `dev` the default branch on GitHub (if not done); delete `feature/ios-companion` (identical to `dev`), `feature/calorie-fix` and `checkpoint/ios-companion-working-e862eee` (both contained in `dev`). Tell Codex to `git fetch && git switch dev`.
+- [x] Owner: `dev` is the default branch on GitHub; `feature/ios-companion`, `feature/calorie-fix` and `checkpoint/ios-companion-working-e862eee` deleted (2026-12-10).
 - [ ] Separate the fork layer on `dev`: move the cross-machine rules out of `CLAUDE.md` into their own file (imported with one line); write `docs/FORK.md` listing every fork-only path.
 - [ ] `app-identity` spec and build (branch off `dev`): team, bundle-ID prefix and App Group from `Config/Identity.xcconfig` with an optional gitignored `Identity.local.xcconfig`; App Group read from Info.plist. `dev` defaults to the owner's app, `main` to upstream's.
 - [ ] Small app-only PRs into `main`; each branch is cut from `main`, verified by Codex (log pushed to `dev`), reviewed, merged into the fork's `main`, then offered upstream (lmmulcahy/CaPowHr) from the same branch, in this order:
