@@ -1,0 +1,23 @@
+HEAD tested: 3f2d5dafdd15a4025f735caadc5e754c52d3a83d
+
+=== VERIFY SUMMARY ===
+finished: 2026-12-10 21:44:45 EST
+commit: 3f2d5da (feature/ios-companion)
+fingerprint: 36c21949a6144db2734807757a1ec9b2a8b2451b
+build+typecheck: PASS (10s)
+ios build: PASS (6s)
+lint: SKIP (no linter configured)
+unit tests: PASS (56s) — 86 passed, 0 failed
+ui tests: PASS (175s) — 3 passed, 0 failed
+ios ui tests: PASS (149s) — 2 passed, 0 failed
+RESULT: PASS
+
+=== Release builds ===
+CaPowHr Watch App — generic watchOS Simulator: PASS (** BUILD SUCCEEDED **)
+CaPowHr — generic iOS Simulator: PASS (** BUILD SUCCEEDED **)
+
+=== git status after the run ===
+On branch feature/ios-companion
+Your branch is up to date with 'origin/feature/ios-companion'.
+
+nothing to commit, working tree clean
