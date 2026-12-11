@@ -33,8 +33,8 @@ move a slice's paths when the slice merges.
 
 ## 2. Upstream slices → paths
 
-**Upstream PRs carry only the code, tests and docs the slice needs** (owner,
-2026-12-11). No `docs/diag/` logs or screenshots, no `HANDOFF.md`, no
+**PRs into `main` (the fork's and upstream's) carry only the code, tests and
+docs the slice needs** (owner, 2026-12-11). No `docs/diag/` logs or screenshots, no `HANDOFF.md`, no
 `*.pr.md` drafts, and no links to any of them in the PR text: the evidence
 stays on `dev`, and the PR body states results in words. Specs that go along
 are trimmed of Codex, `docs/diag/` and simulator-pair references.

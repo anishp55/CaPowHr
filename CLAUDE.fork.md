@@ -9,7 +9,7 @@ This file, like every path in `docs/FORK.md`, stays on `dev` and never goes to
   into it. `main` gets only app-only slices, each from a branch cut from `main`
   (`docs/decisions.md`, 2026-12-10). Keep every fork-only path listed in
   `docs/FORK.md` off those branches, and add any new fork-only path to it.
-- Upstream PRs contain only the code, tests and docs the slice needs: no logs,
+- PRs into `main` (ours and upstream's) contain only the code, tests and docs the slice needs: no logs,
   screenshots, handoffs or PR drafts, and no links to them (`docs/FORK.md`).
 
 ## Simulators
