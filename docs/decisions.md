@@ -74,3 +74,8 @@ history and code during workflow setup. **[?]** marks reasons inferred, not reco
 - **Why:** PR #1 would have put the fork's identity and workflow on `main`, and from there into any upstream PR.
 - **Consequence:** `main` builds as upstream's app by default; the owner's app builds from `dev` (made flexible by the planned `app-identity` work).
 - **Rejected:** Merging PR #1 into `main` and filtering later (closed unmerged).
+
+### 2026-12-11 — App identity from `Config/Identity.xcconfig`
+- **Decision:** The team, bundle-ID prefix and App Group come from build settings. The project's base configuration `Config/Identity.xcconfig` holds upstream's values and is identical on `main` and `dev`; it includes the fork-only `Identity.fork.xcconfig` (owner's team and `com.anishp55`) and a gitignored `Identity.local.xcconfig`. The App Group is always `group.<prefix>.CaPowHr`; Swift reads it from Info.plist (`AppIdentity`). Spec: `docs/specs/app-identity.md`.
+- **Why:** The identity was typed into 32 places, so every project change carried the owner's identity toward `main`. Now `main` builds upstream's app, `dev` the owner's, with the same tracked file.
+- **Rejected:** Different values in one file per branch (permanent difference and a merge conflict after slice 2); `#if` in Swift.

@@ -57,4 +57,5 @@ Update `STATE.md` at session end (snapshot, not log).
 - FTMS fields are optional per flags bit; a missing field must not shift later offsets. Test with real captured hex frames.
 - Cycling calories: Power owns them by default (watts × s ÷ 1004); Apple's estimate needs Active/Basal Energy read access or it saves 0.
 - Real-device behavior (BLE background, HealthKit save) can't be proven in the simulator; say so in the PR Dogfood notes.
+- Set the team and bundle prefix in `Config/Identity.local.xcconfig`, never in Xcode's Signing tab or App Groups editor: they write literal values over the `Config/Identity.xcconfig` settings.
 - HealthKit workout mirroring never works between simulators; use the AC33 WatchConnectivity stand-in there and prove real mirroring on devices. To cut the watch–phone link on a device, turn off Bluetooth **and** Wi‑Fi in the Settings app (Control Center keeps the watch connected).
