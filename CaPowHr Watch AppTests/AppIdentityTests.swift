@@ -2,8 +2,8 @@
 //  AppIdentityTests.swift
 //  CaPowHr Watch AppTests
 //
-//  Acceptance tests for docs/specs/app-identity.md AC1–AC4. AC5–AC9 are
-//  build-setting and script checks (Codex); AC10 is manual on the devices.
+//  Acceptance tests for docs/specs/app-identity.md AC1–AC4. AC5–AC7 are
+//  build-setting checks.
 //  These tests run inside the watch app (TEST_HOST), so Bundle.main is the
 //  built watch app.
 //
