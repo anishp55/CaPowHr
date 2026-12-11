@@ -46,7 +46,7 @@ recovery, zone data saved in Fitness (FTP ≈ 91 W zones).
   |---|---|---|---|
   | 1 | `app-identity` | Identity from `Config/Identity.xcconfig`; upstream IDs as `main`'s defaults; merged into our `main` (PR #3); upstream PR lmmulcahy/CaPowHr#18 open. Merge `main` into `dev` after upstream decides. (verified: builds and tests with upstream's team and with the Mac's `Identity.local.xcconfig`; log `docs/diag/slice-app-identity-verify.log`) | — |
   | 2 | `calorie-fix` | Power calories, Energy read access, tests, spec; merged into our `main` (PR #4); upstream PR lmmulcahy/CaPowHr#19 open (builds on #18) (45 unit tests, log `docs/diag/slice-calorie-fix-verify.log`) | — |
-  | 3 | `verify-tooling` | `verify.sh` exact counts and iOS steps; simulator pair optional, no UDIDs | — |
+  | 3 | `verify-tooling` | `verify.sh` exact counts and iOS steps; simulator pair optional, no UDIDs; PR #5 into our `main` open (log `docs/diag/slice-verify-tooling.log`) | — |
   | 4 | `watch-zones` | Custom power zones, live zones, Cycling Power read (one PR with #5) | 2 |
   | 5 | `ios-companion` | iPhone app, mirroring, start from phone, stand-in, UI tests | 1, 3, 4 |
   `app-identity` goes first: once it's on `main`, the Mac's gitignored `Config/Identity.local.xcconfig` (owner's team and prefix) builds every later slice as the owner's app. Ask the maintainer before #5 (reverses their 2026-09-03 watch-only decision). #4 and #5 go as one PR (`watch-zones` + `ios-companion`): the watch's FTP comes only from the iPhone, so zones alone would read "FTP pending". After each upstream merge: Sync fork, merge `main` into `dev`.
