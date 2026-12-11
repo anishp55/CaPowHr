@@ -44,7 +44,7 @@ recovery, zone data saved in Fitness (FTP ≈ 91 W zones).
 - [ ] Small app-only PRs into `main`; each branch is cut from `main`, verified by Codex (log pushed to `dev`), reviewed, merged into the fork's `main`, then offered upstream (lmmulcahy/CaPowHr) from the same branch, in this order:
   | # | Branch | Contents | Depends on |
   |---|---|---|---|
-  | 1 | `app-identity` | Identity from `Config/Identity.xcconfig`; upstream IDs as `main`'s defaults; branch `app-identity` (`a29d807`), project wiring with Codex | — |
+  | 1 | `app-identity` | Identity from `Config/Identity.xcconfig`; upstream IDs as `main`'s defaults; PR #3 into our `main` open (verified: builds and tests with upstream's team and with the Mac's `Identity.local.xcconfig`; log `docs/diag/slice-app-identity-verify.log`) | — |
   | 2 | `calorie-fix` | Power calories, Energy read access, tests, spec (diff of `1eb7cc5^2` minus fork setup) | — |
   | 3 | `verify-tooling` | `verify.sh` exact counts and iOS steps; simulator pair optional, no UDIDs | — |
   | 4 | `watch-zones` | Custom power zones, live zones, Cycling Power read (one PR with #5) | 2 |
