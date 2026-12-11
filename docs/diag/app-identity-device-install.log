@@ -1,0 +1,72 @@
+HEAD tested and installed: f557f5146861d487619d1d6b90e799ad05334dae
+
+=== VERIFY SUMMARY ===
+finished: 2026-12-11 00:39:12 EST
+commit: f557f51 (feature/app-identity)
+fingerprint: d27571110942281d466afb318addccc132ff5509
+build+typecheck: PASS (7s)
+ios build: PASS (4s)
+lint: SKIP (no linter configured)
+unit tests: PASS (61s) — 90 passed, 0 failed
+ui tests: SKIP (set VERIFY_UI=1)
+RESULT: PASS
+
+=== Devices and Debug installation ===
+iAKP14 (iPhone 14 Pro), iOS 27.2.1
+S12 (Apple Watch Series 12), watchOS 27.2.1
+Built the CaPowHr scheme in Debug for the physical iPhone using existing signing profiles.
+iPhone: xcrun devicectl device install app installed CaPowHr.app in place.
+App installed:
+• bundleID: com.anishp55.CaPowHr
+Watch: xcrun devicectl device install app installed the same build’s embedded CaPowHr Watch App.app in place.
+App installed:
+• bundleID: com.anishp55.CaPowHr.watchkitapp
+Both installations used the existing bundle IDs. No uninstall was performed.
+
+=== Launch checks (no app arguments) ===
+Launched application with com.anishp55.CaPowHr bundle identifier.
+Initial Watch launch was blocked by the device lock:
+ERROR: The application failed to launch. (com.apple.dt.CoreDeviceError error 10002 (0x2712))
+       BundleIdentifier = com.anishp55.CaPowHr.watchkitapp
+       ----------------------------------------
+           The request to open "com.anishp55.CaPowHr.watchkitapp" failed. (FBSOpenApplicationServiceErrorDomain error 1 (0x01))
+           BSErrorCodeDescription = RequestDenied
+           NSLocalizedFailureReason = The request was denied by service delegate (IOSSHLMainWorkspace) for reason: Locked ("Unable to launch com.anishp55.CaPowHr.watchkitapp because the device was not, or could not be, unlocked").
+           FBSOpenApplicationRequestID = 0x6583
+       ----------------------------------------
+               The operation couldn’t be completed. Unable to launch com.anishp55.CaPowHr.watchkitapp because the device was not, or could not be, unlocked. (FBSOpenApplicationErrorDomain error 7 (0x07))
+               BSErrorCodeDescription = Locked
+               NSLocalizedFailureReason = Unable to launch com.anishp55.CaPowHr.watchkitapp because the device was not, or could not be, unlocked.
+Watch launch after the owner unlocked S12:
+Launched application with com.anishp55.CaPowHr.watchkitapp bundle identifier.
+
+=== Signing and provisioning ===
+GatherProvisioningInputs
+    Signing Identity:     "Apple Development: Anish Patel (X7T37W5LUB)"
+    Provisioning Profile: "iOS Team Provisioning Profile: com.anishp55.CaPowHr.watchkitapp.complications"
+    Signing Identity:     "Apple Development: Anish Patel (X7T37W5LUB)"
+    Provisioning Profile: "iOS Team Provisioning Profile: com.anishp55.CaPowHr.watchkitapp.complications"
+    Signing Identity:     "Apple Development: Anish Patel (X7T37W5LUB)"
+    Provisioning Profile: "iOS Team Provisioning Profile: com.anishp55.CaPowHr.watchkitapp.complications"
+    Signing Identity:     "Apple Development: Anish Patel (X7T37W5LUB)"
+    Provisioning Profile: "iOS Team Provisioning Profile: com.anishp55.CaPowHr.watchkitapp"
+    Signing Identity:     "Apple Development: Anish Patel (X7T37W5LUB)"
+    Provisioning Profile: "iOS Team Provisioning Profile: com.anishp55.CaPowHr.watchkitapp"
+    Signing Identity:     "Apple Development: Anish Patel (X7T37W5LUB)"
+    Provisioning Profile: "iOS Team Provisioning Profile: com.anishp55.CaPowHr.watchkitapp"
+    Signing Identity:     "Apple Development: Anish Patel (X7T37W5LUB)"
+    Provisioning Profile: "iOS Team Provisioning Profile: com.anishp55.CaPowHr"
+    Signing Identity:     "Apple Development: Anish Patel (X7T37W5LUB)"
+    Provisioning Profile: "iOS Team Provisioning Profile: com.anishp55.CaPowHr"
+    Signing Identity:     "Apple Development: Anish Patel (X7T37W5LUB)"
+    Provisioning Profile: "iOS Team Provisioning Profile: com.anishp55.CaPowHr"
+Xcode requested no changes to signing settings, team, bundle identifiers, or capabilities.
+
+iphone: com.anishp55.CaPowHr; signing team 5PR69DX6MH
+watch: com.anishp55.CaPowHr.watchkitapp; signing team 5PR69DX6MH
+watch signed App Group: group.com.anishp55.CaPowHr
+complication: com.anishp55.CaPowHr.watchkitapp.complications; signing team 5PR69DX6MH
+complication signed App Group: group.com.anishp55.CaPowHr
+
+=== git status --porcelain after install and launch ===
+(empty)
