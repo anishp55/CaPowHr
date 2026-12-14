@@ -79,3 +79,8 @@ history and code during workflow setup. **[?]** marks reasons inferred, not reco
 - **Decision:** The team, bundle-ID prefix and App Group come from build settings. The project's base configuration `Config/Identity.xcconfig` holds upstream's values and is identical on `main` and `dev`; it includes the fork-only `Identity.fork.xcconfig` (owner's team and `com.anishp55`) and a gitignored `Identity.local.xcconfig`. The App Group is always `group.<prefix>.CaPowHr`; Swift reads it from Info.plist (`AppIdentity`). Spec: `docs/specs/app-identity.md`.
 - **Why:** The identity was typed into 32 places, so every project change carried the owner's identity toward `main`. Now `main` builds upstream's app, `dev` the owner's, with the same tracked file.
 - **Rejected:** Different values in one file per branch (permanent difference and a merge conflict after slice 2); `#if` in Swift.
+
+### 2026-12-13 — Indoor rides save the bike's speed as `cyclingSpeed`
+- **Decision:** Indoor cycle workouts write the bike's reported speed (FTMS Instantaneous Speed) to Health as `cyclingSpeed` samples, at most one per second and never while paused; a reported 0 is written as 0. `SpeedSampleKind` picks the speed type per workout type (`docs/specs/cycling-speed.md`).
+- **Why:** The PRD promised speed in the Health save, but rides saved none; Apple's own Indoor Cycle workout shows a Speed chart and CaPowHr's didn't (owner's comparison on the Bike+).
+- **Rejected:** Deriving speed from CSC wheel revolutions for setups without bike speed (out of scope); rowing speed/distance in the same change (owner: bikes only; needs a rower to test).

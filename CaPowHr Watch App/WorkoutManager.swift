@@ -968,10 +968,9 @@ extension WorkoutManager: BluetoothManagerDelegate {
         // While paused, show live speed but don't write samples or integrate distance.
         guard !isWorkoutPaused else { return }
 
-        if currentWorkoutType == .indoorRun {
-            hkManager.addSpeedSample(mps, isRunning: true)
-        } else if currentWorkoutType == .indoorWalk {
-            hkManager.addSpeedSample(mps, isRunning: false)
+        // Rides write cycling speed; treadmills running/walking speed; rows none (cycling-speed).
+        if let kind = SpeedSampleKind.toWrite(for: currentWorkoutType, isPaused: isWorkoutPaused) {
+            hkManager.addSpeedSample(mps, kind: kind)
         }
 
         // If the bike provides cumulative distance, prefer that.
@@ -1064,10 +1063,9 @@ extension WorkoutManager: BluetoothManagerDelegate {
         if let speedMps = treadmill.instantaneousSpeedMps {
             lastSpeedUpdateAt = Date()
             DispatchQueue.main.async { self.treadmillSpeedMps = speedMps }
-            if currentWorkoutType == .indoorRun {
-                hkManager.addSpeedSample(speedMps, isRunning: true)
-            } else if currentWorkoutType == .indoorWalk {
-                hkManager.addSpeedSample(speedMps, isRunning: false)
+            // Unchanged behaviour (cycling-speed AC5): treadmills only, no pause check here.
+            if let kind = SpeedSampleKind.forWorkout(currentWorkoutType), kind != .cycling {
+                hkManager.addSpeedSample(speedMps, kind: kind)
             }
         }
         if let incline = treadmill.inclinePercent {

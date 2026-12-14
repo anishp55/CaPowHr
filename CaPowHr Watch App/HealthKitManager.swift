@@ -62,13 +62,17 @@ final class HealthKitManager: NSObject {
         .distanceCycling,
         .distanceWalkingRunning,
         .runningSpeed,
-        .walkingSpeed
-        // STUB: cycling-speed red phase adds .cyclingSpeed
+        .walkingSpeed,
+        .cyclingSpeed
     ]
 
     /// The Health quantity type for a speed sample (cycling-speed AC3, AC5).
     static func speedTypeIdentifier(for kind: SpeedSampleKind) -> HKQuantityTypeIdentifier {
-        .walkingSpeed // STUB: cycling-speed red phase
+        switch kind {
+        case .cycling: return .cyclingSpeed
+        case .running: return .runningSpeed
+        case .walking: return .walkingSpeed
+        }
     }
 
     func requestAuthorization() {
@@ -403,11 +407,11 @@ final class HealthKitManager: NSObject {
         }
     }
 
-    func addSpeedSample(_ metersPerSecond: Double, isRunning: Bool) {
+    func addSpeedSample(_ metersPerSecond: Double, kind: SpeedSampleKind) {
         let now = Date()
         if let last = lastSpeedWriteAt, now.timeIntervalSince(last) < minWriteInterval { return }
         lastSpeedWriteAt = now
-        let identifier: HKQuantityTypeIdentifier = isRunning ? .runningSpeed : .walkingSpeed
+        let identifier = Self.speedTypeIdentifier(for: kind)
         guard let type = HKQuantityType.quantityType(forIdentifier: identifier) else { return }
         let quantity = HKQuantity(unit: HKUnit.meter().unitDivided(by: HKUnit.second()), doubleValue: metersPerSecond)
         let sample = HKQuantitySample(type: type, quantity: quantity, start: now, end: now)

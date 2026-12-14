@@ -15,11 +15,16 @@ enum SpeedSampleKind: Equatable {
 
     /// The speed sample a workout type writes, or nil if it writes none (AC1, AC5).
     static func forWorkout(_ type: WorkoutType) -> SpeedSampleKind? {
-        nil // STUB: cycling-speed red phase
+        switch type {
+        case .indoorCycle: return .cycling
+        case .indoorRun: return .running
+        case .indoorWalk: return .walking
+        case .indoorRow: return nil
+        }
     }
 
     /// The speed sample to write for one speed update: none while paused (AC2).
     static func toWrite(for type: WorkoutType, isPaused: Bool) -> SpeedSampleKind? {
-        nil // STUB: cycling-speed red phase
+        isPaused ? nil : forWorkout(type)
     }
 }

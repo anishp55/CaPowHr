@@ -1,6 +1,6 @@
 # Cycling speed in Apple Health
 
-**Status:** approved (owner, 2026-12-13: bikes only; 0 speed written as 0; no speed from wheel revolutions)
+**Status:** in progress — tests locked (`dbc9edc`), code pushed; green run, usage text and device ride pending. Approved by the owner 2026-12-13 (bikes only; 0 speed written as 0; no speed from wheel revolutions).
 **Spec file:** `docs/specs/cycling-speed.md`  ·  **Tests:** `CaPowHr Watch AppTests/CyclingSpeedTests.swift`
 
 ## Problem / goal
@@ -58,13 +58,14 @@ HealthKit has the type: `HKQuantityTypeIdentifier.cyclingSpeed`, "a quantity sam
 - **Risk paths touched (from CLAUDE.md):** Health data written (`HealthKitManager.swift`); App config/privacy (watch target Health usage text in `CaPowHr.xcodeproj/`). `WorkoutManager.swift` is touched only in the speed-write calls, not the `HeartRateSource` raw values.
 
 ## Plan
-- [ ] 1. Write failing tests for AC1–AC5 in `CaPowHr Watch AppTests/CyclingSpeedTests.swift` (Swift Testing), with a stub `SpeedSampleKind.forWorkout` returning nil and a stub `writeQuantityTypeIdentifiers` without `.cyclingSpeed`; Codex red run; human locks them.
-- [ ] 2. `SpeedSampleKind` (AC1).
-- [ ] 3. `HealthKitManager`: `writeQuantityTypeIdentifiers` with `.cyclingSpeed`; `addSpeedSample(_:kind:)` (AC3–AC5).
-- [ ] 4. `WorkoutManager`: write cycling speed for indoor rides through the new call (AC2, AC3, AC5).
+- [x] 1. Write failing tests for AC1–AC5 in `CaPowHr Watch AppTests/CyclingSpeedTests.swift` (Swift Testing), with a stub `SpeedSampleKind.forWorkout` returning nil and a stub `writeQuantityTypeIdentifiers` without `.cyclingSpeed`; Codex red run; human locks them.
+- [x] 2. `SpeedSampleKind` (AC1).
+- [x] 3. `HealthKitManager`: `writeQuantityTypeIdentifiers` with `.cyclingSpeed`; `addSpeedSample(_:kind:)` (AC3–AC5).
+- [x] 4. `WorkoutManager`: write cycling speed for indoor rides through the new call (AC2, AC3, AC5).
 - [ ] 5. Codex: Health usage text in Xcode (AC8); `scripts/verify.sh`; simulator virtual-bike ride with no Health errors in the log.
 - [ ] 6. Owner: device ride on the Bike+ (AC7, AC9).
-- [ ] 7. Update docs (`decisions.md`: cycling speed written to Health). Candidate app-only slice for `main` / upstream later (no fork-only paths).
+- [x] 7. Update docs (`decisions.md`: cycling speed written to Health). Candidate app-only slice for `main` / upstream later (no fork-only paths).
 
 ## Deviations
-- Red phase (task 1) is pushed red: `CyclingSpeedTests.swift` plus stubs (`SpeedSampleKind` returns nil; `HealthKitManager.speedTypeIdentifier` returns `.walkingSpeed`; `writeQuantityTypeIdentifiers` lacks `.cyclingSpeed`). The stub commit also moves the existing write list into `writeQuantityTypeIdentifiers` (same types, so behaviour is unchanged); that refactor is what AC4's tests need.
+- Red phase (task 1) is pushed red: `CyclingSpeedTests.swift` plus stubs (`SpeedSampleKind` returns nil; `HealthKitManager.speedTypeIdentifier` returns `.walkingSpeed`; `writeQuantityTypeIdentifiers` lacks `.cyclingSpeed`). The stub commit also moves the existing write list into `writeQuantityTypeIdentifiers` (same types, so behaviour is unchanged); that refactor is what AC4's tests need. Red run: `docs/diag/cycling-speed-red.log` (build passed; 92 passed, 6 failed, as predicted).
+- Found, not changed: treadmill speed is written from both `btDidUpdateSpeed` (which has the pause guard) and `btDidUpdateTreadmill` (which doesn't), so a paused treadmill workout can still save speed. AC5 keeps treadmill behaviour unchanged, so `btDidUpdateTreadmill` keeps its behaviour exactly (treadmill kinds only, no pause check). Worth its own small fix later.
