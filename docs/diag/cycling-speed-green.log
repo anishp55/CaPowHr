@@ -1,0 +1,115 @@
+HEAD built and installed: 206441d4e5f5408151855339746d1257ee2b61ce
+
+=== First verify (before Xcode usage-text change) ===
+=== VERIFY SUMMARY ===
+finished: 2026-12-13 21:58:16 EST
+commit: 6794c85 (feature/cycling-speed)
+fingerprint: 99583d984cd90978d79a1a9d8e817b66d9aa9739
+build+typecheck: PASS (7s)
+ios build: PASS (6s)
+lint: SKIP (no linter configured)
+unit tests: PASS (56s) — 98 passed, 0 failed
+ui tests: PASS (73s) — 3 passed, 0 failed
+ios ui tests: PASS (155s) — 2 passed, 0 failed
+RESULT: PASS
+
+=== Second verify (with Xcode usage-text change) ===
+=== VERIFY SUMMARY ===
+finished: 2026-12-13 22:03:52 EST
+commit: 6794c85 (feature/cycling-speed) + uncommitted changes
+fingerprint: c5c27f976780a4c9a2a0b93115a93f7d8007a2fd
+build+typecheck: PASS (10s)
+ios build: PASS (7s)
+lint: SKIP (no linter configured)
+unit tests: PASS (60s) — 98 passed, 0 failed
+ui tests: PASS (72s) — 3 passed, 0 failed
+ios ui tests: PASS (156s) — 2 passed, 0 failed
+RESULT: PASS
+
+=== project.pbxproj diff ===
+diff --git a/CaPowHr.xcodeproj/project.pbxproj b/CaPowHr.xcodeproj/project.pbxproj
+index 3d0c1d9..71403f9 100644
+--- a/CaPowHr.xcodeproj/project.pbxproj
++++ b/CaPowHr.xcodeproj/project.pbxproj
+@@ -698,7 +698,7 @@
+ 				INFOPLIST_KEY_CFBundleDisplayName = CaPowHr;
+ 				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "CaPowHr uses Bluetooth to connect to indoor bikes, treadmills, rowers, and cycling power and cadence sensors for accurate workout tracking.";
+ 				INFOPLIST_KEY_NSHealthShareUsageDescription = "CaPowHr reads your heart rate, energy and cycling power during indoor workouts to show them, your training zones and your calories.";
+-				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "CaPowHr saves your indoor workouts, with heart rate, power, cadence, distance, and calories.";
++				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "CaPowHr saves your indoor workouts, with heart rate, power, cadence, speed, distance, and calories.";
+ 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+ 				INFOPLIST_KEY_WKBackgroundModes = "workout-processing";
+ 				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = "$(CAPOWHR_BUNDLE_PREFIX).CaPowHr";
+@@ -743,7 +743,7 @@
+ 				INFOPLIST_KEY_CFBundleDisplayName = CaPowHr;
+ 				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "CaPowHr uses Bluetooth to connect to indoor bikes, treadmills, rowers, and cycling power and cadence sensors for accurate workout tracking.";
+ 				INFOPLIST_KEY_NSHealthShareUsageDescription = "CaPowHr reads your heart rate, energy and cycling power during indoor workouts to show them, your training zones and your calories.";
+-				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "CaPowHr saves your indoor workouts, with heart rate, power, cadence, distance, and calories.";
++				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "CaPowHr saves your indoor workouts, with heart rate, power, cadence, speed, distance, and calories.";
+ 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+ 				INFOPLIST_KEY_WKBackgroundModes = "workout-processing";
+ 				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = "$(CAPOWHR_BUNDLE_PREFIX).CaPowHr";
+
+=== Primary simulator pair: 60-second Indoor Cycle at 150 W and 8 m/s ===
+First attempt: workout saved. Simulator HealthKit rejected sample writes; stdout redirection did not produce capture files.
+2026-12-13 22:05:07.596 E  healthd[53141:b3c1fc] [com.apple.HealthKit:workouts] <HDWorkoutBuilderServer_5833 Active(1)>: Adding samples: Failed: Error Domain=com.apple.healthkit Code=4 "Not authorized" UserInfo={NSLocalizedDescription=Not authorized}
+
+Repeat attempt: Watch app console attached. Workout saved; Cycling Speed sample writes were denied.
+2026-12-13 22:11:30.021 Df CaPowHr Watch App[55443:b417eb] [capowhr:energy] scripted ride: ride=60.000000s pauseAt=0.000000s pause=0.000000s stopAt=60.000000s
+2026-12-13 22:11:35.270 Df CaPowHr Watch App[55443:b417eb] [capowhr:energy] scripted ride: start
+2026-12-13 22:11:35.440 Df CaPowHr Watch App[55443:b417eb] [capowhr:energy] virtual bike on: watts=150.000000 cadence=85.000000 speedMps=8.000000
+2026-12-13 22:12:35.447 Df CaPowHr Watch App[55443:b417eb] [capowhr:energy] scripted ride: stop, save=true
+2026-12-13 22:12:35.508 Df CaPowHr Watch App[55443:b4190c] [capowhr:energy] finishWorkout: saved=true activeEnergyKcal=8.815222
+
+Watch app console (speed and Health authorization)
+HealthKit authorization granted
+Error adding speed sample: Not authorized
+Error adding speed sample: Not authorized
+Error adding speed sample: Not authorized
+Error adding speed sample: Not authorized
+Error adding speed sample: Not authorized
+Error adding speed sample: Not authorized
+Error adding speed sample: Not authorized
+Error adding speed sample: Not authorized
+Error adding speed sample: Not authorized
+Error adding speed sample: Not authorized
+Error adding speed sample: Not authorized
+Error adding speed sample: Not authorized
+Error adding speed sample: Not authorized
+Error adding speed sample: Not authorized
+Error adding speed sample: Not authorized
+Error adding speed sample: Not authorized
+Error adding speed sample: Not authorized
+Error adding speed sample: Not authorized
+Error adding speed sample: Not authorized
+Error adding speed sample: Not authorized
+Error adding speed sample: Not authorized
+Error adding speed sample: Not authorized
+Error adding speed sample: Not authorized
+Error adding speed sample: Not authorized
+Error adding speed sample: Not authorized
+Error adding speed sample: Not authorized
+Error adding speed sample: Not authorized
+Error adding speed sample: Not authorized
+Error adding speed sample: Not authorized
+Error adding speed sample: Not authorized
+Error adding speed sample: Not authorized
+Error adding speed sample: Not authorized
+Error adding speed sample: Not authorized
+Error adding speed sample: Not authorized
+Error adding speed sample: Not authorized
+Error adding speed sample: Not authorized
+Error adding speed sample count: 36
+The authorization completion message does not confirm permission to write Cycling Speed.
+
+Representative simulator HealthKit errors
+2026-12-13 22:11:36.461 E  healthd[53141:b417df] [com.apple.HealthKit:workouts] <HDWorkoutBuilderServer_34BA Active(1)>: Adding samples: Failed: Error Domain=com.apple.healthkit Code=4 "Not authorized" UserInfo={NSLocalizedDescription=Not authorized}
+2026-12-13 22:12:35.455 E  healthd[53141:b418e7] [com.apple.HealthKit:workouts] <HDWorkoutSessionServer-34BA [awaiting-aggregation] [Primary]>: Failed to send session updates to remote device: Error Domain=com.apple.healthkit Code=300 "Remote device is unreachable" UserInfo={NSLocalizedDescription=Remote device is unreachable, NSUnderlyingError=0x109c79e60 {Error Domain=RPErrorDomain Code=-6727 "kNotFoundErr ('rapport:rdid:PairedCompanion' not found)" UserInfo={cuErrorMsg='rapport:rdid:PairedCompanion' not found, NSLocalizedDescription=kNotFoundErr ('rapport:rdid:PairedCompanion' not found), cuErrorDesc=kNotFoundErr ('rapport:rdid:PairedCompanion' not found)}}}
+
+=== Installed Debug apps (in place, no uninstall or launch) ===
+iPhone 14 Pro followed by Apple Watch S12. Columns: app, bundle ID, version, build.
+CaPowHr          com.anishp55.CaPowHr                      3.0         1
+CaPowHr          com.anishp55.CaPowHr.watchkitapp         3.0         1
+
+=== git status --porcelain before writing this log ===
+(empty)
