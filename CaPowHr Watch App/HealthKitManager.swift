@@ -53,6 +53,24 @@ final class HealthKitManager: NSObject {
     private let minWriteInterval: TimeInterval = 1.0
 
     // MARK: - Authorization
+    /// Quantity types CaPowHr asks to write, besides the workout itself (cycling-speed AC4).
+    static let writeQuantityTypeIdentifiers: [HKQuantityTypeIdentifier] = [
+        .heartRate,
+        .cyclingPower,
+        .cyclingCadence,
+        .activeEnergyBurned,
+        .distanceCycling,
+        .distanceWalkingRunning,
+        .runningSpeed,
+        .walkingSpeed
+        // STUB: cycling-speed red phase adds .cyclingSpeed
+    ]
+
+    /// The Health quantity type for a speed sample (cycling-speed AC3, AC5).
+    static func speedTypeIdentifier(for kind: SpeedSampleKind) -> HKQuantityTypeIdentifier {
+        .walkingSpeed // STUB: cycling-speed red phase
+    }
+
     func requestAuthorization() {
         guard HKHealthStore.isHealthDataAvailable() else {
             print("HealthKit is not available on this device")
@@ -71,17 +89,10 @@ final class HealthKitManager: NSObject {
             HKObjectType.quantityType(forIdentifier: .cyclingPower)!
         ]
 
-        let typesToWrite: Set<HKSampleType> = [
-            HKObjectType.workoutType(),
-            HKObjectType.quantityType(forIdentifier: .heartRate)!,
-            HKObjectType.quantityType(forIdentifier: .cyclingPower)!,
-            HKObjectType.quantityType(forIdentifier: .cyclingCadence)!,
-            HKObjectType.quantityType(forIdentifier: .activeEnergyBurned)!,
-            HKObjectType.quantityType(forIdentifier: .distanceCycling)!,
-            HKObjectType.quantityType(forIdentifier: .distanceWalkingRunning)!,
-            HKObjectType.quantityType(forIdentifier: .runningSpeed)!,
-            HKObjectType.quantityType(forIdentifier: .walkingSpeed)!
-        ]
+        var typesToWrite: Set<HKSampleType> = [HKObjectType.workoutType()]
+        for identifier in Self.writeQuantityTypeIdentifiers {
+            typesToWrite.insert(HKQuantityType(identifier))
+        }
 
         healthStore.requestAuthorization(toShare: typesToWrite, read: typesToRead) { success, error in
             if let error = error {

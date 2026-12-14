@@ -1,6 +1,6 @@
 # Cycling speed in Apple Health
 
-**Status:** draft
+**Status:** approved (owner, 2026-12-13: bikes only; 0 speed written as 0; no speed from wheel revolutions)
 **Spec file:** `docs/specs/cycling-speed.md`  ·  **Tests:** `CaPowHr Watch AppTests/CyclingSpeedTests.swift`
 
 ## Problem / goal
@@ -67,4 +67,4 @@ HealthKit has the type: `HKQuantityTypeIdentifier.cyclingSpeed`, "a quantity sam
 - [ ] 7. Update docs (`decisions.md`: cycling speed written to Health). Candidate app-only slice for `main` / upstream later (no fork-only paths).
 
 ## Deviations
-none
+- Red phase (task 1) is pushed red: `CyclingSpeedTests.swift` plus stubs (`SpeedSampleKind` returns nil; `HealthKitManager.speedTypeIdentifier` returns `.walkingSpeed`; `writeQuantityTypeIdentifiers` lacks `.cyclingSpeed`). The stub commit also moves the existing write list into `writeQuantityTypeIdentifiers` (same types, so behaviour is unchanged); that refactor is what AC4's tests need.
