@@ -37,7 +37,7 @@ HealthKit has the type: `HKQuantityTypeIdentifier.cyclingSpeed`, "a quantity sam
 - Speed from wheel revolutions for CSC-only or power-meter-only setups. Speed samples come only from bikes that report speed (FTMS Instantaneous Speed), which is what `btDidUpdateSpeed` receives today.
 - Average or max speed in the summary screen, FIT export, Strava upload: unchanged.
 - The iPhone companion: it already shows live speed.
-- Rowing speed or pace in Health.
+- Rowing in Health (owner, 2026-12-13: bikes only). HealthKit has `rowingSpeed` and `distanceRowing` (watchOS 11+); rowers report pace (s/500 m) and total distance, which `RowerSensorParser` already parses, but `btDidUpdateRower` saves neither. A separate spec, once a rower is available to test on.
 - Any change to distance sources or distance samples.
 
 ## Design
