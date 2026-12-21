@@ -1,0 +1,6 @@
+Timestamp               Ty Process[PID:TID]
+2026-12-20 18:32:01.820 Df CaPowHr[33363:58bf64] [capowhr:zones] zone context sent: preferred=false ftp=99.680168
+2026-12-20 18:32:02.325 Df CaPowHr[33363:58bf6d] [capowhr:companion] startWatchApp indoorCycle: success=true
+==========
+/Users/anish.patel/Desktop/phone.logarchive
+==========

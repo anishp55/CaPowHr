@@ -1,0 +1,281 @@
+Timestamp               Ty Process[PID:TID]
+2026-12-20 18:32:00.873 Df healthd[32880:58c3c1] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 18:32:00.884 Df healthd[32880:58c3c1] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 18:32:19.737 Df healthd[32880:58c6e1] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 18:32:20.094 Df healthd[32880:58c72a] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 18:32:23.319 Df healthd[32880:58c729] [com.apple.HealthKit:data_collection] <HDClientDataCollectionTaskServer:0x7d645c3e80 com.apple.locationd: HKQuantityTypeIdentifierStepCount>: remote_insertDatums:device:... called.
+2026-12-20 18:32:23.465 Df healthd[32880:58c739] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 18:32:23.533 Df healthd[32880:58c762] [com.apple.HealthKit:topics] <private>: Execute remote request for TopicRequestToken:E38631FE-2F56-4A57-938F-EC6E1555B450:nil
+2026-12-20 18:32:23.602 Df healthd[32880:58c763] [com.apple.HealthKit:topics] <private>: Execute remote request for TopicRequestToken:5F564D03-E4E2-4424-A78C-FEEDE4D6874A:nil
+2026-12-20 18:32:23.606 Df healthd[32880:58c736] [com.apple.HealthKit:topics] <private>: Execute remote request for TopicRequestToken:4D6CBE3B-4EB0-42E3-B482-C85D9C2DE112:ReadinessDataProvider
+2026-12-20 18:32:23.656 Df healthd[32880:58c85d] [com.apple.HealthKit:topics] <private>: Execute remote request for TopicRequestToken:84140D8B-9D10-4E44-8301-5984EB95A9BE:ReadinessDataProvider
+2026-12-20 18:32:23.957 A  healthd[32880:58c883] (NearField) unregisterForRemoteCallbacks
+2026-12-20 18:32:25.163 Df healthd[32880:58c865] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier com.apple.NanoSleep.watchkitapp
+2026-12-20 18:32:25.288 Df healthd[32880:58c6e1] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 18:32:25.290 Df healthd[32880:58c6e1] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 18:32:25.469 Df healthd[32880:58c762] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 18:32:25.471 Df healthd[32880:58c762] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 18:32:25.475 Df healthd[32880:58c882] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 18:32:46.819 Df healthd[32880:58c85d] [com.apple.HealthKit:topics] <private>: Execute remote request for TopicRequestToken:4BF62A4C-F932-491F-A9CA-EFC943C25A90:nil
+2026-12-20 18:32:46.825 Df healthd[32880:58c882] [com.apple.HealthKit:topics] <private>: Execute remote request for TopicRequestToken:130844DB-51E4-4591-9736-D66A772D0490:ReadinessDataProvider
+2026-12-20 18:32:47.460 Df healthd[32880:58c889] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 18:32:47.465 Df healthd[32880:58c889] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 18:32:47.815 Df healthd[32880:58ca01] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 18:32:47.817 Df healthd[32880:58ca01] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 18:32:47.959 Df healthd[32880:58ca01] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier com.apple.NanoSleep.watchkitapp
+2026-12-20 18:34:20.312 Df healthd[32880:58cd75] [com.apple.HealthKit:data_collection] <HDClientDataCollectionTaskServer:0x7d64541000 com.apple.locationd: HKQuantityTypeIdentifierDistanceWalkingRunning>: remote_insertDatums:device:... called.
+2026-12-20 19:54:22.295 Df healthd[32880:599634] [com.apple.HealthKit:topics] <private>: Execute remote request for TopicRequestToken:AF5A31AD-91BF-4CC7-9BDE-C3D2AA867086:nil
+2026-12-20 19:54:22.329 Df healthd[32880:599844] [com.apple.HealthKit:topics] <private>: Execute remote request for TopicRequestToken:5F310754-8030-45E1-8DD4-CDC7FDB01C4A:ReadinessDataProvider
+2026-12-20 19:54:33.654 Df healthd[32880:599882] [com.apple.HealthKit:topics] <private>: Execute remote request for TopicRequestToken:209045EF-3F5B-4070-8568-2DE3068E5B0B:nil
+2026-12-20 19:54:33.654 Df healthd[32880:599882] [com.apple.HealthKit:topics] <private>: Execute remote request for TopicRequestToken:BF39E950-EAC4-45DD-BD41-D5F2749F0E2D:ReadinessDataProvider
+2026-12-20 19:54:34.836 Df healthd[32880:59988b] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 19:54:34.841 Df healthd[32880:59988b] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 19:54:34.967 Df healthd[32880:59977e] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 19:54:34.972 Df healthd[32880:59977e] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 19:54:34.984 Df healthd[32880:599776] [com.apple.HealthKit:workouts] Companion Workout Credit Manager run completed with success YES, error: (null)
+2026-12-20 19:54:34.987 Df healthd[32880:599631] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 19:54:34.989 Df healthd[32880:599631] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 19:54:35.787 Df healthd[32880:59978f] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier com.apple.NanoSleep.watchkitapp
+2026-12-20 19:54:35.845 Df healthd[32880:59977e] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 19:54:35.848 Df healthd[32880:59977e] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 19:54:36.238 Df healthd[32880:59977e] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 19:54:36.391 Df healthd[32880:59983d] [com.apple.HealthKit:infrastructure] [<HDFeatureAvailabilityStoreServer: 0x7d633a6280>] Using profile extension HDFeatureAvailabilityManager:OxygenSaturationRecordingCompanionAnalysis for feature OxygenSaturationRecordingCompanionAnalysis
+2026-12-20 19:54:36.394 Df healthd[32880:59988e] [com.apple.HealthKit:respiratory] [HDFeatureAvailabilityOnboardingEligibilityDeterminer:OxygenSaturationRecordingCompanionAnalysis] No onboarding completion found
+2026-12-20 19:54:36.500 Df healthd[32880:59987b] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 19:54:38.950 Df healthd[32880:599882] [com.apple.HealthKit:infrastructure] [<HDFeatureAvailabilityStoreServer: 0x7d633ac880>] Using profile extension HDFeatureAvailabilityManager:OxygenSaturationRecordingCompanionAnalysis for feature OxygenSaturationRecordingCompanionAnalysis
+2026-12-20 19:54:38.965 Df healthd[32880:59988a] [com.apple.HealthKit:respiratory] [HDFeatureAvailabilityOnboardingEligibilityDeterminer:OxygenSaturationRecordingCompanionAnalysis] No onboarding completion found
+2026-12-20 19:54:40.879 Df healthd[32880:59977e] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier com.apple.NanoSleep.watchkitapp
+2026-12-20 19:54:40.943 Df healthd[32880:599783] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier com.apple.NanoSleep.watchkitapp
+2026-12-20 19:54:41.320 Df healthd[32880:59977e] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier com.apple.NanoSleep.watchkitapp
+2026-12-20 19:54:41.418 Df healthd[32880:59991c] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier com.apple.NanoSleep.watchkitapp
+2026-12-20 19:54:42.637 Df healthd[32880:59977f] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 19:54:42.645 Df healthd[32880:59977f] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 19:54:43.192 Df healthd[32880:59977f] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 19:54:45.657 Df healthd[32880:59977e] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 19:54:45.661 Df healthd[32880:59977e] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 19:54:45.870 Df healthd[32880:59977e] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 19:54:47.368 Df healthd[32880:599846] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 19:54:47.369 Df healthd[32880:599846] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 19:54:47.678 Df healthd[32880:599846] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 19:54:47.679 Df healthd[32880:599846] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 19:54:47.901 Df healthd[32880:599633] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 19:54:47.911 Df healthd[32880:599633] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 19:54:48.502 Df healthd[32880:599633] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 19:54:49.906 Df healthd[32880:59978e] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 19:54:49.907 Df healthd[32880:59978e] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 19:54:53.615 Df healthd[32880:599783] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier com.apple.NanoSleep.watchkitapp
+2026-12-20 19:54:53.632 Df healthd[32880:599847] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier com.apple.NanoSleep.watchkitapp
+2026-12-20 19:54:53.692 Df healthd[32880:599882] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier com.apple.NanoSleep.watchkitapp
+2026-12-20 19:54:53.848 Df healthd[32880:59978e] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier com.apple.NanoSleep.watchkitapp
+2026-12-20 19:54:58.280 Df healthd[32880:59978e] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 19:54:58.280 Df healthd[32880:599783] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 19:54:58.282 Df healthd[32880:59978e] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 19:55:07.863 Df healthd[32880:59983d] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 19:55:07.871 Df healthd[32880:599a22] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 19:55:08.038 Df healthd[32880:59983d] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 19:55:08.125 Df healthd[32880:599604] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 19:55:08.525 Df healthd[32880:599bae] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 19:55:08.557 Df healthd[32880:599604] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 19:55:08.590 Df healthd[32880:599882] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 19:55:08.721 Df healthd[32880:599846] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 19:55:09.075 Df healthd[32880:599882] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 19:55:10.495 Df healthd[32880:599bbc] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier com.apple.private.health.localdevice
+2026-12-20 19:55:10.510 Df healthd[32880:599bbc] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier com.apple.private.health.localdevice
+2026-12-20 19:55:10.520 Df healthd[32880:599bbc] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier com.apple.private.health.localdevice
+2026-12-20 19:55:10.529 Df healthd[32880:599bbc] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier com.apple.private.health.localdevice
+2026-12-20 19:55:11.187 Df healthd[32880:599bbc] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier com.apple.private.health.localdevice
+2026-12-20 19:55:11.443 Df healthd[32880:599bbe] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 19:55:12.001 Df healthd[32880:599604] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 19:55:13.131 Df healthd[32880:599847] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 19:56:34.430 Df healthd[32880:599fb3] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 19:56:34.446 Df healthd[32880:599fb3] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 19:56:35.260 Df healthd[32880:599fb3] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 19:56:44.412 Df healthd[32880:59a147] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 19:56:44.449 Df healthd[32880:59a147] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 19:56:45.102 Df healthd[32880:59a0cd] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 19:56:45.140 Df healthd[32880:59a0cd] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 19:56:47.014 Df healthd[32880:59a0cd] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 19:56:47.014 Df healthd[32880:59a147] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 19:56:49.275 F  healthd[33472:59a228] [com.apple.HealthKit:plugin_loading] **** IMPROPER LOADING OF UIKIT BY HEALTHD PLUGIN *** (/System/Library/Health/Plugins/RemoteHeartRateStreamDaemonPlugin.bundle)
+2026-12-20 19:56:49.443 Df healthd[33472:59a228] [com.apple.HealthKit:sync] [mirroring] HDRapportMessenger: Registering Rapport requestID HKMirroredWorkoutSession
+2026-12-20 19:56:49.451 Df healthd[33472:59a228] [com.apple.HealthKit:sync] [mirroring] HDRapportMessenger: Registering Rapport requestID HKGymKitRemotePairing
+2026-12-20 19:56:49.451 Df healthd[33472:59a22b] [com.apple.rapport:CLinkClient] RegisterRequestID 'HKMirroredWorkoutSession'
+2026-12-20 19:56:49.452 Df healthd[33472:59a22b] [com.apple.xpc:connection] [0x79e10a4dc0] activating connection: mach=true listener=false peer=false name=com.apple.CompanionLink
+2026-12-20 19:56:49.453 Df healthd[33472:59a22b] [com.apple.rapport:CLinkClient] RegisterRequestID 'HKGymKitRemotePairing'
+2026-12-20 19:56:49.664 A  healthd[33472:59a22b] (NearField) registerForRemoteCallbacks
+2026-12-20 19:56:49.664 Df healthd[33472:59a22b] [com.apple.nfc:Logging] -[NFHWManagerCore _sync_registerRemoteCallbacksAndUpdateHWStateWithConnection:]:669 Callback UUID: 2D18776F-2907-4AE5-BAA1-2BB409BD36DD
+2026-12-20 19:56:49.668 A  healthd[33472:59a22b] (NearField) unregisterForRemoteCallbacks
+2026-12-20 19:56:49.668 Df healthd[33472:59a22b] [com.apple.nfc:Logging] -[NFHWManagerCore _sync_unregisterForRemoteCallbacksWithConnection:]:739 Callback UUID: 2D18776F-2907-4AE5-BAA1-2BB409BD36DD
+2026-12-20 19:56:49.668 A  healthd[33472:59a236] (NearField) unregisterForRemoteCallbacks
+2026-12-20 19:56:49.675 A  healthd[33472:59a236] (NearField) unregisterForRemoteCallbacks
+2026-12-20 19:56:49.687 Df healthd[33472:59a233] [com.apple.HealthKit:workouts] [mirroring]: Device found ID 'BBxGoNHD', IDS 'BBzijRPC', Nm 'BBFnrZUJ', Md 'BBPrVyjE', ADSID 'BBPafeDI', SV 'BBNXgNdC', OSV 'BBQksjyl', SF 0x80141 < BTPipe Companion DuetSync Owner >
+2026-12-20 19:56:49.770 Df healthd[33472:59a22b] [com.apple.NanoPreferencesSync:Framework] synchronizeUserDefaultsDomain: (com.apple.private.health.feature-properties.CardioFitness.companion); keys: (<private>); container: ((null)); appGroupContainer: ((null))
+2026-12-20 19:56:49.778 Df healthd[33472:59a22b] [com.apple.NanoPreferencesSync:Framework] synchronizeUserDefaultsDomain: (com.apple.private.health.feature-properties.AFibBurden.companion); keys: (<private>); container: ((null)); appGroupContainer: ((null))
+2026-12-20 19:56:49.797 Df healthd[33472:59a22b] [com.apple.NanoPreferencesSync:Framework] synchronizeUserDefaultsDomain: (com.apple.private.health.feature-properties.MenstrualCycles.companion); keys: (<private>); container: ((null)); appGroupContainer: ((null))
+2026-12-20 19:56:49.820 Df healthd[33472:59a22b] [com.apple.NanoPreferencesSync:Framework] synchronizeUserDefaultsDomain: (com.apple.private.health.feature-properties.OxygenSaturationRecording.companion); keys: (<private>); container: ((null)); appGroupContainer: ((null))
+2026-12-20 19:56:49.821 Df healthd[33472:59a22b] [com.apple.HealthKit:infrastructure] [HDPairedFeaturePropertiesSyncManager:OxygenSaturationRecordingCompanionAnalysis] Initiating NanoPreferencesSync of feature properties
+2026-12-20 19:56:49.858 Df healthd[33472:59a24d] [com.apple.Sleep:xpc] [HKSPXPCConnectionProvider.0x79e043e760] initializing with <HKSPXPCConnectionInfo: 0x79e0fe7880; machServiceName: com.apple.sleepd.sleepserver; remoteObjectInterface: <NSXPCInterface: 0x79e0fe7440>; exportedObject: <HKSPSleepStoreExportedObject: 0x79e12c2760>; exportedObjectInterface: <NSXPCInterface: 0x79e0fe4000>; requiredEntitlement: com.apple.private.sleepd>
+2026-12-20 19:56:49.906 A  healthd[33472:59a23e] (NearField) unregisterForRemoteCallbacks
+2026-12-20 19:56:49.908 A  healthd[33472:59a23e] (NearField) unregisterForRemoteCallbacks
+2026-12-20 19:56:49.915 Df healthd[33472:59a237] [com.apple.HealthKit:workouts] [mirroring] <HDWorkoutMirroringManager: 0x79e10ed6e0>: Deleting mirroring relaunch file if needed.
+2026-12-20 19:56:49.915 Df healthd[33472:59a237] [com.apple.HealthKit:workouts] [mirroring] HDWorkoutMirroringManager: Running session recovering.
+2026-12-20 19:56:49.915 Df healthd[33472:59a237] [com.apple.HealthKit:sync] [mirroring] HDRapportMessenger: Sending request [CCCA] <HKMirroredWorkoutSession-recoverSession> (0 bytes)
+2026-12-20 19:56:49.916 Df healthd[33472:59a233] [com.apple.rapport:CLinkClient] SendRequestID 'HKMirroredWorkoutSession', 3 keys, to rapport:rdid:PairedCompanion at high priority
+2026-12-20 19:56:49.920 Df healthd[33472:59a233] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier com.apple.private.health.localdevice
+2026-12-20 19:56:49.925 Df healthd[33472:59a233] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier com.apple.private.health.localdevice
+2026-12-20 19:56:49.929 Df healthd[33472:59a237] [com.apple.HealthKit:respiratory] [HDFeatureAvailabilityOnboardingEligibilityDeterminer:OxygenSaturationRecordingCompanionAnalysis] No onboarding completion found
+2026-12-20 19:56:49.937 Df healthd[33472:59a242] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier com.apple.private.health.localdevice
+2026-12-20 19:56:49.938 Df healthd[33472:59a242] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier com.apple.private.health.localdevice
+2026-12-20 19:56:49.942 Df healthd[33472:59a248] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier com.apple.private.health.localdevice
+2026-12-20 19:56:49.943 Df healthd[33472:59a248] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier com.apple.private.health.localdevice
+2026-12-20 19:56:49.944 Df healthd[33472:59a248] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier com.apple.private.health.localdevice
+2026-12-20 19:56:49.945 Df healthd[33472:59a248] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier com.apple.private.health.localdevice
+2026-12-20 19:56:49.945 Df healthd[33472:59a248] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier com.apple.private.health.localdevice
+2026-12-20 19:56:49.945 Df healthd[33472:59a248] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier com.apple.private.health.localdevice
+2026-12-20 19:56:50.026 Df healthd[33472:59a245] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 19:56:50.026 Df healthd[33472:59a242] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 19:56:50.038 Df healthd[33472:59a245] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 19:56:50.038 Df healthd[33472:59a242] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 19:56:50.286 Df healthd[33472:59a23e] [com.apple.HealthKit:respiratory] [HDFeatureAvailabilityOnboardingEligibilityDeterminer:OxygenSaturationRecordingCompanionAnalysis] No onboarding completion found
+2026-12-20 19:56:50.300 Df healthd[33472:59a23e] [com.apple.HealthKit:respiratory] [HDFeatureAvailabilityOnboardingEligibilityDeterminer:OxygenSaturationRecordingCompanionAnalysis] No onboarding completion found
+2026-12-20 19:56:50.302 Df healthd[33472:59a23e] [com.apple.HealthKit:respiratory] [<HDRPOxygenSaturationAnalyzer: 0x79e0e6f800>] Companion Analysis in enabled
+2026-12-20 19:56:50.506 Df healthd[33472:59a242] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 19:56:50.507 Df healthd[33472:59a245] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 19:56:50.749 Df healthd[33472:59a237] [com.apple.Sleep:xpc] [HKSPXPCConnectionProvider.0x79e0674780] initializing with <HKSPXPCConnectionInfo: 0x79e05ccf80; machServiceName: com.apple.sleepd.sleepserver; remoteObjectInterface: <NSXPCInterface: 0x79e0fe7440>; exportedObject: <HKSPSleepStoreExportedObject: 0x79e145cfd0>; exportedObjectInterface: <NSXPCInterface: 0x79e0fe4000>; requiredEntitlement: com.apple.private.sleepd>
+2026-12-20 19:56:51.085 Df healthd[33472:59a237] [com.apple.chrono:Subscriptions] [remoteDevices] Resubscribing to server if necessary
+2026-12-20 19:56:51.085 Df healthd[33472:59a237] [com.apple.chrono:Subscriptions] [remoteDevices] No server subscription necessary.
+2026-12-20 19:56:51.289 Df healthd[33472:59a248] [com.apple.HealthKit:heart_rate] [HDBackgroundFeatureDeliveryManager:HypertensionNotificationsV1] Not eligible for delivery in US, unsatisfied requirements: CapabilityIsSupportedOnActiveRemoteDevice
+2026-12-20 19:57:26.034 Df healthd[33472:59a424] [com.apple.HealthKit:sync] beginning sync session <HDNanoSyncSession:0x79df787900 uuid:5464801E-8D93-44AA-9A61-DD05F017DFA7 reason:"Remote requested sync"> with store <HDNanoSyncStore:0x79e0c8f780 "Watch8,2" (active) (standard account) registry-id:EEDEA7CB-9030-483A-8C47-30ECD58D3D0A device-id:9A19DD22-551A-4D7D-879D-366D7791F465>
+2026-12-20 19:57:26.034 Df healthd[33472:59a424] [com.apple.HealthKit:sync] beginning sync session <HDNanoSyncSession:0x79df787900 uuid:5464801E-8D93-44AA-9A61-DD05F017DFA7 reason:"Remote requested sync"> transaction 0 with store <HDNanoSyncStore:0x79e0c8f780 "Watch8,2" (active) (standard account) registry-id:EEDEA7CB-9030-483A-8C47-30ECD58D3D0A device-id:9A19DD22-551A-4D7D-879D-366D7791F465>
+2026-12-20 19:57:26.131 Df healthd[33472:59a424] [com.apple.HealthKit:medications] HDMedicationDoseEventSyncEntity: next 0 for start 0 session <HDNanoSyncSession:0x79df787900 uuid:5464801E-8D93-44AA-9A61-DD05F017DFA7 reason:"Remote requested sync"> predicate { AND :
+	<"data_provenances.sync_provenance" != 148>,
+	<"end_date" > 818816246.002502>
+}
+2026-12-20 19:57:26.175 Df healthd[33472:59a424] [com.apple.HealthKit:sync] finished sync session <HDNanoSyncSession:0x79df787900 uuid:5464801E-8D93-44AA-9A61-DD05F017DFA7 reason:"Remote requested sync"> in 0.141506s with 1 transactions; success=YES
+2026-12-20 19:58:06.469 Df healthd[33472:59a5ab] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 19:58:06.482 Df healthd[33472:59a5ab] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 19:58:06.704 Df healthd[33472:59a5ab] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 20:01:51.916 Df healthd[33472:59b259] [com.apple.HealthKit:data_collection] <HDClientDataCollectionTaskServer:0x79e053a380 com.apple.locationd: HKQuantityTypeIdentifierStepCount>: remote_insertDatums:device:... called.
+2026-12-20 20:01:51.920 Df healthd[33472:59b257] [com.apple.HealthKit:topics] <private>: Execute remote request for TopicRequestToken:8FC9F806-D935-4B98-BC68-DBF1C1A9FED0:nil
+2026-12-20 20:01:51.961 Df healthd[33472:59b25e] [com.apple.HealthKit:topics] <private>: Execute remote request for TopicRequestToken:9ACAB08B-FA31-4C77-913E-488AF07078DF:ReadinessDataProvider
+2026-12-20 20:01:51.963 Df healthd[33472:59b255] [com.apple.HealthKit:infrastructure] [<HDFeatureAvailabilityStoreServer: 0x79e0725a80>] Using profile extension HDFeatureAvailabilityManager:OxygenSaturationRecordingCompanionAnalysis for feature OxygenSaturationRecordingCompanionAnalysis
+2026-12-20 20:01:51.967 Df healthd[33472:59b255] [com.apple.HealthKit:infrastructure] [<HDFeatureAvailabilityStoreServer: 0x79e0727c40>] Using profile extension HDFeatureAvailabilityManager:OxygenSaturationRecordingCompanionAnalysis for feature OxygenSaturationRecordingCompanionAnalysis
+2026-12-20 20:01:51.968 Df healthd[33472:59b255] [com.apple.HealthKit:infrastructure] [<HDFeatureAvailabilityStoreServer: 0x79e0726400>] Using profile extension HDFeatureAvailabilityManager:OxygenSaturationRecordingCompanionAnalysis for feature OxygenSaturationRecordingCompanionAnalysis
+2026-12-20 20:01:51.969 Df healthd[33472:59b113] [com.apple.HealthKit:infrastructure] [<HDFeatureAvailabilityStoreServer: 0x79e0725a00>] Using profile extension HDFeatureAvailabilityManager:OxygenSaturationRecordingCompanionAnalysis for feature OxygenSaturationRecordingCompanionAnalysis
+2026-12-20 20:01:52.015 Df healthd[33472:59b113] [com.apple.HealthKit:respiratory] [HDFeatureAvailabilityOnboardingEligibilityDeterminer:OxygenSaturationRecordingCompanionAnalysis] No onboarding completion found
+2026-12-20 20:01:52.016 Df healthd[33472:59b113] [com.apple.HealthKit:respiratory] [HDFeatureAvailabilityOnboardingEligibilityDeterminer:OxygenSaturationRecordingCompanionAnalysis] No onboarding completion found
+2026-12-20 20:01:52.016 Df healthd[33472:59b113] [com.apple.HealthKit:respiratory] [HDFeatureAvailabilityOnboardingEligibilityDeterminer:OxygenSaturationRecordingCompanionAnalysis] No onboarding completion found
+2026-12-20 20:01:52.016 Df healthd[33472:59b113] [com.apple.HealthKit:respiratory] [HDFeatureAvailabilityOnboardingEligibilityDeterminer:OxygenSaturationRecordingCompanionAnalysis] No onboarding completion found
+2026-12-20 20:01:52.111 Df healthd[33472:59b113] [com.apple.HealthKit:respiratory] [HDFeatureAvailabilityOnboardingEligibilityDeterminer:OxygenSaturationRecordingCompanionAnalysis] No onboarding completion found
+2026-12-20 20:01:52.112 Df healthd[33472:59b113] [com.apple.HealthKit:respiratory] [HDFeatureAvailabilityOnboardingEligibilityDeterminer:OxygenSaturationRecordingCompanionAnalysis] No onboarding completion found
+2026-12-20 20:01:52.898 Df healthd[33472:59b1ef] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier com.apple.NanoSleep.watchkitapp
+2026-12-20 20:02:10.853 Df healthd[33472:59b3f7] [com.apple.HealthKit:topics] <private>: Execute remote request for TopicRequestToken:A259CA24-1B7A-4BD1-8E64-FC107A4CE482:nil
+2026-12-20 20:02:10.870 Df healthd[33472:59b3f7] [com.apple.HealthKit:topics] <private>: Execute remote request for TopicRequestToken:6FB83F9B-305C-44AF-92FC-2A5508F17D6D:ReadinessDataProvider
+2026-12-20 20:02:33.105 Df healthd[33472:59b52d] [com.apple.HealthKit:activity] CHCompanionWidgetSchedulingManager associations updated
+2026-12-20 20:02:35.270 Df healthd[33472:59b52d] [com.apple.HealthKit:topics] <private>: Execute remote request for TopicRequestToken:358FB474-28B0-4618-8CDE-8BAD78AE59F9:nil
+2026-12-20 20:02:35.279 Df healthd[33472:59b404] [com.apple.HealthKit:topics] <private>: Execute remote request for TopicRequestToken:393ED2D5-8BDD-4EAA-932B-3647A4233637:ReadinessDataProvider
+2026-12-20 20:02:35.692 Df healthd[33472:59b52c] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 20:02:35.704 Df healthd[33472:59b52c] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 20:02:36.439 Df healthd[33472:59b52c] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier com.apple.NanoSleep.watchkitapp
+2026-12-20 20:04:25.990 Df healthd[33472:59b9d8] [com.apple.HealthKit:topics] <private>: Execute remote request for TopicRequestToken:3D9B74D0-2671-47C5-87AB-B08A650C9482:nil
+2026-12-20 20:04:26.018 Df healthd[33472:59ba07] [com.apple.HealthKit:topics] <private>: Execute remote request for TopicRequestToken:3E55ED14-08A6-4D75-BC35-E0348352E8A5:ReadinessDataProvider
+2026-12-20 20:05:57.990 Df healthd[33472:59bf62] [com.apple.HealthKit:data_collection] <HDClientDataCollectionTaskServer:0x79e053a380 com.apple.locationd: HKQuantityTypeIdentifierStepCount>: remote_insertDatums:device:... called.
+2026-12-20 20:05:58.016 Df healthd[33472:59bf62] [com.apple.HealthKit:topics] <private>: Execute remote request for TopicRequestToken:15950370-966E-47F4-9995-843FD84F11BB:nil
+2026-12-20 20:05:58.033 Df healthd[33472:59c03b] [com.apple.HealthKit:topics] <private>: Execute remote request for TopicRequestToken:948FFCA1-D4AF-405A-B072-A7114DB3EAF6:ReadinessDataProvider
+2026-12-20 20:05:58.073 Df healthd[33472:59c03a] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 20:05:58.076 Df healthd[33472:59c03a] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 20:05:58.450 A  healthd[33472:59c086] (NearField) unregisterForRemoteCallbacks
+2026-12-20 20:05:58.848 Df healthd[33472:59bf98] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier com.apple.NanoSleep.watchkitapp
+2026-12-20 20:06:26.228 Df healthd[33472:59c144] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 20:06:26.241 Df healthd[33472:59c144] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 20:06:26.827 Df healthd[33472:59c144] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 20:11:17.044 Df healthd[33472:59cb90] [com.apple.HealthKit:data_collection] <HDClientDataCollectionTaskServer:0x79e053b080 com.apple.locationd: HKQuantityTypeIdentifierDistanceWalkingRunning>: remote_insertDatums:device:... called.
+2026-12-20 20:17:03.692 Df healthd[33472:59d9a4] [com.apple.rapport:CLinkClient] ### SendRequestID 'HKMirroredWorkoutSession' to <rapport:rdid:PairedCompanion> error: kTimeoutErr
+2026-12-20 20:17:03.693 Df healthd[33472:59d9a4] [com.apple.HealthKit:sync] [mirroring] HDRapportMessenger: Received response for request [CCCA]  (0 bytes)
+2026-12-20 20:17:03.693 E  healthd[33472:59d9a4] [com.apple.HealthKit:sync] [mirroring] HDRapportMessenger: Request :[missing name] failed with error: Error Domain=RPErrorDomain Code=-6722 "Request timed out" UserInfo={NSLocalizedDescription=Request timed out}
+2026-12-20 20:17:03.693 E  healthd[33472:59d9a4] [com.apple.HealthKit:workouts] [mirroring] HDWorkoutMirroringManager: Failed to recover mirrored workout session: Error Domain=com.apple.healthkit Code=300 "Remote device is unreachable" UserInfo={NSLocalizedDescription=Remote device is unreachable, NSUnderlyingError=0x79e1705c20 {Error Domain=RPErrorDomain Code=-6722 "Request timed out" UserInfo={NSLocalizedDescription=Request timed out}}}
+2026-12-20 20:19:47.571 Df healthd[33472:59e393] [com.apple.HealthKit:activity] CHCompanionWidgetSchedulingManager associations updated
+2026-12-20 20:19:47.571 E  healthd[33472:59e393] [com.apple.HealthKit:activity] <CHCompanionWidgetSchedulingManager: 0x79e118c740>: Associations Updated, workout's end date Wed Dec 17 17:23:18 2025 is older than lower bound of query range Sat Oct 24 21:19:47 2026
+2026-12-20 20:19:47.580 Df healthd[33472:59e390] [com.apple.HealthKit:query] <HDObserverQueryServer 32BC40 (com.apple.routined:28533) QoS=Default state=Running>: associationsUpdated: (
+    "5AD435D8-EB20-4A41-BD77-9C9C8E9C58C7 6 appleEffortScore (26.1), \134"Watch7,13\134" (26.1) \134"Apple Watch\134" metadata: {\134n    \134"_HKPrivateMetadataKeySessionUUID\134" = \134"E4B8FFC9-9479-496B-B9EE-12D8170B897D\134";\134n    \134"_HKPrivateMetadataKeyWorkoutActivityUUID\134" = \134"E4B8FFC9-9479-496B-B9EE-12D8170B897D\134";\134n} (2026-01-02 19:49:13 -0500 - 2026-01-02 20:28:14 -0500)",
+    "<HKWorkout> (52) A75806E9-A26A-44FC-92BF-A977EBA70E61  (26.1), \134"Watch7,13\134" (26.1) \134"Apple Watch\134" metadata: {\134n    HKAverageMETs = \134"5.32119 kcal/hr\134\134U00b7kg\134";\134n    HKElevationAscended = \134"2501 cm\134";\134n    HKIndoorWorkout = 0;\134n    HKTimeZone = \134"America/New_York\134";\134n    HKWeatherHumidity = \134"6500 %\134";\134n    HKWeatherTemperature = \134"37.5052 degF\134";\134n    \134"_HKPrivateMetadataKeyFastestPace\134" = \134"3.828236692196392\134";\134n    \134"_HKPrivateMetadataKeyMirroredWorkout\134" = 1;\134n    \134"_HKPrivateMetadataKeySessionID\134" = \134"E4B8FFC9-9479-496B-B9EE-12D8170B897D\134";\134n    , anchor: <decode: missing data>
+2026-12-20 20:19:47.580 Df healthd[33472:59e390] [com.apple.HealthKit:activity] CHCompanionWidgetSchedulingManager associations updated
+2026-12-20 20:19:47.580 E  healthd[33472:59e390] [com.apple.HealthKit:activity] <CHCompanionWidgetSchedulingManager: 0x79e118c740>: Associations Updated, workout's end date Fri Jan  2 20:26:48 2026 is older than lower bound of query range Sat Oct 24 21:19:47 2026
+2026-12-20 20:19:47.589 Df healthd[33472:59e390] [com.apple.HealthKit:activity] CHCompanionWidgetSchedulingManager associations updated
+2026-12-20 20:19:47.589 E  healthd[33472:59e390] [com.apple.HealthKit:activity] <CHCompanionWidgetSchedulingManager: 0x79e118c740>: Associations Updated, workout's end date Tue Oct 28 09:31:01 2025 is older than lower bound of query range Sat Oct 24 21:19:47 2026
+2026-12-20 20:19:47.604 Df healthd[33472:59e393] [com.apple.HealthKit:activity] CHCompanionWidgetSchedulingManager associations updated
+2026-12-20 20:19:47.622 Df healthd[33472:59e393] [com.apple.HealthKit:activity] CHCompanionWidgetSchedulingManager associations updated
+2026-12-20 20:19:47.629 Df healthd[33472:59e393] [com.apple.HealthKit:query] <HDObserverQueryServer 32BC40 (com.apple.routined:28533) QoS=Default state=Running>: associationsUpdated: (
+    "0EF157C1-3C6C-46E4-A62A-C3C4BAD883CC 4 appleEffortScore (26.1), \134"Watch7,13\134" (26.1) \134"Apple Watch\134" metadata: {\134n    \134"_HKPrivateMetadataKeySessionUUID\134" = \134"1DB113F1-F7A4-4E47-9314-9B50BFDFE55E\134";\134n    \134"_HKPrivateMetadataKeyWorkoutActivityUUID\134" = \134"1DB113F1-F7A4-4E47-9314-9B50BFDFE55E\134";\134n} (2025-12-16 18:09:17 -0500 - 2025-12-16 18:20:48 -0500)",
+    "<HKWorkout> (52) 2CCAFC10-ED4B-4F97-B49E-7B5549251859  (26.1), \134"Watch7,13\134" (26.1) \134"Apple Watch\134" metadata: {\134n    HKAverageMETs = \134"6.12038 kcal/hr\134\134U00b7kg\134";\134n    HKElevationAscended = \134"1554 cm\134";\134n    HKIndoorWorkout = 0;\134n    HKTimeZone = \134"America/New_York\134";\134n    HKWeatherHumidity = \134"5200 %\134";\134n    HKWeatherTemperature = \134"41.8703 degF\134";\134n    \134"_HKPrivateMetadataKeyFastestPace\134" = \134"2.661701563271435\134";\134n    \134"_HKPrivateMetadataKeyMirroredWorkout\134" = 1;\134n    \134"_HKPrivateMetadataKeySessionID\134" = \134"1DB113F1-F7A4-4E47-9314-9B50BFDFE55E\134";\134n    , anchor: <decode: missing data>
+2026-12-20 20:19:47.629 Df healthd[33472:59e393] [com.apple.HealthKit:activity] CHCompanionWidgetSchedulingManager associations updated
+2026-12-20 20:19:47.629 E  healthd[33472:59e393] [com.apple.HealthKit:activity] <CHCompanionWidgetSchedulingManager: 0x79e118c740>: Associations Updated, workout's end date Tue Dec 16 18:20:46 2025 is older than lower bound of query range Sat Oct 24 21:19:47 2026
+2026-12-20 20:19:47.630 Df healthd[33472:59e393] [com.apple.HealthKit:activity] CHCompanionWidgetSchedulingManager associations updated
+2026-12-20 20:19:47.630 E  healthd[33472:59e393] [com.apple.HealthKit:activity] <CHCompanionWidgetSchedulingManager: 0x79e118c740>: Associations Updated, workout's end date Thu Nov  6 18:52:59 2025 is older than lower bound of query range Sat Oct 24 21:19:47 2026
+2026-12-20 20:19:47.630 Df healthd[33472:59e393] [com.apple.HealthKit:query] <HDObserverQueryServer 32BC40 (com.apple.routined:28533) QoS=Default state=Running>: associationsUpdated: (
+    "08F54EEB-6F76-430A-9013-2F29192E0CE4 3 appleEffortScore (26.6), \134"Watch7,13\134" (26.6) \134"Apple Watch\134" metadata: {\134n    \134"_HKPrivateMetadataKeySessionUUID\134" = \134"203E6D0A-F264-4432-BA17-46AAE7F98C68\134";\134n    \134"_HKPrivateMetadataKeyWorkoutActivityUUID\134" = \134"203E6D0A-F264-4432-BA17-46AAE7F98C68\134";\134n} (2026-09-15 19:51:11 -0400 - 2026-09-15 20:32:44 -0400)",
+    "<HKWorkout> (52) BCF270EB-41E5-41C1-98A7-16B3D4E573DE  (26.6), \134"Watch7,13\134" (26.6) \134"Apple Watch\134" metadata: {\134n    HKAverageMETs = \134"4.02612 kcal/hr\134\134U00b7kg\134";\134n    HKElevationAscended = \134"1824 cm\134";\134n    HKIndoorWorkout = 0;\134n    HKTimeZone = \134"America/Toronto\134";\134n    HKWeatherHumidity = \134"7400 %\134";\134n    HKWeatherTemperature = \134"62.2845 degF\134";\134n    \134"_HKPrivateMetadataKeyFastestPace\134" = \134"1.60968295857013\134";\134n    \134"_HKPrivateMetadataKeyMirroredWorkout\134" = 1;\134n    \134"_HKPrivateMetadataKeySessionID\134" = \134"203E6D0A-F264-4432-BA17-46AAE7F98C68\134";\134n    \134", anchor: <decode: missing data>
+2026-12-20 20:19:47.630 Df healthd[33472:59e393] [com.apple.HealthKit:activity] CHCompanionWidgetSchedulingManager associations updated
+2026-12-20 20:19:47.630 E  healthd[33472:59e393] [com.apple.HealthKit:activity] <CHCompanionWidgetSchedulingManager: 0x79e118c740>: Associations Updated, workout's end date Tue Sep 15 20:32:41 2026 is older than lower bound of query range Sat Oct 24 21:19:47 2026
+2026-12-20 20:19:47.631 Df healthd[33472:59e393] [com.apple.HealthKit:activity] CHCompanionWidgetSchedulingManager associations updated
+2026-12-20 20:19:47.637 Df healthd[33472:59e393] [com.apple.HealthKit:activity] CHCompanionWidgetSchedulingManager associations updated
+2026-12-20 20:19:47.637 E  healthd[33472:59e393] [com.apple.HealthKit:activity] <CHCompanionWidgetSchedulingManager: 0x79e118c740>: Associations Updated, workout's end date Wed Dec 17 08:21:40 2025 is older than lower bound of query range Sat Oct 24 21:19:47 2026
+2026-12-20 20:19:47.639 Df healthd[33472:59e393] [com.apple.HealthKit:activity] CHCompanionWidgetSchedulingManager associations updated
+2026-12-20 20:19:47.648 Df healthd[33472:59e393] [com.apple.HealthKit:activity] CHCompanionWidgetSchedulingManager associations updated
+2026-12-20 20:19:47.658 Df healthd[33472:59e393] [com.apple.HealthKit:query] <HDObserverQueryServer 32BC40 (com.apple.routined:28533) QoS=Default state=Running>: associationsUpdated: (
+    "366C8A3D-65DE-47FB-9E85-0E271ECBC85B 4 appleEffortScore (26.0), \134"Watch7,13\134" (26.0) \134"Apple Watch\134" metadata: {\134n    \134"_HKPrivateMetadataKeySessionUUID\134" = \134"364DC7BA-13D0-4CAF-8C67-925173FF6A2C\134";\134n    \134"_HKPrivateMetadataKeyWorkoutActivityUUID\134" = \134"364DC7BA-13D0-4CAF-8C67-925173FF6A2C\134";\134n} (2025-10-18 15:05:40 -0400 - 2025-10-18 15:26:12 -0400)",
+    "<HKWorkout> (52) 993C509C-6805-438C-9201-2632EFFB6585  (26.0), \134"Watch7,13\134" (26.0) \134"Apple Watch\134" metadata: {\134n    HKAverageMETs = \134"4.80378 kcal/hr\134\134U00b7kg\134";\134n    HKElevationAscended = \134"618 cm\134";\134n    HKIndoorWorkout = 0;\134n    HKTimeZone = \134"America/New_York\134";\134n    HKWeatherHumidity = \134"4400 %\134";\134n    HKWeatherTemperature = \134"65.3136 degF\134";\134n    \134"_HKPrivateMetadataKeyFastestPace\134" = \134"1.805737232965997\134";\134n    \134"_HKPrivateMetadataKeyMirroredWorkout\134" = 1;\134n    \134"_HKPrivateMetadataKeySessionID\134" = \134"364DC7BA-13D0-4CAF-8C67-925173FF6A2C\134";\134n    \134, anchor: <decode: missing data>
+2026-12-20 20:19:47.658 Df healthd[33472:59e393] [com.apple.HealthKit:activity] CHCompanionWidgetSchedulingManager associations updated
+2026-12-20 20:19:47.658 E  healthd[33472:59e393] [com.apple.HealthKit:activity] <CHCompanionWidgetSchedulingManager: 0x79e118c740>: Associations Updated, workout's end date Sat Oct 18 15:26:09 2025 is older than lower bound of query range Sat Oct 24 21:19:47 2026
+2026-12-20 20:19:47.659 Df healthd[33472:59e393] [com.apple.HealthKit:query] <HDObserverQueryServer 32BC40 (com.apple.routined:28533) QoS=Default state=Running>: associationsUpdated: (
+    "8F2AF50E-EB69-4CB2-BA64-E70956D7D04E 3 appleEffortScore (26.2), \134"Watch7,13\134" (26.2) \134"Apple Watch\134" metadata: {\134n    \134"_HKPrivateMetadataKeySessionUUID\134" = \134"BAFB4159-A39F-49C8-AB18-2A8613DD65FC\134";\134n    \134"_HKPrivateMetadataKeyWorkoutActivityUUID\134" = \134"BAFB4159-A39F-49C8-AB18-2A8613DD65FC\134";\134n} (2026-01-08 17:10:53 -0500 - 2026-01-08 17:32:05 -0500)",
+    "<HKWorkout> (52) 6AC7AAA9-54D8-4894-A9A5-FD8C574833F6  (26.2), \134"Watch7,13\134" (26.2) \134"Apple Watch\134" metadata: {\134n    HKAverageMETs = \134"4.36641 kcal/hr\134\134U00b7kg\134";\134n    HKElevationAscended = \134"270 cm\134";\134n    HKIndoorWorkout = 0;\134n    HKTimeZone = \134"America/New_York\134";\134n    HKWeatherHumidity = \134"7500 %\134";\134n    HKWeatherTemperature = \134"76.8996 degF\134";\134n    \134"_HKPrivateMetadataKeyFastestPace\134" = \134"3.028700649267501\134";\134n    \134"_HKPrivateMetadataKeyMirroredWorkout\134" = 1;\134n    \134"_HKPrivateMetadataKeySessionID\134" = \134"BAFB4159-A39F-49C8-AB18-2A8613DD65FC\134";\134n    \134, anchor: <decode: missing data>
+2026-12-20 20:19:47.659 Df healthd[33472:59e393] [com.apple.HealthKit:activity] CHCompanionWidgetSchedulingManager associations updated
+2026-12-20 20:19:47.659 E  healthd[33472:59e393] [com.apple.HealthKit:activity] <CHCompanionWidgetSchedulingManager: 0x79e118c740>: Associations Updated, workout's end date Thu Jan  8 17:32:04 2026 is older than lower bound of query range Sat Oct 24 21:19:47 2026
+2026-12-20 20:19:47.661 Df healthd[33472:59e393] [com.apple.HealthKit:activity] CHCompanionWidgetSchedulingManager associations updated
+2026-12-20 20:19:47.669 Df healthd[33472:59e393] [com.apple.HealthKit:activity] CHCompanionWidgetSchedulingManager associations updated
+2026-12-20 20:19:47.676 Df healthd[33472:59e393] [com.apple.HealthKit:activity] CHCompanionWidgetSchedulingManager associations updated
+2026-12-20 20:19:47.684 Df healthd[33472:59e393] [com.apple.HealthKit:activity] CHCompanionWidgetSchedulingManager associations updated
+2026-12-20 20:19:47.690 Df healthd[33472:59e393] [com.apple.HealthKit:activity] CHCompanionWidgetSchedulingManager associations updated
+2026-12-20 20:19:47.696 Df healthd[33472:59e393] [com.apple.HealthKit:activity] CHCompanionWidgetSchedulingManager associations updated
+2026-12-20 20:19:47.703 Df healthd[33472:59e393] [com.apple.HealthKit:activity] CHCompanionWidgetSchedulingManager associations updated
+2026-12-20 20:19:47.709 Df healthd[33472:59e393] [com.apple.HealthKit:activity] CHCompanionWidgetSchedulingManager associations updated
+2026-12-20 20:19:47.715 Df healthd[33472:59e393] [com.apple.HealthKit:activity] CHCompanionWidgetSchedulingManager associations updated
+2026-12-20 20:19:47.715 E  healthd[33472:59e393] [com.apple.HealthKit:activity] <CHCompanionWidgetSchedulingManager: 0x79e118c740>: Associations Updated, workout's end date Wed Nov  5 09:06:20 2025 is older than lower bound of query range Sat Oct 24 21:19:47 2026
+2026-12-20 20:19:47.715 Df healthd[33472:59e393] [com.apple.HealthKit:activity] CHCompanionWidgetSchedulingManager associations updated
+2026-12-20 20:19:47.722 Df healthd[33472:59e393] [com.apple.HealthKit:activity] CHCompanionWidgetSchedulingManager associations updated
+2026-12-20 20:19:47.730 Df healthd[33472:59e393] [com.apple.HealthKit:activity] CHCompanionWidgetSchedulingManager associations updated
+2026-12-20 20:19:47.736 Df healthd[33472:59e393] [com.apple.HealthKit:activity] CHCompanionWidgetSchedulingManager associations updated
+2026-12-20 20:19:47.743 Df healthd[33472:59e393] [com.apple.HealthKit:activity] CHCompanionWidgetSchedulingManager associations updated
+2026-12-20 20:19:47.752 Df healthd[33472:59e393] [com.apple.HealthKit:activity] CHCompanionWidgetSchedulingManager associations updated
+2026-12-20 20:19:47.758 Df healthd[33472:59e393] [com.apple.HealthKit:activity] CHCompanionWidgetSchedulingManager associations updated
+2026-12-20 20:19:47.765 Df healthd[33472:59e393] [com.apple.HealthKit:activity] CHCompanionWidgetSchedulingManager associations updated
+2026-12-20 20:19:47.771 Df healthd[33472:59e393] [com.apple.HealthKit:activity] CHCompanionWidgetSchedulingManager associations updated
+2026-12-20 20:19:47.778 Df healthd[33472:59e393] [com.apple.HealthKit:activity] CHCompanionWidgetSchedulingManager associations updated
+2026-12-20 20:19:47.784 Df healthd[33472:59e393] [com.apple.HealthKit:activity] CHCompanionWidgetSchedulingManager associations updated
+2026-12-20 20:19:53.485 Df healthd[33472:59e487] [com.apple.HealthKit:infrastructure] [<HDFeatureAvailabilityStoreServer: 0x79e0662140>] Using profile extension HDFeatureAvailabilityManager:OxygenSaturationRecordingCompanionAnalysis for feature OxygenSaturationRecordingCompanionAnalysis
+2026-12-20 20:19:53.486 Df healthd[33472:59e487] [com.apple.HealthKit:respiratory] [HDFeatureAvailabilityOnboardingEligibilityDeterminer:OxygenSaturationRecordingCompanionAnalysis] No onboarding completion found
+2026-12-20 20:19:54.404 Df healthd[33472:59e2f3] [com.apple.HealthKit:infrastructure] [<HDFeatureAvailabilityStoreServer: 0x79df5d37c0>] Using profile extension HDFeatureAvailabilityManager:OxygenSaturationRecordingCompanionAnalysis for feature OxygenSaturationRecordingCompanionAnalysis
+2026-12-20 20:19:54.416 Df healthd[33472:59e4eb] [com.apple.HealthKit:respiratory] [HDFeatureAvailabilityOnboardingEligibilityDeterminer:OxygenSaturationRecordingCompanionAnalysis] No onboarding completion found
+2026-12-20 20:19:55.569 Df healthd[33472:59e4ea] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier com.apple.NanoSleep.watchkitapp
+2026-12-20 20:19:55.744 Df healthd[33472:59e390] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier com.apple.NanoSleep.watchkitapp
+2026-12-20 20:19:55.757 Df healthd[33472:59e487] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier com.apple.NanoSleep.watchkitapp
+2026-12-20 20:20:00.595 Df healthd[33472:59e4eb] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 20:20:00.598 Df healthd[33472:59e2f0] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 20:20:00.598 Df healthd[33472:59e4eb] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 20:23:48.430 Df healthd[33472:59f22d] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 20:23:48.446 Df healthd[33472:59f22d] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 20:23:49.848 Df healthd[33472:59f22d] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 20:24:03.797 Df healthd[33472:59f3b3] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 20:24:03.828 Df healthd[33472:59f3b3] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 20:24:08.567 Df healthd[33472:59f3b3] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 20:28:10.274 Df healthd[33472:5a0163] [com.apple.HealthKit:topics] <private>: Execute remote request for TopicRequestToken:30BC6F5D-42B5-408A-9B13-7E5BEE7455CC:nil
+2026-12-20 20:28:10.318 Df healthd[33472:5a01a1] [com.apple.HealthKit:topics] <private>: Execute remote request for TopicRequestToken:E4307E12-8C5A-49DB-B261-904341995F7A:ReadinessDataProvider
+2026-12-20 20:28:10.401 Df healthd[33472:5a01ac] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 20:28:10.479 Df healthd[33472:5a01ac] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 20:28:11.127 Df healthd[33472:5a01e9] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 20:28:11.129 Df healthd[33472:5a01e9] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier <private>
+2026-12-20 20:28:11.279 Df healthd[33472:5a0197] [com.apple.HealthKit:database] Couldn't find application proxy for companion bundle identifier com.apple.NanoSleep.watchkitapp
+==========
+/Users/anish.patel/Desktop/phone.logarchive
+==========
