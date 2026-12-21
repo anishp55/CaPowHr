@@ -50,6 +50,7 @@ recovery, zone data saved in Fitness (FTP ≈ 91 W zones).
   | 4 | `watch-zones` | Custom power zones, live zones, Cycling Power read (one PR with #5) | 2 |
   | 5 | `ios-companion` | iPhone app, mirroring, start from phone, stand-in, UI tests | 1, 3, 4 |
   `app-identity` goes first: once it's on `main`, the Mac's gitignored `Config/Identity.local.xcconfig` (owner's team and prefix) builds every later slice as the owner's app. Ask the maintainer before #5 (reverses their 2026-09-03 watch-only decision). #4 and #5 go as one PR (`watch-zones` + `ios-companion`): the watch's FTP comes only from the iPhone, so zones alone would read "FTP pending". After each upstream merge: Sync fork, merge `main` into `dev`.
+- [ ] `feature/mirroring-recovery` from `dev` (spec approved 2026-12-21: retry/probe/WatchConnectivity fallback, phone asks the watch to mirror, watch ride-log file; device findings `docs/diag/mirroring-recovery/findings.txt`). Red tests and stubs pushed; red run handed to Codex.
 - [ ] `feature/phone-controls` from `dev` (draft ACs: `docs/specs/phone-controls-draft.md`), plus the power-zone colour lag and the mirroring-disconnect known issue.
 
 ### 📋 Backlog / Later
