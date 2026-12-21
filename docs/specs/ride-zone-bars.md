@@ -9,7 +9,7 @@ The phone's ride screen shows 10-minute line graphs for power and heart rate. Th
 ## Acceptance criteria
 **Pure** (`Shared/`)
 
-1. AC1: `ZoneTimer` counts ride seconds (pauses excluded, because it is fed the ride's elapsed time) since the zone was entered. A different zone, or none, restarts it; the same zone keeps it. No zone gives nil.
+1. AC1: `ZoneTimer` gives the total ride seconds (pauses excluded, because it is fed the ride's elapsed time) spent in the current zone over the whole ride: leaving a zone keeps its total and coming back continues it (owner, 2026-12-21, round 5). Time with no zone isn't counted. No zone gives nil; reset clears every total.
 2. AC2: `ZoneBarModel.power` has 7 blocks in `ZonePalette.power`, `heartRate` 5 in `ZonePalette.heartRate`. The current block is the zone's index − 1, clamped to the bar; no zone means no current block.
 3. AC3: `CompanionFormatter.zoneTime` reads like the ride timer ("4:12", "1:02:05"), "--" with none. `percentOfFTP` gives "87%" (rounded) and nil without watts or a positive FTP; `ftp` gives "FTP 210 W" or nil.
 
@@ -21,6 +21,7 @@ The phone's ride screen shows 10-minute line graphs for power and heart rate. Th
 
 5. AC4 (portrait, mockup 1): power block on bike rides (big watts; 7-block bar, current block tall with a bolt and "ZONE n", others dimmed; time in zone left; "FTP n W" and "% of FTP" right, left out without an FTP), then the heart-rate block (big bpm; 5-block bar with a heart and "ZONE n"; time in zone left; ride average HR right), then the existing grid. Rows, runs and walks keep speed as the big number with no bar. The line graphs are removed.
 6. AC5 (landscape, mockup 3): three columns: power (or speed), heart rate, and a box listing Time, cadence, speed (or power), distance and kcal. The iOS app allows landscape.
+8. AC8: (round 5) Snapshots that arrive more than 3 s after they were sent are backlog from the background and are skipped; from each delivery only the newest current snapshot is applied, so the screen jumps to now instead of replaying.
 7. AC7: The locked iOS UI test passes unchanged: the bars carry the graphs' identifiers (`hero.graph`, `hr.graph`), and `hero.zone`/`hr.zone` and the value labels keep their text ("Z4", "182 W", "148 bpm").
 
 ## Out of scope
@@ -46,4 +47,5 @@ The phone's ride screen shows 10-minute line graphs for power and heart rate. Th
 - Branched from `feature/effort-score`.
 - Round 2 (owner, 2026-12-21, from the round-1 screenshots): the current block took the whole bar, so block widths are now set explicitly (current 2.6× the others); the landscape metrics box is wider with larger text. The demo feed now sends zone times, average HR and an FTP of 200 so simulator screenshots show them.
 - Round 3 (owner, 2026-12-21): blocks step up like stairs, zone 1 at 35% of the bar's height rising evenly to 100% for the top zone; the current block keeps its step height, wider and in full colour.
+- Round 5 (owner, 2026-12-21, after a ride): round-4 sizing kept (stairs made the current zone small in low zones); time in zone is the ride total per zone (AC1 changed, tests not yet locked); backlog skipping (AC8).
 - Round 4 (owner, 2026-12-21: "replicate Apple Fitness's sizing"): replaces round 3's stairs. Measured from the owner's Apple Watch screenshot: current zone full height and 2.5× as wide as the others; the others equal, 23% of its height. Apple's view doesn't step.

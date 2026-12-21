@@ -23,17 +23,23 @@ struct RideZoneDisplayTests {
         #expect(timer.seconds(atElapsed: 160) == 60)
     }
 
-    @Test("AC1: a new zone restarts the count; the same zone keeps it")
-    func ac1_resetsOnZoneChange() {
+    @Test("AC1: each zone keeps its total for the ride; coming back continues it")
+    func ac1_totalPerZone() {
         var timer = ZoneTimer()
         timer.update(zone: 3, atElapsed: 100)
         timer.update(zone: 3, atElapsed: 130)
         #expect(timer.seconds(atElapsed: 140) == 40)
         timer.update(zone: 4, atElapsed: 150)
         #expect(timer.seconds(atElapsed: 170) == 20)
+        // Back to zone 3: 50 s from before (100–150) plus 10 s now.
+        timer.update(zone: 3, atElapsed: 180)
+        #expect(timer.seconds(atElapsed: 190) == 60)
+        // And zone 4 kept its 30 s (150–180).
+        timer.update(zone: 4, atElapsed: 200)
+        #expect(timer.seconds(atElapsed: 200) == 30)
     }
 
-    @Test("AC1: no zone gives no time; reset clears it")
+    @Test("AC1: no zone gives no time and isn't counted; reset clears every total")
     func ac1_noZone() {
         var timer = ZoneTimer()
         #expect(timer.seconds(atElapsed: 10) == nil)
@@ -41,8 +47,9 @@ struct RideZoneDisplayTests {
         #expect(timer.seconds(atElapsed: 20) == 10)
         timer.update(zone: nil, atElapsed: 30)
         #expect(timer.seconds(atElapsed: 40) == nil)
+        // Time with no zone isn't counted; zone 2 continues from 20 s.
         timer.update(zone: 2, atElapsed: 50)
-        #expect(timer.seconds(atElapsed: 55) == 5)
+        #expect(timer.seconds(atElapsed: 55) == 25)
         timer.reset()
         #expect(timer.zoneIndex == nil)
         #expect(timer.seconds(atElapsed: 60) == nil)
@@ -116,5 +123,41 @@ struct RideZoneDisplayTests {
         let roundTrip = try #require(LiveRideSnapshot.decode(full.encoded()))
         #expect(roundTrip == full)
         #expect(roundTrip.v == 1)
+    }
+
+    // MARK: - AC8: catching up after the background
+
+    @Test("AC8: a snapshot more than 3 s old on arrival is backlog and skipped")
+    func ac8_backlog() {
+        let now = Date(timeIntervalSinceReferenceDate: 800_000_000)
+        func snapshot(age: TimeInterval) -> LiveRideSnapshot {
+            LiveRideSnapshot(sentAt: now.addingTimeInterval(-age), workoutType: "indoorCycle",
+                             distanceUnit: "miles", isPaused: false, elapsedSeconds: 60,
+                             powerWatts: nil, heartRateBpm: nil, cadenceRpm: nil, speedMps: nil,
+                             distanceMeters: nil, activeKcal: nil, hrZone: nil, powerZone: nil,
+                             powerZoneStatus: .unavailable)
+        }
+        #expect(!CompanionRideState.isBacklog(snapshot(age: 0.5), at: now))
+        #expect(!CompanionRideState.isBacklog(snapshot(age: 3), at: now))
+        #expect(CompanionRideState.isBacklog(snapshot(age: 3.1), at: now))
+        #expect(CompanionRideState.isBacklog(snapshot(age: 40), at: now))
+        // A watch clock slightly ahead is not backlog.
+        #expect(!CompanionRideState.isBacklog(snapshot(age: -1), at: now))
+    }
+
+    @Test("AC8: from a batch, only the newest current snapshot is applied")
+    func ac8_newestOfBatch() {
+        let now = Date(timeIntervalSinceReferenceDate: 800_000_000)
+        func snapshot(age: TimeInterval) -> LiveRideSnapshot {
+            LiveRideSnapshot(sentAt: now.addingTimeInterval(-age), workoutType: "indoorCycle",
+                             distanceUnit: "miles", isPaused: false, elapsedSeconds: 60 - age,
+                             powerWatts: nil, heartRateBpm: nil, cadenceRpm: nil, speedMps: nil,
+                             distanceMeters: nil, activeKcal: nil, hrZone: nil, powerZone: nil,
+                             powerZoneStatus: .unavailable)
+        }
+        let batch = [snapshot(age: 30), snapshot(age: 2), snapshot(age: 1), snapshot(age: 20)]
+        #expect(CompanionRideState.toApply(batch, at: now) == [snapshot(age: 1)])
+        #expect(CompanionRideState.toApply([snapshot(age: 30), snapshot(age: 10)], at: now).isEmpty)
+        #expect(CompanionRideState.toApply([], at: now).isEmpty)
     }
 }

@@ -48,6 +48,18 @@ struct CompanionRideState: Equatable {
 
     /// Applies a snapshot unless it isn't newer than the last applied one
     /// (AC7) or the ride has already ended.
+    /// Arrival older than this is backlog from the background (ride-zone-bars AC8).
+    static let backlogAge: TimeInterval = 3
+
+    /// True if the snapshot was sent more than `backlogAge` before `date`.
+    /// RED-PHASE STUB.
+    static func isBacklog(_ snapshot: LiveRideSnapshot, at date: Date) -> Bool { false }
+
+    /// From one delivery, the snapshots to apply: only the newest that isn't
+    /// backlog, so the screen jumps to now instead of replaying (AC8).
+    /// RED-PHASE STUB.
+    static func toApply(_ batch: [LiveRideSnapshot], at date: Date) -> [LiveRideSnapshot] { batch }
+
     mutating func receive(_ snapshot: LiveRideSnapshot, at date: Date) {
         if case .ended = phase { return }
         if let last = lastAppliedSentAt, snapshot.sentAt <= last { return }
