@@ -33,6 +33,8 @@ enum CompanionDemoFeed {
         timer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { t in
             second += 1
             let now = Date()
+            // The app's own zone context (no FTP in the simulator) would clear it.
+            session.ftpWatts = 200
             if second >= endAt {
                 session.applyDemo { $0.sessionEnded() }
                 t.invalidate()
