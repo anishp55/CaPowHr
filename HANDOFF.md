@@ -1,6 +1,9 @@
-# HANDOFF — ride-zone-bars: round 2 (bar widths, landscape box) (Codex)
+# HANDOFF — ride-zone-bars: round 3 (stair-step bars) (Codex)
 
-## Round 2 (do this; the parts below were done in round 1)
+## Round 3 (do this; same steps as round 2, logs as `ride-zone-bars-round3.log`)
+The bars now step up like stairs (zone 1 lowest). Repeat the round-2 steps below at the branch head.
+
+## Round 2 (done)
 The owner rides soon. In order, without asking:
 1. `git fetch origin`, `git switch feature/ride-zone-bars`, `git pull`. Clean status.
 2. `VERIFY_UI=1 scripts/verify.sh`. Expect PASS: unit **143 passed**, watch UI 3, iOS UI 2.
