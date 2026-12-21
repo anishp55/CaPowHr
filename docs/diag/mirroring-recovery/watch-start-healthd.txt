@@ -1,0 +1,687 @@
+Timestamp               Ty Process[PID:TID]
+2026-12-20 18:31:30.261 A  healthd[49:3f99] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:30.263 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:30.368 A  healthd[49:3f99] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:31.227 A  healthd[49:48b4] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:31.243 A  healthd[49:3f99] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:31.334 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:32.269 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:32.271 A  healthd[49:48b4] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:32.375 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:33.232 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:33.236 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:33.336 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:34.217 A  healthd[49:48b4] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:34.221 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:34.318 A  healthd[49:48b4] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:34.772 A  healthd[49:4532] (CarouselServices) CSLSBackgroundEligibilityService isBundleIDEligibleForBackgroundHealthKitWork
+2026-12-20 18:31:34.806 A  healthd[49:48b4] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:34.827 A  healthd[49:4532] (CarouselServices) CSLSBackgroundEligibilityService isBundleIDEligibleForBackgroundHealthKitWork
+2026-12-20 18:31:34.875 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:35.413 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:35.417 A  healthd[49:3f99] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:35.518 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:36.230 A  healthd[49:48b4] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:36.235 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:36.335 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:37.230 A  healthd[49:48b4] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:37.235 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:37.335 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:38.227 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:38.244 A  healthd[49:48b4] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:38.333 A  healthd[49:3f99] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:39.211 A  healthd[49:3f99] (CarouselServices) CSLSBackgroundEligibilityService isBundleIDEligibleForBackgroundHealthKitWork
+2026-12-20 18:31:39.223 A  healthd[49:3f99] (CarouselServices) CSLSBackgroundEligibilityService isBundleIDEligibleForBackgroundHealthKitWork
+2026-12-20 18:31:39.262 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:39.264 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:39.369 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:40.231 A  healthd[49:3f99] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:40.235 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:40.335 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:40.759 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:40.763 A  healthd[49:3f99] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:40.861 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:41.752 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:41.755 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:41.856 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:42.377 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:42.385 A  healthd[49:48b4] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:42.485 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:43.232 A  healthd[49:3f99] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:43.236 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:43.335 A  healthd[49:3f99] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:43.787 A  healthd[49:48b4] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:43.800 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:43.896 A  healthd[49:3f99] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:44.160 A  healthd[49:3f99] (CarouselServices) CSLSBackgroundEligibilityService isBundleIDEligibleForBackgroundHealthKitWork
+2026-12-20 18:31:44.178 A  healthd[49:3f99] (CarouselServices) CSLSBackgroundEligibilityService isBundleIDEligibleForBackgroundHealthKitWork
+2026-12-20 18:31:44.755 A  healthd[49:48b4] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:44.892 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:45.445 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:45.530 A  healthd[49:48b4] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:45.552 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:45.705 A  healthd[49:48b4] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:46.233 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:46.236 A  healthd[49:3f99] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:46.335 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:46.833 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:46.924 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:47.753 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:47.758 A  healthd[49:48b4] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:47.859 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:48.456 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:48.463 A  healthd[49:3f99] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:48.563 A  healthd[49:3f99] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:49.224 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:49.231 A  healthd[49:3f99] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:49.255 A  healthd[49:4403] (CarouselServices) CSLSBackgroundEligibilityService isBundleIDEligibleForBackgroundHealthKitWork
+2026-12-20 18:31:49.281 A  healthd[49:3f99] (CarouselServices) CSLSBackgroundEligibilityService isBundleIDEligibleForBackgroundHealthKitWork
+2026-12-20 18:31:49.332 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:49.872 A  healthd[49:3f99] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:49.960 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:49.980 A  healthd[49:3f99] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:50.133 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:50.783 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:50.786 A  healthd[49:3f99] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:50.886 A  healthd[49:48b4] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:51.447 A  healthd[49:48b4] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:51.451 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:51.550 A  healthd[49:48b4] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:52.231 A  healthd[49:48b4] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:52.236 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:52.335 A  healthd[49:48b4] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:52.886 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:52.985 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:53.752 A  healthd[49:3f99] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:53.768 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:53.869 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:54.252 A  healthd[49:48b4] (CarouselServices) CSLSBackgroundEligibilityService isBundleIDEligibleForBackgroundHealthKitWork
+2026-12-20 18:31:54.264 A  healthd[49:48b4] (CarouselServices) CSLSBackgroundEligibilityService isBundleIDEligibleForBackgroundHealthKitWork
+2026-12-20 18:31:54.318 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:54.321 A  healthd[49:48b4] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:54.397 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:54.405 A  healthd[49:48b4] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:54.501 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:54.773 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:54.800 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:54.954 A  healthd[49:48b4] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:54.957 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:55.061 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:55.265 A  healthd[49:3f99] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:55.409 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:56.228 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:56.235 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:56.335 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:56.936 A  healthd[49:48b4] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:57.055 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:57.753 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:57.759 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:57.858 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:58.546 A  healthd[49:4481] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:58.552 A  healthd[49:4481] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:58.652 A  healthd[49:3f99] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:59.213 A  healthd[49:4532] (CarouselServices) CSLSBackgroundEligibilityService isBundleIDEligibleForBackgroundHealthKitWork
+2026-12-20 18:31:59.246 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:59.252 A  healthd[49:4481] (CarouselServices) CSLSBackgroundEligibilityService isBundleIDEligibleForBackgroundHealthKitWork
+2026-12-20 18:31:59.362 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:31:59.984 A  healthd[49:4481] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:00.070 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:00.094 A  healthd[49:4481] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:00.248 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:00.703 A  healthd[49:4481] (IDS) Framework Send Data
+2026-12-20 18:32:00.733 A  healthd[49:4481] (IDS) Framework Send Data
+2026-12-20 18:32:00.748 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:00.752 A  healthd[49:48b4] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:00.765 A  healthd[49:4481] (IDS) Framework Send Data
+2026-12-20 18:32:00.818 A  healthd[49:3f99] (IDS) Framework Send Data
+2026-12-20 18:32:00.822 A  healthd[49:4532] (IDS) Framework Send Data
+2026-12-20 18:32:00.852 A  healthd[49:3f99] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:01.536 A  healthd[49:3f99] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:01.540 A  healthd[49:48b4] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:01.643 A  healthd[49:3f99] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:02.273 A  healthd[49:3f99] (IDS) Framework Send Data
+2026-12-20 18:32:02.285 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:02.379 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:02.991 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:03.094 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:03.750 A  healthd[49:4481] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:03.753 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:03.854 A  healthd[49:4481] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:04.215 A  healthd[49:3f99] (CarouselServices) CSLSBackgroundEligibilityService isBundleIDEligibleForBackgroundHealthKitWork
+2026-12-20 18:32:04.226 A  healthd[49:4532] (CarouselServices) CSLSBackgroundEligibilityService isBundleIDEligibleForBackgroundHealthKitWork
+2026-12-20 18:32:04.454 A  healthd[49:3f99] (IDS) Framework Send Data
+2026-12-20 18:32:04.487 A  healthd[49:3f99] (IDS) Framework Send Data
+2026-12-20 18:32:04.495 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:04.511 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:04.513 A  healthd[49:3f99] (IDS) Framework Send Data
+2026-12-20 18:32:04.523 A  healthd[49:3f99] (IDS) Framework Send Data
+2026-12-20 18:32:04.537 A  healthd[49:48b4] (IDS) Framework Send Data
+2026-12-20 18:32:04.606 A  healthd[49:48b4] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:05.127 A  healthd[49:4481] (IDS) Framework Send Data
+2026-12-20 18:32:05.158 A  healthd[49:48b4] (IDS) Framework Send Data
+2026-12-20 18:32:05.162 A  healthd[49:48b4] (IDS) Framework Send Data
+2026-12-20 18:32:05.230 A  healthd[49:48b4] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:05.234 A  healthd[49:4481] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:05.333 A  healthd[49:4481] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:05.588 A  healthd[49:48b4] (LocationSupport) CL: ReplyHandler cached
+2026-12-20 18:32:05.588 A  healthd[49:48b4] (LocationSupport) CL: CLConnection::sendMessage
+2026-12-20 18:32:05.589 A  healthd[49:48b4] (LocationSupport) CL: Invoking reply-handler
+2026-12-20 18:32:06.009 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:06.101 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:06.119 A  healthd[49:48b4] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:06.264 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:06.750 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:06.767 A  healthd[49:48b4] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:06.857 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:07.636 A  healthd[49:4481] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:07.653 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:07.743 A  healthd[49:48b4] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:08.225 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:08.243 A  healthd[49:48b4] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:08.332 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:09.065 A  healthd[49:48b4] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:09.181 A  healthd[49:4481] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:09.248 A  healthd[49:48b4] (CarouselServices) CSLSBackgroundEligibilityService isBundleIDEligibleForBackgroundHealthKitWork
+2026-12-20 18:32:09.264 A  healthd[49:48b4] (CarouselServices) CSLSBackgroundEligibilityService isBundleIDEligibleForBackgroundHealthKitWork
+2026-12-20 18:32:09.750 A  healthd[49:4481] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:09.765 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:09.855 A  healthd[49:48b4] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:10.704 A  healthd[49:48b4] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:10.707 A  healthd[49:3f99] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:10.811 A  healthd[49:48b4] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:11.637 A  healthd[49:3f99] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:11.641 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:11.741 A  healthd[49:3f99] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:12.262 A  healthd[49:48b4] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:12.264 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:12.369 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:13.082 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:13.179 A  healthd[49:3f99] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:13.753 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:13.756 A  healthd[49:3f99] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:13.857 A  healthd[49:3f99] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:14.664 A  healthd[49:3f99] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:14.684 A  healthd[49:48b4] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:14.766 A  healthd[49:4403] (CarouselServices) CSLSBackgroundEligibilityService isBundleIDEligibleForBackgroundHealthKitWork
+2026-12-20 18:32:14.785 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:14.791 A  healthd[49:48b4] (CarouselServices) CSLSBackgroundEligibilityService isBundleIDEligibleForBackgroundHealthKitWork
+2026-12-20 18:32:15.230 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:15.234 A  healthd[49:3f99] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:15.333 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:16.114 A  healthd[49:3f99] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:16.205 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:16.788 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:16.791 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:16.895 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:17.714 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:17.718 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:17.819 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:18.650 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:18.654 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:18.753 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:19.226 A  healthd[49:48b4] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:19.245 A  healthd[49:48b4] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:19.255 A  healthd[49:4403] (CarouselServices) CSLSBackgroundEligibilityService isBundleIDEligibleForBackgroundHealthKitWork
+2026-12-20 18:32:19.299 A  healthd[49:48b4] (CarouselServices) CSLSBackgroundEligibilityService isBundleIDEligibleForBackgroundHealthKitWork
+2026-12-20 18:32:19.331 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:19.879 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:19.882 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:19.989 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:20.724 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:20.729 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:20.830 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:21.752 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:21.759 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:21.859 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:22.169 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:22.271 A  healthd[49:48b4] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:22.417 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:22.743 A  healthd[49:3f99] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:22.748 A  healthd[49:3f99] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:22.904 A  healthd[49:48b4] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:23.277 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:23.463 A  healthd[49:3f99] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:23.561 A  healthd[49:4403] (IDS) Framework Send Data
+2026-12-20 18:32:23.591 A  healthd[49:4532] (IDS) Framework Send Data
+2026-12-20 18:32:23.594 A  healthd[49:4532] (IDS) Framework Send Data
+2026-12-20 18:32:23.602 A  healthd[49:4532] (IDS) Framework Send Data
+2026-12-20 18:32:23.608 A  healthd[49:4532] (IDS) Framework Send Data
+2026-12-20 18:32:23.775 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:23.779 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:23.876 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:24.716 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:24.752 A  healthd[49:48b4] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:24.823 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:24.887 A  healthd[49:48b4] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:25.013 A  healthd[49:48b4] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:25.069 A  healthd[49:4532] (CarouselServices) CSLSBackgroundEligibilityService isBundleIDEligibleForBackgroundHealthKitWork
+2026-12-20 18:32:25.091 A  healthd[49:48b4] (CarouselServices) CSLSBackgroundEligibilityService isBundleIDEligibleForBackgroundHealthKitWork
+2026-12-20 18:32:25.161 A  healthd[49:3f99] (IDS) Framework Send Data
+2026-12-20 18:32:25.172 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:25.467 A  healthd[49:4403] (IDS) Framework Send Data
+2026-12-20 18:32:25.528 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:25.692 A  healthd[49:4532] (IDS) Framework Send Data
+2026-12-20 18:32:25.733 A  healthd[49:4a31] (IDS) Framework Send Data
+2026-12-20 18:32:25.743 A  healthd[49:4a31] (IDS) Framework Send Data
+2026-12-20 18:32:25.746 A  healthd[49:4a31] (IDS) Framework Send Data
+2026-12-20 18:32:25.763 A  healthd[49:3f99] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:25.766 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:25.871 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:26.002 A  healthd[49:48b4] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:26.103 A  healthd[49:3f99] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:26.199 A  healthd[49:3f99] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:26.391 A  healthd[49:48b4] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:26.744 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:26.759 A  healthd[49:3f99] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:26.853 A  healthd[49:3f99] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:26.858 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:26.966 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:27.776 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:27.779 A  healthd[49:48b4] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:27.880 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:28.774 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:28.782 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:28.882 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:29.249 A  healthd[49:48b4] (CarouselServices) CSLSBackgroundEligibilityService isBundleIDEligibleForBackgroundHealthKitWork
+2026-12-20 18:32:29.282 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:29.315 A  healthd[49:3f99] (CarouselServices) CSLSBackgroundEligibilityService isBundleIDEligibleForBackgroundHealthKitWork
+2026-12-20 18:32:29.352 A  healthd[49:4cc0] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:29.369 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:29.489 A  healthd[49:3f99] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:29.733 A  healthd[49:4cc0] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:29.748 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:29.844 A  healthd[49:4cc0] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:29.952 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:29.954 A  healthd[49:4cc0] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:30.248 A  healthd[49:48b4] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:30.364 A  healthd[49:3f99] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:30.897 A  healthd[49:48b4] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:30.986 A  healthd[49:48b4] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:31.060 A  healthd[49:3f99] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:31.780 A  healthd[49:48b4] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:31.782 A  healthd[49:48b4] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:31.886 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:32.751 A  healthd[49:48b4] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:32.768 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:32.858 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:33.756 A  healthd[49:4cc0] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:33.760 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:33.860 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:34.769 A  healthd[49:4403] (CarouselServices) CSLSBackgroundEligibilityService isBundleIDEligibleForBackgroundHealthKitWork
+2026-12-20 18:32:34.782 A  healthd[49:4a31] (CarouselServices) CSLSBackgroundEligibilityService isBundleIDEligibleForBackgroundHealthKitWork
+2026-12-20 18:32:34.807 A  healthd[49:4cc0] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:34.896 A  healthd[49:3f99] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:35.407 A  healthd[49:3f99] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:35.413 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:35.512 A  healthd[49:3f99] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:36.228 A  healthd[49:3f99] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:36.236 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:36.335 A  healthd[49:3f99] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:37.257 A  healthd[49:3f99] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:37.259 A  healthd[49:4cc0] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:37.366 A  healthd[49:3f99] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:37.874 A  healthd[49:4cc0] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:37.891 A  healthd[49:4cc0] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:37.980 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:38.791 A  healthd[49:4cc0] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:38.793 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:38.900 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:39.217 A  healthd[49:3f99] (CarouselServices) CSLSBackgroundEligibilityService isBundleIDEligibleForBackgroundHealthKitWork
+2026-12-20 18:32:39.229 A  healthd[49:4cc0] (CarouselServices) CSLSBackgroundEligibilityService isBundleIDEligibleForBackgroundHealthKitWork
+2026-12-20 18:32:39.757 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:39.761 A  healthd[49:3f99] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:39.860 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:40.752 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:40.758 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:40.859 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:41.331 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:41.334 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:41.435 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:42.228 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:42.245 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:42.337 A  healthd[49:3f99] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:42.976 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:42.981 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:43.081 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:43.753 A  healthd[49:3f99] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:43.759 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:43.859 A  healthd[49:3f99] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:44.363 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:44.367 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:44.463 A  healthd[49:3f99] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:44.703 A  healthd[49:4532] (CarouselServices) CSLSBackgroundEligibilityService isBundleIDEligibleForBackgroundHealthKitWork
+2026-12-20 18:32:44.718 A  healthd[49:4532] (CarouselServices) CSLSBackgroundEligibilityService isBundleIDEligibleForBackgroundHealthKitWork
+2026-12-20 18:32:45.269 A  healthd[49:3f99] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:45.271 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:45.375 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:46.006 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:46.012 A  healthd[49:4cc0] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:46.111 A  healthd[49:4cc0] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:46.776 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:46.783 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:46.884 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:47.119 A  healthd[49:4cc0] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:47.122 A  healthd[49:3f99] (IDS) Framework Send Data
+2026-12-20 18:32:47.369 A  healthd[49:3f99] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:47.391 A  healthd[49:4cc0] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:47.396 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:47.498 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:48.233 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:48.237 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:48.333 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:48.606 A  healthd[49:4403] (IDS) Framework Send Data
+2026-12-20 18:32:48.616 A  healthd[49:4cc0] (IDS) Framework Send Data
+2026-12-20 18:32:48.644 A  healthd[49:4a31] (IDS) Framework Send Data
+2026-12-20 18:32:48.652 A  healthd[49:4a31] (IDS) Framework Send Data
+2026-12-20 18:32:48.663 A  healthd[49:4403] (IDS) Framework Send Data
+2026-12-20 18:32:48.668 A  healthd[49:4403] (IDS) Framework Send Data
+2026-12-20 18:32:48.957 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:48.965 A  healthd[49:3f99] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:49.064 A  healthd[49:3f99] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:49.219 A  healthd[49:4cc0] (CarouselServices) CSLSBackgroundEligibilityService isBundleIDEligibleForBackgroundHealthKitWork
+2026-12-20 18:32:49.234 A  healthd[49:4532] (CarouselServices) CSLSBackgroundEligibilityService isBundleIDEligibleForBackgroundHealthKitWork
+2026-12-20 18:32:49.782 A  healthd[49:4d16] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:49.931 A  healthd[49:4cc0] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:50.466 A  healthd[49:4cc0] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:50.585 A  healthd[49:4cc0] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:51.260 A  healthd[49:4cc0] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:51.346 A  healthd[49:4d16] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:51.370 A  healthd[49:3f99] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:51.527 A  healthd[49:4d16] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:51.618 A  healthd[49:4cc0] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:52.120 A  healthd[49:4cc0] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:52.203 A  healthd[49:4d16] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:52.227 A  healthd[49:4cc0] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:52.383 A  healthd[49:4d16] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:52.832 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:52.849 A  healthd[49:3f99] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:52.936 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:53.557 A  healthd[49:4cc0] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:53.668 A  healthd[49:3f99] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:54.228 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:54.232 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:54.330 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:54.768 A  healthd[49:4d16] (CarouselServices) CSLSBackgroundEligibilityService isBundleIDEligibleForBackgroundHealthKitWork
+2026-12-20 18:32:54.784 A  healthd[49:4d16] (CarouselServices) CSLSBackgroundEligibilityService isBundleIDEligibleForBackgroundHealthKitWork
+2026-12-20 18:32:54.854 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:54.858 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:54.959 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:55.555 A  healthd[49:4cc0] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:55.678 A  healthd[49:4cc0] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:56.233 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:56.235 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:56.336 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:57.232 A  healthd[49:4cc0] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:57.235 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:57.336 A  healthd[49:4cc0] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:58.165 A  healthd[49:4d16] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:58.182 A  healthd[49:4cc0] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:58.269 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:58.788 A  healthd[49:4cc0] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:58.790 A  healthd[49:4d16] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:58.895 A  healthd[49:4cc0] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:59.267 A  healthd[49:4d16] (CarouselServices) CSLSBackgroundEligibilityService isBundleIDEligibleForBackgroundHealthKitWork
+2026-12-20 18:32:59.286 A  healthd[49:4d16] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:59.323 A  healthd[49:4532] (CarouselServices) CSLSBackgroundEligibilityService isBundleIDEligibleForBackgroundHealthKitWork
+2026-12-20 18:32:59.363 A  healthd[49:4d16] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:59.385 A  healthd[49:4d16] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:59.464 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:59.775 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:59.795 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:59.879 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:59.945 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:00.001 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:00.003 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:00.108 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:00.214 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:00.242 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:00.774 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:00.854 A  healthd[49:4d16] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:00.881 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:01.021 A  healthd[49:4d16] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:01.730 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:01.779 A  healthd[49:4cc0] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:01.781 A  healthd[49:4d16] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:01.888 A  healthd[49:4cc0] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:02.599 A  healthd[49:4cc0] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:02.603 A  healthd[49:4d16] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:02.704 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:03.231 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:03.235 A  healthd[49:4d16] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:03.336 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:04.095 A  healthd[49:4cc0] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:04.112 A  healthd[49:4cc0] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:04.198 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:04.232 A  healthd[49:4cc0] (CarouselServices) CSLSBackgroundEligibilityService isBundleIDEligibleForBackgroundHealthKitWork
+2026-12-20 18:33:04.246 A  healthd[49:4a31] (CarouselServices) CSLSBackgroundEligibilityService isBundleIDEligibleForBackgroundHealthKitWork
+2026-12-20 18:33:04.750 A  healthd[49:4cc0] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:04.766 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:04.856 A  healthd[49:4cc0] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:05.632 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:05.636 A  healthd[49:4cc0] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:05.712 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:06.229 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:06.234 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:06.335 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:07.233 A  healthd[49:4d16] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:07.237 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:07.250 A  healthd[49:4d16] (LocationSupport) CL: ReplyHandler cached
+2026-12-20 18:33:07.250 A  healthd[49:4d16] (LocationSupport) CL: CLConnection::sendMessage
+2026-12-20 18:33:07.252 A  healthd[49:4532] (LocationSupport) CL: Invoking reply-handler
+2026-12-20 18:33:07.337 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:08.262 A  healthd[49:4cc0] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:08.264 A  healthd[49:4d16] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:08.371 A  healthd[49:4cc0] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:09.231 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:09.235 A  healthd[49:4cc0] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:09.334 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:09.769 A  healthd[49:4403] (CarouselServices) CSLSBackgroundEligibilityService isBundleIDEligibleForBackgroundHealthKitWork
+2026-12-20 18:33:09.786 A  healthd[49:4403] (CarouselServices) CSLSBackgroundEligibilityService isBundleIDEligibleForBackgroundHealthKitWork
+2026-12-20 18:33:09.848 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:09.849 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:09.876 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:10.000 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:10.667 A  healthd[49:4cc0] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:10.674 A  healthd[49:4cc0] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:10.776 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:11.255 A  healthd[49:4cc0] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:11.257 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:11.361 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:12.193 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:12.203 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:12.306 A  healthd[49:4cc0] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:12.748 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:12.755 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:12.851 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:13.697 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:13.703 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:13.805 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:14.212 A  healthd[49:4403] (CarouselServices) CSLSBackgroundEligibilityService isBundleIDEligibleForBackgroundHealthKitWork
+2026-12-20 18:33:14.237 A  healthd[49:4532] (CarouselServices) CSLSBackgroundEligibilityService isBundleIDEligibleForBackgroundHealthKitWork
+2026-12-20 18:33:14.240 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:14.328 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:15.263 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:15.266 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:15.372 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:16.227 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:16.244 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:16.331 A  healthd[49:4cc0] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:17.232 A  healthd[49:4cc0] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:17.237 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:17.331 A  healthd[49:4cc0] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:18.228 A  healthd[49:4cc0] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:18.235 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:18.332 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:19.177 A  healthd[49:4cc0] (CarouselServices) CSLSBackgroundEligibilityService isBundleIDEligibleForBackgroundHealthKitWork
+2026-12-20 18:33:19.195 A  healthd[49:4a31] (CarouselServices) CSLSBackgroundEligibilityService isBundleIDEligibleForBackgroundHealthKitWork
+2026-12-20 18:33:19.231 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:19.334 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:19.801 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:19.949 A  healthd[49:4cc0] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:20.770 A  healthd[49:4cc0] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:20.883 A  healthd[49:4cc0] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:21.808 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:21.809 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:21.912 A  healthd[49:4cc0] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:22.379 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:22.384 A  healthd[49:4cc0] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:22.483 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:23.232 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:23.236 A  healthd[49:4cc0] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:23.337 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:24.231 A  healthd[49:4cc0] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:24.234 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:24.266 A  healthd[49:4a31] (CarouselServices) CSLSBackgroundEligibilityService isBundleIDEligibleForBackgroundHealthKitWork
+2026-12-20 18:33:24.288 A  healthd[49:4403] (CarouselServices) CSLSBackgroundEligibilityService isBundleIDEligibleForBackgroundHealthKitWork
+2026-12-20 18:33:24.332 A  healthd[49:4cc0] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:24.813 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:24.934 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:25.797 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:25.801 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:25.903 A  healthd[49:4d16] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:26.397 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:26.404 A  healthd[49:4d16] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:26.504 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:27.232 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:27.236 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:27.337 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:27.830 A  healthd[49:4d16] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:27.837 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:27.937 A  healthd[49:4d16] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:28.752 A  healthd[49:4d16] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:28.757 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:28.857 A  healthd[49:4d16] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:29.322 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:29.421 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:29.674 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:29.696 A  healthd[49:4cc0] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:29.812 A  healthd[49:4cc0] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:29.864 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:29.870 A  healthd[49:4cc0] (CarouselServices) CSLSBackgroundEligibilityService isBundleIDEligibleForBackgroundHealthKitWork
+2026-12-20 18:33:29.919 A  healthd[49:4a31] (CarouselServices) CSLSBackgroundEligibilityService isBundleIDEligibleForBackgroundHealthKitWork
+2026-12-20 18:33:29.948 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:29.949 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:30.672 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:30.845 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:31.272 A  healthd[49:4d16] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:31.274 A  healthd[49:4cc0] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:31.377 A  healthd[49:4cc0] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:31.879 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:31.897 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:31.989 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:32.753 A  healthd[49:4cc0] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:32.757 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:32.857 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:33.502 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:33.506 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:33.606 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:34.226 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:34.245 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:34.245 A  healthd[49:4cc0] (CarouselServices) CSLSBackgroundEligibilityService isBundleIDEligibleForBackgroundHealthKitWork
+2026-12-20 18:33:34.247 A  healthd[49:4cc0] (CarouselServices) CSLSBackgroundEligibilityService isBundleIDEligibleForBackgroundHealthKitWork
+2026-12-20 18:33:34.332 A  healthd[49:4d16] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:35.229 A  healthd[49:4d16] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:35.233 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:35.333 A  healthd[49:4d16] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:35.920 A  healthd[49:4d16] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:36.003 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:36.750 A  healthd[49:4d16] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:36.753 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:36.855 A  healthd[49:4d16] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:37.480 A  healthd[49:4d16] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:37.483 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:37.589 A  healthd[49:4d16] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:38.229 A  healthd[49:4d16] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:38.233 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:38.334 A  healthd[49:4d16] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:38.940 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:39.038 A  healthd[49:4d16] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:39.221 A  healthd[49:4a31] (CarouselServices) CSLSBackgroundEligibilityService isBundleIDEligibleForBackgroundHealthKitWork
+2026-12-20 18:33:39.236 A  healthd[49:4a31] (CarouselServices) CSLSBackgroundEligibilityService isBundleIDEligibleForBackgroundHealthKitWork
+2026-12-20 18:33:39.785 A  healthd[49:4d16] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:39.829 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:40.521 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:40.525 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:40.624 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:41.228 A  healthd[49:4d16] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:41.235 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:41.334 A  healthd[49:4d16] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:42.232 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:42.235 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:42.335 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:43.023 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:43.025 A  healthd[49:4d16] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:43.132 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:43.753 A  healthd[49:4d16] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:43.758 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:43.859 A  healthd[49:4d16] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:44.248 A  healthd[49:4d16] (CarouselServices) CSLSBackgroundEligibilityService isBundleIDEligibleForBackgroundHealthKitWork
+2026-12-20 18:33:44.263 A  healthd[49:4532] (CarouselServices) CSLSBackgroundEligibilityService isBundleIDEligibleForBackgroundHealthKitWork
+2026-12-20 18:33:44.300 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:44.304 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:44.400 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:45.047 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:45.050 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:45.156 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:45.750 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:45.756 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:45.857 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:46.669 A  healthd[49:4cc0] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:46.674 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:46.773 A  healthd[49:4cc0] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:47.225 A  healthd[49:4cc0] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:47.241 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:47.333 A  healthd[49:4cc0] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:48.053 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:48.065 A  healthd[49:4d16] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:48.159 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:48.742 A  healthd[49:4cc0] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:48.747 A  healthd[49:4532] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:48.847 A  healthd[49:4cc0] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:49.218 A  healthd[49:4a31] (CarouselServices) CSLSBackgroundEligibilityService isBundleIDEligibleForBackgroundHealthKitWork
+2026-12-20 18:33:49.236 A  healthd[49:4a31] (CarouselServices) CSLSBackgroundEligibilityService isBundleIDEligibleForBackgroundHealthKitWork
+2026-12-20 18:33:49.271 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:49.274 A  healthd[49:4cc0] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:49.370 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:50.090 A  healthd[49:4d16] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:50.092 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:50.198 A  healthd[49:4d16] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:50.752 A  healthd[49:4d16] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:50.756 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:50.861 A  healthd[49:4d16] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:51.585 A  healthd[49:4cc0] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:51.603 A  healthd[49:4cc0] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:51.690 A  healthd[49:4cc0] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:52.264 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:52.267 A  healthd[49:4cc0] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:52.367 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:53.096 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:53.197 A  healthd[49:4d16] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:53.775 A  healthd[49:4d16] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:53.780 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:53.881 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:54.602 A  healthd[49:4cc0] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:54.703 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:54.758 A  healthd[49:4cc0] (CarouselServices) CSLSBackgroundEligibilityService isBundleIDEligibleForBackgroundHealthKitWork
+2026-12-20 18:33:54.774 A  healthd[49:4cc0] (CarouselServices) CSLSBackgroundEligibilityService isBundleIDEligibleForBackgroundHealthKitWork
+2026-12-20 18:33:55.227 A  healthd[49:4d16] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:55.233 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:55.334 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:56.109 A  healthd[49:4cc0] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:56.201 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:56.773 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:56.776 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:56.880 A  healthd[49:4403] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:57.724 A  healthd[49:4cc0] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:57.727 A  healthd[49:4d16] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:57.826 A  healthd[49:4d16] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:58.749 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:58.755 A  healthd[49:4cc0] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:58.855 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:59.241 A  healthd[49:4403] (CarouselServices) CSLSBackgroundEligibilityService isBundleIDEligibleForBackgroundHealthKitWork
+2026-12-20 18:33:59.253 A  healthd[49:4403] (CarouselServices) CSLSBackgroundEligibilityService isBundleIDEligibleForBackgroundHealthKitWork
+2026-12-20 18:33:59.628 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:59.634 A  healthd[49:4cc0] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:59.734 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:59.925 A  healthd[49:4cc0] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:33:59.939 A  healthd[49:4a31] (RunningBoardServices) observedProcessStatesDidChange
