@@ -15,6 +15,9 @@ final class AppDelegate: NSObject, WKApplicationDelegate {
     private let zoneContextReceiver = ZoneContextReceiver()
 
     func applicationDidFinishLaunching() {
+        zoneContextReceiver.onMirroringRequest = { [weak self] request in
+            self?.workoutManager.handleMirroringRequest(request)
+        }
         zoneContextReceiver.activate()
     }
 

@@ -14,6 +14,8 @@ protocol HealthKitManagerDelegate: AnyObject {
     func hkWorkoutSessionDidFail(_ message: String)
     /// The live zone changed (watchOS 27+). `reading.index` is 1-based.
     func hkDidUpdateZone(_ reading: ZoneReading, kind: WorkoutZoneKind)
+    /// The mirrored session on the iPhone disconnected (mirroring-recovery AC4).
+    func hkRemoteDeviceDidDisconnect(_ message: String?)
 }
 
 /// Which measurement a live zone update is for (ios-companion AC15).
@@ -41,9 +43,6 @@ final class HealthKitManager: NSObject {
     private var liveDataSource: HKLiveWorkoutDataSource?
     private var heartRateQuery: HKAnchoredObjectQuery?
     /// True once the session is mirrored to the iPhone (ios-companion AC17).
-    private(set) var isMirroring = false
-    /// Mirroring was asked for; it starts once the session is running.
-    private var wantsMirroring = false
 
     // MARK: - Write throttling (avoid spamming HealthKit at BLE notification rate)
     private var lastPowerWriteAt: Date?
@@ -208,46 +207,35 @@ final class HealthKitManager: NSObject {
         }
     }
 
-    // MARK: - Mirroring to the iPhone (ios-companion AC17, AC18)
+    // MARK: - Mirroring to the iPhone (ios-companion AC17, AC18; mirroring-recovery)
 
-    /// Mirrors the current session to the paired iPhone. Failure (or no phone)
-    /// is logged and changes nothing else.
-    func startMirroring() {
-        wantsMirroring = true
-        if workoutSession?.state == .running {
-            beginMirroringIfWanted()
-        }
-        // Otherwise the session delegate starts it on the change to .running:
-        // mirroring requested before the session runs can fail on devices.
+    /// The session is running or paused, so mirroring can be attempted.
+    var isSessionActive: Bool {
+        guard let state = workoutSession?.state else { return false }
+        return state == .running || state == .paused
     }
 
-    private func beginMirroringIfWanted() {
-        guard wantsMirroring, let session = workoutSession else { return }
-        wantsMirroring = false
-        session.startMirroringToCompanionDevice { [weak self] success, error in
-            DispatchQueue.main.async { self?.isMirroring = success }
-            #if DEBUG
-            if success {
-                CompanionDebugLog.companion.notice("mirroring started")
-            } else {
-                CompanionDebugLog.companion.error("mirroring failed: \(error?.localizedDescription ?? "unknown", privacy: .public)")
-            }
-            #endif
+    /// One `startMirroringToCompanionDevice` attempt. `MirroringRecoveryPolicy`
+    /// decides when; the completion may never come (mirroring-recovery AC2).
+    func startMirroring(attempt: Int, completion: @escaping (Int, Bool, Error?) -> Void) {
+        guard let session = workoutSession else {
+            completion(attempt, false, nil)
+            return
+        }
+        session.startMirroringToCompanionDevice { success, error in
+            completion(attempt, success, error)
         }
     }
 
-    /// Sends data to the mirrored session on the iPhone, if there is one.
-    /// Errors are logged and never affect recording.
-    func sendToCompanion(_ data: Data) {
-        guard isMirroring, let session = workoutSession else { return }
+    /// Sends data to the mirrored session on the iPhone. Errors never affect
+    /// recording; the caller reports the result to the policy.
+    func sendToCompanion(_ data: Data, completion: @escaping (Bool, Error?) -> Void) {
+        guard let session = workoutSession else {
+            completion(false, nil)
+            return
+        }
         session.sendToRemoteWorkoutSession(data: data) { success, error in
-            #if DEBUG
-            if success {
-                CompanionDebugLog.companion.notice("sent snapshot bytes=\(data.count, privacy: .public)")
-            } else {
-                CompanionDebugLog.companion.error("send failed: \(error?.localizedDescription ?? "unknown", privacy: .public)")
-            }
-            #endif
+            completion(success, error)
         }
     }
 
@@ -290,10 +278,6 @@ final class HealthKitManager: NSObject {
             self.workoutBuilder = nil
             self.workoutSession = nil
             self.liveDataSource = nil
-            DispatchQueue.main.async {
-                self.isMirroring = false
-                self.wantsMirroring = false
-            }
         }
     }
 
@@ -302,8 +286,6 @@ final class HealthKitManager: NSObject {
         workoutBuilder = nil
         workoutSession = nil
         liveDataSource = nil
-        isMirroring = false
-        wantsMirroring = false
     }
 
     // MARK: - Heart Rate
@@ -468,16 +450,11 @@ extension HealthKitManager: HKWorkoutSessionDelegate {
         date: Date
     ) {
         print("Workout session state: \(fromState.rawValue) -> \(toState.rawValue)")
-        if toState == .running {
-            DispatchQueue.main.async { self.beginMirroringIfWanted() }
-        }
     }
 
     func workoutSession(_ workoutSession: HKWorkoutSession, didDisconnectFromRemoteDeviceWithError error: Error?) {
-        DispatchQueue.main.async { self.isMirroring = false }
-        #if DEBUG
-        CompanionDebugLog.companion.notice("mirroring disconnected: \(error?.localizedDescription ?? "no error", privacy: .public)")
-        #endif
+        let message = error?.localizedDescription
+        DispatchQueue.main.async { self.delegate?.hkRemoteDeviceDidDisconnect(message) }
     }
 
     func workoutSession(_ workoutSession: HKWorkoutSession, didFailWithError error: Error) {

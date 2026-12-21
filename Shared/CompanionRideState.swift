@@ -39,9 +39,11 @@ struct CompanionRideState: Equatable {
     /// A mirrored session arrived (docs/specs/mirroring-recovery.md, AC7).
     /// Mid-ride (`.waiting`, `.live`, `.stale`) it replaces the old one and
     /// keeps the ride; from `.idle` or `.ended` it starts a new ride.
-    /// RED-PHASE STUB: always starts a new ride (the old behaviour).
     mutating func mirroredSessionArrived(at date: Date) {
-        mirroringStarted(at: date)
+        switch phase {
+        case .waiting, .live, .stale: return
+        case .idle, .ended: mirroringStarted(at: date)
+        }
     }
 
     /// Applies a snapshot unless it isn't newer than the last applied one

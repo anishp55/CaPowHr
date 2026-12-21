@@ -76,6 +76,12 @@ struct SettingsView: View {
                         .font(.footnote)
                 }
 
+                // mirroring-recovery AC10: the watch's own mirroring events.
+                ShareLink(item: MirroringLog.exportText) {
+                    Label("Share Mirroring Log", systemImage: "square.and.arrow.up")
+                        .font(.footnote)
+                }
+
                 if FeatureFlags.showBLELogCapture {
                     NavigationLink {
                         BLELogCaptureView(workoutManager: workoutManager)

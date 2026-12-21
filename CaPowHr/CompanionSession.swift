@@ -82,7 +82,8 @@ final class CompanionSession: NSObject, ObservableObject {
     private func attach(_ session: HKWorkoutSession) {
         mirroredSession = session
         session.delegate = self
-        state.mirroringStarted(at: Date())
+        // Mid-ride (a reconnect, or after the fallback) keep the ride (mirroring-recovery AC7).
+        state.mirroredSessionArrived(at: Date())
         startTicking()
         #if DEBUG
         PhoneLog.companion.notice("mirrored session received")
@@ -115,18 +116,28 @@ final class CompanionSession: NSObject, ObservableObject {
         }
     }
 
-    // MARK: - Simulator stand-in for mirroring (AC33)
+    // MARK: - WatchConnectivity snapshots (mirroring-recovery AC6; AC33 in the simulator)
 
-    #if DEBUG && targetEnvironment(simulator)
-    /// A WatchConnectivity message from the simulated watch, treated like
-    /// mirrored-session data.
-    func receiveSimulatorMessage(_ message: [String: Any]) {
+    /// A WatchConnectivity message from the watch, treated like
+    /// mirrored-session data: the device fallback when mirroring is down,
+    /// or the simulator stand-in. Duplicates of mirrored snapshots are
+    /// dropped by `sentAt` (ios-companion AC7).
+    func receiveWatchMessage(_ message: [String: Any]) {
+        if message[CompanionMessageTransport.endedKey] != nil {
+            endRide()
+            return
+        }
+        var snapshotData = message[CompanionMessageTransport.snapshotKey] as? Data
+        #if DEBUG && targetEnvironment(simulator)
         if message[SimulatorCompanionTransport.endedKey] != nil {
             endRide()
             return
         }
-        guard let data = message[SimulatorCompanionTransport.snapshotKey] as? Data,
-              let snapshot = LiveRideSnapshot.decode(data) else { return }
+        if snapshotData == nil {
+            snapshotData = message[SimulatorCompanionTransport.snapshotKey] as? Data
+        }
+        #endif
+        guard let data = snapshotData, let snapshot = LiveRideSnapshot.decode(data) else { return }
         switch state.phase {
         case .idle, .ended:
             state.mirroringStarted(at: Date())
@@ -134,10 +145,23 @@ final class CompanionSession: NSObject, ObservableObject {
         case .waiting, .live, .stale:
             break
         }
-        PhoneLog.companion.notice("debug transport received")
+        #if DEBUG
+        PhoneLog.companion.notice("watch message snapshot received")
+        #endif
         state.receive(snapshot, at: Date())
     }
-    #endif
+
+    // MARK: - Ask the watch to mirror (mirroring-recovery AC7a)
+
+    /// Called when the app comes to the foreground: with no live ride on
+    /// screen, ask the watch to mirror now. The watch ignores it with no ride.
+    func requestMirroringIfNeeded() {
+        if case .live = state.phase { return }
+        CompanionMessageTransport.send(MirroringRequest(sentAt: Date()))
+        #if DEBUG
+        PhoneLog.companion.notice("mirroring requested from the watch")
+        #endif
+    }
 
     // MARK: - Debug feed (AC25)
 

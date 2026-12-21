@@ -43,7 +43,10 @@ struct PhoneRootView: View {
         .onChange(of: scenePhase) { _, phase in
             // AC24: never keep the screen on from the background.
             UIApplication.shared.isIdleTimerDisabled = phase == .active && session.state.keepsScreenAwake
-            if phase == .active { zonePublisher.publish() }
+            if phase == .active {
+                zonePublisher.publish()
+                session.requestMirroringIfNeeded()
+            }
         }
     }
 }

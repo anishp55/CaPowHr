@@ -6,8 +6,6 @@
 //  now" (docs/specs/mirroring-recovery.md, AC7a). Versioned like
 //  LiveRideSnapshot; must never decode as a snapshot or the other way round.
 //
-//  RED-PHASE STUB: encoded() is empty and decode() returns nil.
-//
 
 import Foundation
 
@@ -21,8 +19,15 @@ struct MirroringRequest: Codable, Equatable {
     var kind: String = "requestMirroring"
     var sentAt: Date
 
-    func encoded() -> Data { Data() }
+    func encoded() -> Data {
+        (try? JSONEncoder().encode(self)) ?? Data()
+    }
 
     /// Nil for malformed data, another `kind`, or any version other than 1.
-    static func decode(_ data: Data) -> MirroringRequest? { nil }
+    static func decode(_ data: Data) -> MirroringRequest? {
+        guard let request = try? JSONDecoder().decode(MirroringRequest.self, from: data),
+              request.v == currentVersion,
+              request.kind == "requestMirroring" else { return nil }
+        return request
+    }
 }

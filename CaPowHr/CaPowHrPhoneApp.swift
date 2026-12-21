@@ -17,11 +17,9 @@ final class PhoneAppDelegate: NSObject, UIApplicationDelegate {
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
         session.activate()
         session.onRideEnded = { [weak self] in self?.zonePublisher.publish() }
-        #if DEBUG && targetEnvironment(simulator)
-        zonePublisher.onSimulatorMessage = { [weak self] message in
-            DispatchQueue.main.async { self?.session.receiveSimulatorMessage(message) }
+        zonePublisher.onWatchMessage = { [weak self] message in
+            DispatchQueue.main.async { self?.session.receiveWatchMessage(message) }
         }
-        #endif
         zonePublisher.activate()
         return true
     }

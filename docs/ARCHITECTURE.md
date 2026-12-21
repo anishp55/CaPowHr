@@ -92,6 +92,13 @@ HealthKit ◄──samples── HealthKitManager ◄──── WorkoutManager
   The phone marks the ride stale after 3 s without a snapshot. Simulators can't
   mirror, so DEBUG simulator builds send the same snapshots over
   WatchConnectivity instead (`SimulatorCompanionTransport`, AC33).
+  Recovery (spec `mirroring-recovery`): `MirroringRecoveryPolicy` (pure) decides
+  when the watch retries `startMirroringToCompanionDevice` (5 s timeout,
+  2/4/8/16/30 s backoff), probes after a disconnect, and falls back to
+  WatchConnectivity messages (`CompanionMessageTransport`) after 10 s without
+  mirroring. On foreground the phone sends a `MirroringRequest` when it has no
+  live ride. The watch records mirroring events in `MirroringLog`
+  (`RideLogStore`, shared from Settings) because watchOS doesn't keep app logs.
 - Pure, unit-tested logic: `CyclingSensorParser`, `TreadmillSensorParser`,
   `RowerSensorParser`, `BLEDataReader`, `DistanceEstimator`,
   `CSCDistanceEstimator`, `EnergyOwnership`, `PowerEnergyAccumulator`,
@@ -116,6 +123,9 @@ HealthKit ◄──samples── HealthKitManager ◄──── WorkoutManager
 | HealthKit (iPhone) | read: workouts, cyclingPower, cyclingFunctionalThresholdPower (FTP, or 95% of best 20 min over 90 days); share: workouts | `CompanionSession`, `ZoneContextPublisher` | — |
 | WatchConnectivity | application context key `powerZoneContext` | iPhone → watch | JSON `PowerZoneContext` |
 | Workout mirroring | `LiveRideSnapshot` v1 | watch → iPhone, 1 Hz | JSON |
+| WatchConnectivity messages | `liveSnapshot` (`LiveRideSnapshot` v1), `rideEnded` | watch → iPhone, only while mirroring is down | JSON / Bool |
+| WatchConnectivity message or user info | `mirroringRequest` (`MirroringRequest` v1) | iPhone → watch, on foreground with no live ride | JSON |
+| Files (watch) | `Application Support/mirroring-log.json` | `MirroringLog` | JSON `RideLogStore` (last 3 rides, ≤1 MB) |
 | HealthKit (write) | workout; heartRate, cyclingPower, cyclingCadence, activeEnergyBurned, distanceCycling, distanceWalkingRunning, runningSpeed, walkingSpeed | `HealthKitManager` | HK samples |
 | Files | `Documents/BLELogs/ble-session-<ts>.jsonl` | `BluetoothLogManager` | JSON Lines `BLELogRecord` |
 | Files | `tmp/CaPowHr-<epoch>.fit` | `FITExporter` | minimal FIT activity |

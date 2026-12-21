@@ -220,7 +220,7 @@ class WorkoutManager: NSObject, ObservableObject {
                         self.sendCompanionSnapshot()
                     }
                     self.workoutTimer.start()
-                    self.hkManager.startMirroring()
+                    self.beginMirroring()
                     #if DEBUG
                     self.startVirtualBikeIfConfigured()
                     #endif
@@ -304,8 +304,71 @@ class WorkoutManager: NSObject, ObservableObject {
     
     private var pendingSaveAfterEnd: Bool = false
 
-    /// Sends the live snapshot to the mirrored iPhone session, if any
-    /// (ios-companion AC18). Never affects recording.
+    // MARK: - Mirroring to the iPhone (mirroring-recovery)
+
+    /// When to (re)try mirroring, probe, and fall back (AC1–AC4, AC6, AC7a).
+    private var mirroringPolicy = MirroringRecoveryPolicy()
+    /// Whether the last tick used the WatchConnectivity fallback (for logging).
+    private var wasUsingFallback = false
+
+    /// The ride started: mirroring is wanted from here (ios-companion AC17).
+    private func beginMirroring() {
+        let now = Date()
+        MirroringLog.beginRide(at: now)
+        MirroringLog.log("ride started: \(currentWorkoutType.rawValue)")
+        mirroringPolicy.requestMirroring(at: now)
+        if hkManager.isSessionActive {
+            runMirroringEffects(mirroringPolicy.sessionRunning(at: now))
+        }
+    }
+
+    /// The ride ended or was discarded.
+    private func endMirroring() {
+        guard mirroringPolicy != MirroringRecoveryPolicy() else { return }
+        mirroringPolicy.rideEnded()
+        wasUsingFallback = false
+        #if !(DEBUG && targetEnvironment(simulator))
+        CompanionMessageTransport.sendEnded()
+        #endif
+        MirroringLog.log("ride ended")
+    }
+
+    private func runMirroringEffects(_ effects: [MirroringRecoveryPolicy.Effect]) {
+        for effect in effects {
+            switch effect {
+            case .startMirroring(let attempt):
+                MirroringLog.log("mirroring attempt \(attempt)")
+                hkManager.startMirroring(attempt: attempt) { [weak self] attempt, success, error in
+                    DispatchQueue.main.async {
+                        guard let self else { return }
+                        if success {
+                            MirroringLog.log("mirroring attempt \(attempt) started")
+                        } else {
+                            MirroringLog.log("mirroring attempt \(attempt) failed: \(error?.localizedDescription ?? "no error")")
+                        }
+                        self.mirroringPolicy.attemptFinished(attempt: attempt, success: success, at: Date())
+                    }
+                }
+            }
+        }
+    }
+
+    /// A `MirroringRequest` from the phone (AC7a). Stale ones are ignored.
+    func handleMirroringRequest(_ request: MirroringRequest) {
+        let now = Date()
+        guard now.timeIntervalSince(request.sentAt) < 60 else {
+            MirroringLog.log("phone request ignored: stale")
+            return
+        }
+        guard isWorkoutActive, !isDisplayOnlyMode else { return }
+        MirroringLog.log("phone asked for mirroring")
+        runMirroringEffects(mirroringPolicy.phoneRequested(at: now))
+    }
+
+    /// Sends the live snapshot to the iPhone, called every second during a
+    /// ride (ios-companion AC18). Over the mirrored session when it's up or a
+    /// probe is due, over WatchConnectivity when the policy says to fall back
+    /// (mirroring-recovery AC4, AC6). Never affects recording.
     func sendCompanionSnapshot() {
         #if DEBUG && targetEnvironment(simulator)
         // Mirroring can't carry data between simulators; use WatchConnectivity
@@ -313,8 +376,39 @@ class WorkoutManager: NSObject, ObservableObject {
         guard isWorkoutActive, !isDisplayOnlyMode else { return }
         SimulatorCompanionTransport.send(snapshot: makeCompanionSnapshot().encoded())
         #else
-        guard hkManager.isMirroring else { return }
-        hkManager.sendToCompanion(makeCompanionSnapshot().encoded())
+        guard isWorkoutActive, !isDisplayOnlyMode else { return }
+        let now = Date()
+        if hkManager.isSessionActive {
+            runMirroringEffects(mirroringPolicy.sessionRunning(at: now))
+        }
+        runMirroringEffects(mirroringPolicy.tick(at: now))
+        let data = makeCompanionSnapshot().encoded()
+
+        if mirroringPolicy.snapshotSendDue(at: now) {
+            let isProbe = !mirroringPolicy.isMirroring
+            hkManager.sendToCompanion(data) { [weak self] success, error in
+                DispatchQueue.main.async {
+                    guard let self else { return }
+                    let wasMirroring = self.mirroringPolicy.isMirroring
+                    self.mirroringPolicy.sendFinished(success: success, at: Date())
+                    if isProbe {
+                        MirroringLog.log("probe \(success ? "ok" : "failed: \(error?.localizedDescription ?? "no error")")")
+                    }
+                    if !wasMirroring && self.mirroringPolicy.isMirroring {
+                        MirroringLog.log("mirroring back up")
+                    }
+                }
+            }
+        }
+
+        let usesFallback = mirroringPolicy.usesFallback(at: now)
+        if usesFallback != wasUsingFallback {
+            wasUsingFallback = usesFallback
+            MirroringLog.log(usesFallback ? "fallback on" : "fallback off")
+        }
+        if usesFallback {
+            CompanionMessageTransport.send(snapshot: data)
+        }
         #endif
     }
 
@@ -377,6 +471,7 @@ class WorkoutManager: NSObject, ObservableObject {
         #if DEBUG && targetEnvironment(simulator)
         SimulatorCompanionTransport.sendEnded()
         #endif
+        endMirroring()
 
         let summary = statsTracker.makeSummary(
             workoutType: currentWorkoutType,
@@ -435,6 +530,7 @@ class WorkoutManager: NSObject, ObservableObject {
             self.isWorkoutPaused = false
             self.isAwaitingSave = false
             self.isShowingWorkoutSummary = false
+            self.endMirroring()
             self.workoutTimer.stop()
             self.hkManager.stopHeartRateQuery()
             if !save {
@@ -1147,6 +1243,11 @@ extension WorkoutManager: HealthKitManagerDelegate {
         case .heartRate: heartRateZone = reading
         case .cyclingPower: powerZone = reading
         }
+    }
+
+    func hkRemoteDeviceDidDisconnect(_ message: String?) {
+        MirroringLog.log("mirroring disconnected: \(message ?? "no error")")
+        mirroringPolicy.remoteDisconnected(at: Date())
     }
 
     func hkWorkoutSessionDidFail(_ message: String) {

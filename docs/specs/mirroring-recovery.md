@@ -52,14 +52,18 @@ The goal is to get the live ride back on the phone **within the same workout ses
 
 ## Plan
 - [ ] 1. Failing tests for AC1–AC4, AC6, AC7, AC7a, AC10 (pure: `MirroringRecoveryPolicy`, `CompanionRideState.mirroredSessionArrived`, `MirroringRequest`, `RideLogStore`) with stubs; red run on Codex; owner locks them
-- [ ] 2. `MirroringRecoveryPolicy` pure type
-- [ ] 3. Watch: attempts with timeout, probes, wiring into `HealthKitManager` and `WorkoutManager`
-- [ ] 4. WC fallback on device (AC6), phone receive path
-- [ ] 5. Phone `attach` mid-ride (AC7)
+- [x] 2. `MirroringRecoveryPolicy` pure type (plus `MirroringRequest`, `RideLogStore`, `CompanionRideState.mirroredSessionArrived`)
+- [x] 3. Watch: attempts with timeout, probes, wiring into `HealthKitManager` and `WorkoutManager`
+- [x] 4. WC fallback on device (AC6), phone receive path, phone request on foreground (AC7a), watch log and Settings → Share Mirroring Log (AC10)
+- [x] 5. Phone `attach` mid-ride (AC7)
 - [ ] 6. UI test for AC8 on the primary simulator pair
 - [ ] 7. Device checks: start from phone ×10; turn Bluetooth and Wi-Fi off and on again in the iPhone **Settings app** (Control Center doesn't cut the link); force-quit the phone app mid-ride. On each phone start, also check the phone log for Fitness "Requesting Apple watch workout app launch with mirroredStartData" within 60 s, and whether those starts are the ones that fail. Capture the AC9/AC10 logs in `docs/diag/`
-- [ ] 8. Update ARCHITECTURE.md (fallback transport), decisions.md, STATE.md (close the "mirroring-disconnect" known issue)
+- [ ] 8. Update ARCHITECTURE.md (fallback transport; done), decisions.md, STATE.md (close the "mirroring-disconnect" known issue after the device checks)
 
 ## Deviations
 - Red-phase tests and stubs are pushed red (cross-machine workflow, `CLAUDE.fork.md`).
+- Implementation (tasks 2–5) was written before the tests were locked, so Codex could do the red and green runs overnight while the owner slept (owner's request, 2026-12-21). The test file is unchanged since `1542d4f`; the owner checks that with `git diff 1542d4f -- "CaPowHr Watch AppTests/MirroringRecoveryTests.swift"` before locking.
+- `feature/cycling-speed` (PR #6) is merged into this branch, because the devices run the speed build.
+- AC10: the log is always recorded (no Release toggle), and it's shared from the watch's Settings → Share Mirroring Log with the system share sheet, not sent to the phone app.
+- AC7a: the phone sends the request on every foreground without a live ride (not only on launch); queued `transferUserInfo` requests older than 60 s are ignored by the watch.
 - AC6 decision and AC7a handling live in `MirroringRecoveryPolicy` so they're unit-tested; the WatchConnectivity send/receive itself is wiring.
