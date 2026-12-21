@@ -1,7 +1,22 @@
-# HANDOFF — ride-zone-bars: round 4 (Apple Fitness sizing) (Codex)
+# HANDOFF — ride-zone-bars: round 5 (Apple sizing, total time per zone, backlog skip) (Codex)
 
-## Round 4 (do this; same steps as round 2, logs as `ride-zone-bars-round4.log`)
-The bars now match Apple Fitness's sizing (current zone big, the others equal and short). Repeat the round-2 steps below at the branch head.
+## Round 5 (do this)
+The owner rides again soon. In order, without asking:
+1. `git fetch origin`, `git switch feature/ride-zone-bars`, `git pull`. Clean status.
+2. Red check: `git switch --detach a512f35`, `scripts/verify.sh`. Expected to **fail**:
+   unit tests **141 passed, 4 failed**; the failures are exactly
+   `ac1_totalPerZone`, `ac1_noZone`, `ac8_backlog`, `ac8_newestOfBatch`.
+   Save the log to `/tmp/ride-zone-bars-round5-red.log`. `git switch feature/ride-zone-bars`.
+3. `VERIFY_UI=1 scripts/verify.sh` at the branch head. Expect PASS: unit **145 passed**,
+   watch UI 3, iOS UI 2. Compile-fix rules as in Part C below (add
+   `CaPowHr/CompanionDemoFeed.swift`). If anything fails, don't install; report it.
+4. If it passes: install in place on iAKP14 and S12 and tell the owner right away.
+5. Retake the three screenshots, save the green log as
+   `docs/diag/ride-zone-bars-round5.log` and the red one as
+   `docs/diag/ride-zone-bars-round5-red.log`, update the device-install log,
+   commit only those files, push.
+
+## Round 4 (done; superseded by round 5)
 
 ## Round 3 (done)
 

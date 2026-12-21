@@ -142,7 +142,8 @@ final class CompanionSession: NSObject, ObservableObject {
             snapshotData = message[SimulatorCompanionTransport.snapshotKey] as? Data
         }
         #endif
-        guard let data = snapshotData, let snapshot = LiveRideSnapshot.decode(data) else { return }
+        guard let data = snapshotData, let snapshot = LiveRideSnapshot.decode(data),
+              !CompanionRideState.isBacklog(snapshot, at: Date()) else { return }
         switch state.phase {
         case .idle, .ended:
             state.mirroringStarted(at: Date())
@@ -208,8 +209,10 @@ extension CompanionSession: HKWorkoutSessionDelegate {
         PhoneLog.companion.notice("received snapshots=\(snapshots.count, privacy: .public) of \(data.count, privacy: .public)")
         #endif
         DispatchQueue.main.async {
+            // ride-zone-bars AC8: skip backlog and apply only the newest, so
+            // returning from the background doesn't replay the queue.
             let now = Date()
-            for snapshot in snapshots {
+            for snapshot in CompanionRideState.toApply(snapshots, at: now) {
                 self.state.receive(snapshot, at: now)
             }
         }

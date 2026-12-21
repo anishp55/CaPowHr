@@ -52,13 +52,18 @@ struct CompanionRideState: Equatable {
     static let backlogAge: TimeInterval = 3
 
     /// True if the snapshot was sent more than `backlogAge` before `date`.
-    /// RED-PHASE STUB.
-    static func isBacklog(_ snapshot: LiveRideSnapshot, at date: Date) -> Bool { false }
+    static func isBacklog(_ snapshot: LiveRideSnapshot, at date: Date) -> Bool {
+        date.timeIntervalSince(snapshot.sentAt) > backlogAge
+    }
 
     /// From one delivery, the snapshots to apply: only the newest that isn't
     /// backlog, so the screen jumps to now instead of replaying (AC8).
-    /// RED-PHASE STUB.
-    static func toApply(_ batch: [LiveRideSnapshot], at date: Date) -> [LiveRideSnapshot] { batch }
+    static func toApply(_ batch: [LiveRideSnapshot], at date: Date) -> [LiveRideSnapshot] {
+        guard let newest = batch.filter({ !isBacklog($0, at: date) }).max(by: { $0.sentAt < $1.sentAt }) else {
+            return []
+        }
+        return [newest]
+    }
 
     mutating func receive(_ snapshot: LiveRideSnapshot, at date: Date) {
         if case .ended = phase { return }
