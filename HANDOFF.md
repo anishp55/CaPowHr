@@ -1,4 +1,18 @@
-# HANDOFF — ride-zone-bars: red + green runs, device install (Codex)
+# HANDOFF — ride-zone-bars: round 2 (bar widths, landscape box) (Codex)
+
+## Round 2 (do this; the parts below were done in round 1)
+The owner rides soon. In order, without asking:
+1. `git fetch origin`, `git switch feature/ride-zone-bars`, `git pull`. Clean status.
+2. `VERIFY_UI=1 scripts/verify.sh`. Expect PASS: unit **143 passed**, watch UI 3, iOS UI 2.
+   Compile-fix rules as in Part C below (add `CaPowHr/CompanionDemoFeed.swift` to the list).
+3. If it passes: install in place on iAKP14 and S12 (as Part E) and tell the owner.
+4. Then retake the three screenshots (Part C step 4), overwrite
+   `docs/diag/ride-zone-bars/*.png`, save the verify log as
+   `docs/diag/ride-zone-bars-round2.log`, update
+   `docs/diag/ride-zone-bars-device-install.log`, commit only those files, push.
+If step 2 fails, don't install; report the failure.
+
+# Round 1 (done)
 
 Read `AGENTS.md`, `CLAUDE.md` and `CLAUDE.fork.md` first. Spec:
 `docs/specs/ride-zone-bars.md`. This branch is stacked on

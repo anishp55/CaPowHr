@@ -44,3 +44,4 @@ The phone's ride screen shows 10-minute line graphs for power and heart rate. Th
 - Red tests and stubs pushed red, implementation before the lock (same overnight pattern as mirroring-recovery and effort-score).
 - No zone time shows "--" (the app's existing missing-value text), not "–".
 - Branched from `feature/effort-score`.
+- Round 2 (owner, 2026-12-21, from the round-1 screenshots): the current block took the whole bar, so block widths are now set explicitly (current 2.6× the others); the landscape metrics box is wider with larger text. The demo feed now sends zone times, average HR and an FTP of 200 so simulator screenshots show them.

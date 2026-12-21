@@ -167,7 +167,7 @@ struct RideView: View {
         return HStack(alignment: .top, spacing: 16) {
             leadBlock(snapshot, kind: kind, compact: true)
             heartRateBlock(snapshot, compact: true)
-            VStack(spacing: 6) {
+            VStack(spacing: 12) {
                 ListMetric(title: "Time", value: CompanionFormatter.elapsed(snapshot.elapsedSeconds), identifier: "grid.time")
                 ListMetric(title: "Cadence", value: CompanionFormatter.cadence(snapshot.cadenceRpm), identifier: "grid.cadence")
                 if kind.leadsWithPower {
@@ -178,8 +178,8 @@ struct RideView: View {
                 ListMetric(title: "Distance", value: CompanionFormatter.distance(snapshot.distanceMeters, unitRaw: unit), identifier: "grid.distance")
                 ListMetric(title: "Calories", value: CompanionFormatter.calories(snapshot.activeKcal), identifier: "grid.calories")
             }
-            .padding(10)
-            .frame(width: 170)
+            .padding(14)
+            .frame(width: 240)
             .overlay(RoundedRectangle(cornerRadius: 12).stroke(Color.secondary.opacity(0.35), lineWidth: 1))
         }
     }
@@ -334,22 +334,30 @@ private struct ZoneBar: View {
     let compact: Bool
     let idPrefix: String
 
+    /// The current block is this many times as wide as the others.
+    private static let currentWidthFactor: CGFloat = 2.6
+    private static let spacing: CGFloat = 4
+
     var body: some View {
         GeometryReader { geometry in
+            let count = model.colors.count
+            let hasCurrent = model.currentIndex != nil
+            let units = CGFloat(count) + (hasCurrent ? Self.currentWidthFactor - 1 : 0)
+            let unit = max(0, (geometry.size.width - Self.spacing * CGFloat(max(count - 1, 0))) / max(units, 1))
             let short = geometry.size.height * 0.34
-            HStack(alignment: .bottom, spacing: 4) {
+            HStack(alignment: .bottom, spacing: Self.spacing) {
                 ForEach(Array(model.colors.enumerated()), id: \.offset) { index, color in
                     if index == model.currentIndex {
                         currentBlock(color: color, zone: index + 1)
-                            .frame(height: geometry.size.height)
-                            .layoutPriority(1)
+                            .frame(width: unit * Self.currentWidthFactor, height: geometry.size.height)
                     } else {
                         RoundedRectangle(cornerRadius: 6)
                             .fill(Color(color).opacity(0.38))
-                            .frame(height: short)
+                            .frame(width: unit, height: short)
                     }
                 }
             }
+            .frame(width: geometry.size.width, height: geometry.size.height, alignment: .bottom)
             .overlay(alignment: .top) {
                 if model.currentIndex == nil {
                     zoneText(zoneLabel)
@@ -363,7 +371,6 @@ private struct ZoneBar: View {
     private func currentBlock(color: ZoneColor, zone: Int) -> some View {
         RoundedRectangle(cornerRadius: 8)
             .fill(Color(color))
-            .frame(minWidth: compact ? 44 : 96)
             .overlay(alignment: .bottomLeading) {
                 HStack(spacing: 3) {
                     Image(systemName: symbol)
@@ -371,6 +378,8 @@ private struct ZoneBar: View {
                 }
                 .font((compact ? Font.caption : Font.subheadline).bold())
                 .foregroundStyle(.black)
+                .lineLimit(1)
+                .minimumScaleFactor(0.6)
                 .padding(6)
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel(zoneLabel)
@@ -393,11 +402,11 @@ private struct ListMetric: View {
     var body: some View {
         HStack {
             Text(title.uppercased())
-                .font(.caption2)
+                .font(.footnote)
                 .foregroundStyle(.secondary)
             Spacer()
             Text(value)
-                .font(.subheadline.bold())
+                .font(.title3.bold())
                 .monospacedDigit()
                 .lineLimit(1)
                 .minimumScaleFactor(0.6)

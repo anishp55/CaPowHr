@@ -28,6 +28,7 @@ enum CompanionDemoFeed {
         PhoneLog.companion.notice("companion demo feed started")
         let start = Date()
         session.applyDemo { $0.mirroringStarted(at: start) }
+        session.ftpWatts = 200
         var second = 0
         timer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { t in
             second += 1
@@ -69,7 +70,10 @@ enum CompanionDemoFeed {
             activeKcal: t * 0.2,
             hrZone: ZoneReading(index: zoneIndex(bpm, upperBounds: [131, 142, 153, 164]), count: 5),
             powerZone: isRun ? nil : ZoneReading(index: zoneIndex(watts, upperBounds: PowerZonePlan.boundaries(ftpWatts: 200)), count: 7),
-            powerZoneStatus: isRun ? .unavailable : .custom
+            powerZoneStatus: isRun ? .unavailable : .custom,
+            averageHeartRateBpm: 135,
+            hrZoneSeconds: t.truncatingRemainder(dividingBy: 90),
+            powerZoneSeconds: isRun ? nil : t.truncatingRemainder(dividingBy: 45)
         )
     }
 
