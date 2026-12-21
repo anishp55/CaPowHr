@@ -1,0 +1,18 @@
+CaPowHr Debug device install
+Branch: feature/mirroring-recovery
+Source commit: d22f57c2af8eaaa7e8e7e58a50c3c38a22758e4d
+Recorded: 2026-12-21 03:07:02 EST
+Xcode 27.3
+Build version 27C47
+
+iPhone 14 Pro (iAKP14), iOS 27.2.1
+- Built the CaPowHr scheme in Debug for iAKP14.
+- Verified the app signature and installed in place using xcrun devicectl device install app.
+- Verified installed bundle com.anishp55.CaPowHr, version 3.0 (build 1), with devicectl device info apps.
+
+Apple Watch Series 12 (S12), watchOS 27.2.1
+- Built the CaPowHr Watch App scheme in Debug for S12.
+- Verified the app signature and installed in place using xcrun devicectl device install app.
+- Verified installed bundle com.anishp55.CaPowHr.watchkitapp, version 3.0 (build 1), with devicectl device info apps.
+
+Both builds used the project's existing signing configuration. No uninstall, app launch, or signing or project change was performed.
