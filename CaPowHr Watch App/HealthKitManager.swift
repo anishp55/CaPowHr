@@ -53,6 +53,28 @@ final class HealthKitManager: NSObject {
     private let minWriteInterval: TimeInterval = 1.0
 
     // MARK: - Authorization
+    /// Quantity types CaPowHr asks to write, besides the workout itself (cycling-speed AC4).
+    static let writeQuantityTypeIdentifiers: [HKQuantityTypeIdentifier] = [
+        .heartRate,
+        .cyclingPower,
+        .cyclingCadence,
+        .activeEnergyBurned,
+        .distanceCycling,
+        .distanceWalkingRunning,
+        .runningSpeed,
+        .walkingSpeed,
+        .cyclingSpeed
+    ]
+
+    /// The Health quantity type for a speed sample (cycling-speed AC3, AC5).
+    static func speedTypeIdentifier(for kind: SpeedSampleKind) -> HKQuantityTypeIdentifier {
+        switch kind {
+        case .cycling: return .cyclingSpeed
+        case .running: return .runningSpeed
+        case .walking: return .walkingSpeed
+        }
+    }
+
     func requestAuthorization() {
         guard HKHealthStore.isHealthDataAvailable() else {
             print("HealthKit is not available on this device")
@@ -71,17 +93,10 @@ final class HealthKitManager: NSObject {
             HKObjectType.quantityType(forIdentifier: .cyclingPower)!
         ]
 
-        let typesToWrite: Set<HKSampleType> = [
-            HKObjectType.workoutType(),
-            HKObjectType.quantityType(forIdentifier: .heartRate)!,
-            HKObjectType.quantityType(forIdentifier: .cyclingPower)!,
-            HKObjectType.quantityType(forIdentifier: .cyclingCadence)!,
-            HKObjectType.quantityType(forIdentifier: .activeEnergyBurned)!,
-            HKObjectType.quantityType(forIdentifier: .distanceCycling)!,
-            HKObjectType.quantityType(forIdentifier: .distanceWalkingRunning)!,
-            HKObjectType.quantityType(forIdentifier: .runningSpeed)!,
-            HKObjectType.quantityType(forIdentifier: .walkingSpeed)!
-        ]
+        var typesToWrite: Set<HKSampleType> = [HKObjectType.workoutType()]
+        for identifier in Self.writeQuantityTypeIdentifiers {
+            typesToWrite.insert(HKQuantityType(identifier))
+        }
 
         healthStore.requestAuthorization(toShare: typesToWrite, read: typesToRead) { success, error in
             if let error = error {
@@ -392,11 +407,11 @@ final class HealthKitManager: NSObject {
         }
     }
 
-    func addSpeedSample(_ metersPerSecond: Double, isRunning: Bool) {
+    func addSpeedSample(_ metersPerSecond: Double, kind: SpeedSampleKind) {
         let now = Date()
         if let last = lastSpeedWriteAt, now.timeIntervalSince(last) < minWriteInterval { return }
         lastSpeedWriteAt = now
-        let identifier: HKQuantityTypeIdentifier = isRunning ? .runningSpeed : .walkingSpeed
+        let identifier = Self.speedTypeIdentifier(for: kind)
         guard let type = HKQuantityType.quantityType(forIdentifier: identifier) else { return }
         let quantity = HKQuantity(unit: HKUnit.meter().unitDivided(by: HKUnit.second()), doubleValue: metersPerSecond)
         let sample = HKQuantitySample(type: type, quantity: quantity, start: now, end: now)

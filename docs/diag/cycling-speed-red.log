@@ -1,0 +1,25 @@
+HEAD tested: b84dbe46fb777f14e6cb1470443d8695b020b4c1
+
+=== VERIFY SUMMARY ===
+finished: 2026-12-13 21:41:19 EST
+commit: b84dbe4 (feature/cycling-speed)
+fingerprint: b1c333413e76b8f9ab9fa761e65650703ff9daa5
+build+typecheck: PASS (19s)
+ios build: PASS (13s)
+lint: SKIP (no linter configured)
+unit tests: FAIL exit 65 (43s) — 92 passed, 6 failed
+ui tests: SKIP (set VERIFY_UI=1)
+RESULT: FAIL
+
+=== CyclingSpeedTests ===
+CyclingSpeedTests/ac1_ac5_treadmillsKeepTheirSpeedAndRowingWritesNone()	Failed
+CyclingSpeedTests/ac1_indoorRideWritesCyclingSpeed()	Failed
+CyclingSpeedTests/ac2_noSpeedSampleWhilePaused()	Passed
+CyclingSpeedTests/ac2_speedSampleWhileRiding()	Failed
+CyclingSpeedTests/ac3_cyclingKindWritesCyclingSpeedType()	Failed
+CyclingSpeedTests/ac4_writePermissionsIncludeCyclingSpeed()	Failed
+CyclingSpeedTests/ac4_writePermissionsKeepTheExistingTypes()	Passed
+CyclingSpeedTests/ac5_treadmillKindsKeepTheirTypes()	Failed
+
+=== git status --porcelain after verify ===
+(empty)
