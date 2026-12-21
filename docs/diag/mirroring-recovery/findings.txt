@@ -1,0 +1,131 @@
+CaPowHr mirroring findings
+Original ride: December 20, 2026, approximately 18:32–20:00 EST
+Devices: iAKP14 and S12. All timestamps below are EST.
+
+Conclusion
+
+S12 acknowledged the Indoor Cycle launch request over IDS. The phone never
+logged a mirroring start or snapshot for that ride. The only timed mirroring
+failure in these records occurred later, when the iPhone healthd restarted
+and a new instance's recovery request to PairedCompanion timed out. This
+explains the failed recovery. The archived events do not establish why the
+initial mirror was never observed on the phone.
+
+1. Did S12 get the start request, and when did a workout reach running?
+
+Yes at the device transport level. The phone healthd addressed an indoor
+cycling configuration for CaPowHr to S12 and received S12's matching Start
+Workout App response. The watch app was already PID 544, active in the logs
+as early as 18:22:44. It processed scene and RunningBoard activity around the
+acknowledgement. Those entries carry no launch reason or workout
+configuration. They cannot confirm a new launch, a configuration callback,
+session creation, or the time a new workout entered running. The ride being
+recorded on the watch is the observed outcome supplied by the owner.
+
+Phone request and acknowledgement:
+
+2026-12-20 18:32:01.862 Df healthd[32880:58c55e] [com.apple.HealthKit:workouts] Starting workout app com.anishp55.CaPowHr on watch. configuration: <HKWorkoutConfiguration:0x7d5ac73000 activity:HKWorkoutActivityTypeCycling location:indoors swimming location:unknown lap length:(null)>
+2026-12-20 18:32:02.325 Df CaPowHr[33363:58bf6d] [capowhr:companion] startWatchApp indoorCycle: success=true
+
+2026-12-20 18:32:02.160 Df healthd[32880:58c648] [com.apple.HealthKit:sync] resolved outgoing Start Workout App request 2E68FED5-EE20-496A-8626-E10398629B8B  to <IDSDevice:0x7d658d9ab0 "S12" (active) device-id:[redacted]>
+2026-12-20 18:32:02.324 Df healthd[32880:58c648] [com.apple.HealthKit:sync] received incoming Start Workout App response 07AE9EA5-BB65-412F-BB3C-73643CAB4518 HDCodableStartWorkoutAppResponse from <IDSDevice:0x7d658d9ab0 "S12" (active) device-id:[redacted]>
+
+Watch process activity:
+
+2026-12-20 18:22:44.734 A  CaPowHr Watch App[544:422a] (CoreFoundation) Loading Preferences From System CFPrefsD
+
+2026-12-20 18:32:02.272 A  CaPowHr Watch App[544:4223] (PepperUICore) Scene handleEvent
+2026-12-20 18:32:02.305 A  CaPowHr Watch App[544:4a78] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:02.381 A  CaPowHr Watch App[544:422c] (RunningBoardServices) observedProcessStatesDidChange
+
+The watch PowerLog application table also identifies PID 544 as
+com.anishp55.CaPowHr.watchkitapp at 18:22:46.045.
+
+2. Did CaPowHr call startMirroringToCompanionDevice?
+
+Unknown. No watch HDWorkoutSessionServer transition, [Primary] session, or
+setup of a mirrored or remote workout session for this ride was retained.
+No incoming HKMirroredWorkoutSession-startMirroring request or
+mirrored-session callback was found on the phone. These results leave the
+watch-side call and the initial handshake unverified.
+
+3. Did mirroring fail, never complete, or start and then disconnect?
+
+Initial outcome unknown. No watch-side workout mirroring error or
+disconnect could be timed. At 19:56:48 the phone's healthd process changed
+from PID 32880 to 33472. The new daemon issued recoverSession over Rapport
+to PairedCompanion at 19:56:49.915. At 20:17:03.693 it reported Code 300,
+with underlying Rapport Code -6722, Request timed out. This was a recovery
+failure after the daemon restart. The request is not tied to a specific
+workout in the retained lines, so it cannot establish an earlier mirror or
+explain the failure at 18:32.
+
+Phone restart and recovery:
+
+2026-12-20 19:56:48.175 Df runningboardd[28529:59a093] [com.apple.runningboard:ttl] [osservice<com.apple.healthd>:32880] termination reported by launchd (1, 7, 9)
+2026-12-20 19:56:48.250 Df healthd[33472:59a228] [com.apple.HealthKit:default] healthd launched on 24B156
+
+2026-12-20 19:56:49.915 Df healthd[33472:59a237] [com.apple.HealthKit:sync] [mirroring] HDRapportMessenger: Sending request [CCCA] <HKMirroredWorkoutSession-recoverSession> (0 bytes)
+2026-12-20 19:56:49.916 Df healthd[33472:59a233] [com.apple.rapport:CLinkClient] SendRequestID 'HKMirroredWorkoutSession', 3 keys, to rapport:rdid:PairedCompanion at high priority
+2026-12-20 20:17:03.692 Df healthd[33472:59d9a4] [com.apple.rapport:CLinkClient] ### SendRequestID 'HKMirroredWorkoutSession' to <rapport:rdid:PairedCompanion> error: kTimeoutErr
+2026-12-20 20:17:03.693 E  healthd[33472:59d9a4] [com.apple.HealthKit:workouts] [mirroring] HDWorkoutMirroringManager: Failed to recover mirrored workout session: Error Domain=com.apple.healthkit Code=300 "Remote device is unreachable" UserInfo={NSLocalizedDescription=Remote device is unreachable, NSUnderlyingError=0x79e1705c20 {Error Domain=RPErrorDomain Code=-6722 "Request timed out" UserInfo={NSLocalizedDescription=Request timed out}}}
+
+4. Was another workout active on S12 at 18:32?
+
+Unknown. The watch app process was present before the request, but process
+activity does not identify an active workout session. No session ownership
+or workout state transition was logged for either CaPowHr or another app.
+The watch PowerLog PLWorkoutAgent_EventInterval_WorkoutSession table was
+empty. The phone's separate Apple Fitness mirroredStartData launch requests
+came after the CaPowHr request. They show outgoing requests, with no evidence
+that a second session started or displaced this ride.
+
+Later outgoing Apple Fitness requests on the phone:
+
+2026-12-20 18:32:23.749 Df Fitness[30543:58c83a] [com.apple.HealthKit:workouts] Requesting Apple watch workout app launch with mirroredStartData
+2026-12-20 18:32:47.049 Df Fitness[30543:58aa14] [com.apple.HealthKit:workouts] Requesting Apple watch workout app launch with mirroredStartData
+
+5. Did phone healthd receive a mirror but fail to hand it to CaPowHr?
+
+No recorded incoming mirror or failed handoff between 18:31 and 18:40.
+CaPowHr was running and in the foreground at the initial request.
+It moved to background at 18:32:05.018 and was reported suspended at
+18:32:05.294. There was no incoming mirror, session callback, missing
+handler, delivery failure, or received snapshot to connect that suspension
+to. The Start Workout App response at 18:32:02.324 was an acknowledgement
+of the outbound launch request. It did not carry a mirrored session.
+
+Phone lifecycle:
+
+2026-12-20 18:32:00.540 Df SpringBoard[28530:58bd65] [com.apple.FrontBoard:Process] [app<com.anishp55.CaPowHr>:33363] Setting process visibility to: Foreground
+2026-12-20 18:32:05.018 Df SpringBoard[28530:58c5b5] [com.apple.FrontBoard:Process] [app<com.anishp55.CaPowHr>:33363] Setting process visibility to: Background
+2026-12-20 18:32:05.294 Df wcd[32313:5666a2] [com.apple.wcd:WC] BKSApplicationStateBackgroundTaskSuspended for bundleID: com.anishp55.CaPowHr
+
+Archive coverage and searches
+
+Sources were bundles/phone.logarchive and the watch-only December 21
+sysdiagnose's system_logs.logarchive and PowerLog. Queries used explicit
+--archive paths, compact output, and included info, debug, and signposts.
+The watch HealthKit startup search ran from 18:25 to 18:40. The broader
+watch and phone mirroring searches ran through 20:30 and included time
+before the 18:32 request. No later reproduction logs were used.
+
+Watch: searched healthd, com.apple.HealthKit (capital K), com.apple.workout,
+category workouts, HDWorkoutSessionServer, workout configuration and
+session messages, and CaPowHr references in RunningBoard, WatchKit, and
+scene activity. Also searched for startMirroring, [Primary], mirrored and
+remote session setup, Rapport, PairedCompanion, Code=300, Remote device is
+unreachable, Failed to send session updates, disconnect, and remote session
+delegate. The 18:25–18:40 startup query returned 3,953 activity events and
+no workout-state records. The broader 18:00–20:30 HealthKit/workouts query
+returned 150 HealthKit persisted signposts and no workout-session messages.
+The WatchKit transport PowerLog table had no records around the start.
+
+Phone: searched all healthd and Apple HealthKit records from 18:31–18:40
+alongside CaPowHr and system lifecycle references. The wider 18:00–20:30
+search for incoming startMirroring, mirrored session received, mirroring
+or remote session handlers, and received snapshots returned only the
+column header. A 19:45–20:45 healthd search for a saved workout keyed to
+CaPowHr or the 18:30–18:39 start time found no matching messages. The late
+phone healthd restart and Rapport recovery were verified separately.
+Device identifiers were redacted in the excerpts.
