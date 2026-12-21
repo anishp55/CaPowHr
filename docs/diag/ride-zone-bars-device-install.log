@@ -91,3 +91,7 @@ ERROR: A connection to this device could not be established. (com.apple.dt.CoreD
        ----------------------------------------
            Timed out while attempting to establish tunnel using negotiated network parameters. (com.apple.dt.RemotePairingError error 1001 (0x3E9))
            NSLocalizedRecoverySuggestion = Ensure the device is accessible from this machine over an infrastructure network, or ensure WiFi is enabled on both machines.
+
+S12 follow-up at 2026-12-21 14:40:31 EST
+Source commit: 2c1fcced2309716132ff49272e6acb6c3d5f2ff0
+Installed com.anishp55.CaPowHr.watchkitapp in place and confirmed version 3.0 (build 1) with devicectl.
