@@ -28,7 +28,8 @@ struct ContentView: View {
                     onDiscard: {
                         stravaUploader.resetStatus()
                         workoutManager.discardCurrentWorkout()
-                    }
+                    },
+                    effortScore: $workoutManager.effortScore
                 )
             } else if workoutManager.isAwaitingSave {
                 SaveDiscardView(

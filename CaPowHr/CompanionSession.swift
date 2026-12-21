@@ -51,7 +51,10 @@ final class CompanionSession: NSObject, ObservableObject {
         let read: Set<HKObjectType> = [
             HKObjectType.workoutType(),
             HKQuantityType(.cyclingPower),
-            HKQuantityType(.cyclingFunctionalThresholdPower)
+            HKQuantityType(.cyclingFunctionalThresholdPower),
+            // effort-score AC4: max and resting HR for the watch's effort estimate.
+            HKQuantityType(.heartRate),
+            HKQuantityType(.restingHeartRate)
         ]
         do {
             try await healthStore.requestAuthorization(toShare: share, read: read)

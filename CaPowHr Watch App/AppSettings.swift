@@ -111,6 +111,24 @@ enum AppSettings {
         }
     }
 
+    /// JSON `EffortContext` received from the iPhone (effort-score AC4).
+    static let effortContextKey = "effortContext"
+
+    /// The last max/resting HR the iPhone sent; nil if none or unreadable.
+    static var effortContext: EffortContext? {
+        get {
+            guard let data = UserDefaults.standard.data(forKey: effortContextKey) else { return nil }
+            return EffortContext.decode(data)
+        }
+        set {
+            if let newValue {
+                UserDefaults.standard.set(newValue.encoded(), forKey: effortContextKey)
+            } else {
+                UserDefaults.standard.removeObject(forKey: effortContextKey)
+            }
+        }
+    }
+
     static var distanceUnit: DistanceUnit {
         get {
             let raw = UserDefaults.standard.string(forKey: distanceUnitKey) ?? DistanceUnit.miles.rawValue

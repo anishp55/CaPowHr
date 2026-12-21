@@ -42,8 +42,9 @@ final class ZoneContextPublisher: NSObject, WCSessionDelegate {
         isPublishing = true
         Task {
             let context = await makeContext()
+            let effort = await makeEffortContext()
             await MainActor.run {
-                self.send(context)
+                self.send(context, effort: effort)
                 self.isPublishing = false
             }
         }
@@ -65,6 +66,44 @@ final class ZoneContextPublisher: NSObject, WCSessionDelegate {
             ftp = BestTwentyMinutePower.ftp(fromBest: best)
         }
         return PowerZoneContext(hasPreferredPowerZones: preferred, ftpWatts: ftp, computedAt: Date())
+    }
+
+    // MARK: - Effort context (effort-score AC4)
+
+    /// Max HR looks back this far.
+    private static let maxHRLookback: TimeInterval = 365 * 24 * 3600
+    /// Resting HR must be at least this recent.
+    private static let restingHRLookback: TimeInterval = 2 * 24 * 3600
+
+    private func makeEffortContext() async -> EffortContext {
+        EffortContext(maxHR: await maxHeartRate(), restingHR: await latestRestingHeartRate(), computedAt: Date())
+    }
+
+    /// The highest heart-rate sample in Health over the last 12 months, bpm.
+    private func maxHeartRate() async -> Double? {
+        let predicate = HKQuery.predicateForSamples(withStart: Date().addingTimeInterval(-Self.maxHRLookback), end: nil)
+        let descriptor = HKStatisticsQueryDescriptor(
+            predicate: .quantitySample(type: HKQuantityType(.heartRate), predicate: predicate),
+            options: .discreteMax
+        )
+        let bpm = HKUnit.count().unitDivided(by: .minute())
+        guard let value = try? await descriptor.result(for: healthStore)?.maximumQuantity()?.doubleValue(for: bpm),
+              value > 0 else { return nil }
+        return value
+    }
+
+    /// The most recent resting heart rate from the last 2 days, bpm.
+    private func latestRestingHeartRate() async -> Double? {
+        let predicate = HKQuery.predicateForSamples(withStart: Date().addingTimeInterval(-Self.restingHRLookback), end: nil)
+        let descriptor = HKSampleQueryDescriptor(
+            predicates: [.quantitySample(type: HKQuantityType(.restingHeartRate), predicate: predicate)],
+            sortDescriptors: [SortDescriptor(\.endDate, order: .reverse)],
+            limit: 1
+        )
+        let bpm = HKUnit.count().unitDivided(by: .minute())
+        guard let sample = try? await descriptor.result(for: healthStore).first else { return nil }
+        let value = sample.quantity.doubleValue(for: bpm)
+        return value > 0 ? value : nil
     }
 
     private func hasPreferredPowerZones() async -> Bool {
@@ -121,7 +160,9 @@ final class ZoneContextPublisher: NSObject, WCSessionDelegate {
 
     // MARK: - Sending
 
-    private func send(_ context: PowerZoneContext) {
+    /// Both contexts go in one dictionary: each `updateApplicationContext`
+    /// replaces the whole previous one (effort-score AC4).
+    private func send(_ context: PowerZoneContext, effort: EffortContext) {
         let session = WCSession.default
         guard WCSession.isSupported(), session.activationState == .activated else {
             #if DEBUG
@@ -130,7 +171,10 @@ final class ZoneContextPublisher: NSObject, WCSessionDelegate {
             return
         }
         do {
-            try session.updateApplicationContext([PowerZoneContext.applicationContextKey: context.encoded()])
+            try session.updateApplicationContext([
+                PowerZoneContext.applicationContextKey: context.encoded(),
+                EffortContext.applicationContextKey: effort.encoded()
+            ])
             #if DEBUG
             PhoneLog.zones.notice("zone context sent: preferred=\(context.hasPreferredPowerZones, privacy: .public) ftp=\(context.ftpWatts ?? -1, privacy: .public)")
             #endif

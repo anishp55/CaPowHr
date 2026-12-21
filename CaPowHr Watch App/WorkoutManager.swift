@@ -50,6 +50,10 @@ class WorkoutManager: NSObject, ObservableObject {
     @Published var isEndingCollection: Bool = false
     @Published var isSavingWorkout: Bool = false
     @Published var workoutSummary: WorkoutSummaryData?
+    /// The Effort value on the summary screen (effort-score AC6); nil shows "–".
+    @Published var effortScore: Double?
+    /// The score worked out when the ride stopped (effort-score AC5).
+    private var calculatedEffort: Double?
     @Published var connectedDevices: [String] = []
     @Published var distanceMeters: Double = 0
     @Published var activeEnergyKcal: Double = 0
@@ -480,6 +484,12 @@ class WorkoutManager: NSObject, ObservableObject {
             isDisplayOnlyMode: false
         )
         workoutSummary = summary
+        calculatedEffort = EffortCalculation.calculated(
+            for: currentWorkoutType,
+            averageHR: summary.averageHeartRate,
+            context: AppSettings.effortContext
+        )
+        effortScore = calculatedEffort
         #if DEBUG
         stopVirtualBike()
         #endif
@@ -595,7 +605,12 @@ class WorkoutManager: NSObject, ObservableObject {
     }
     
     private func finishWorkout() {
-        hkManager.finishWorkout { [weak self] success, _ in
+        // effort-score AC7, AC8: auto-save never changes effortScore, so it
+        // saves the calculated value as an estimate.
+        let effortSamples = EffortCalculation.samples(calculated: calculatedEffort, chosen: effortScore)
+        calculatedEffort = nil
+        effortScore = nil
+        hkManager.finishWorkout(effortSamples: effortSamples) { [weak self] success, _ in
             if success { print("Workout saved successfully") }
             DispatchQueue.main.async {
                 guard let self = self else { return }
@@ -621,6 +636,8 @@ class WorkoutManager: NSObject, ObservableObject {
     }
     
     func discardCurrentWorkout() {
+        calculatedEffort = nil
+        effortScore = nil
         hkManager.discardWorkout()
         print("Workout discarded")
         finalizeStoppedWorkout(save: false)

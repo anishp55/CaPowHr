@@ -53,6 +53,11 @@ final class ZoneContextReceiver: NSObject, WCSessionDelegate {
     }
 
     private func store(_ applicationContext: [String: Any]) {
+        // effort-score AC4: travels in the same dictionary as the zone context.
+        if let data = applicationContext[EffortContext.applicationContextKey] as? Data,
+           let effort = EffortContext.decode(data) {
+            AppSettings.effortContext = effort
+        }
         guard let data = applicationContext[PowerZoneContext.applicationContextKey] as? Data,
               let context = PowerZoneContext.decode(data) else { return }
         AppSettings.powerZoneContext = context

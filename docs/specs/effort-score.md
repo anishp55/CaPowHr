@@ -40,11 +40,11 @@ Effort on bike and rowing workouts is entered by hand in Fitness after every rid
 
 ## Plan
 - [ ] 1. Failing tests for AC1–AC3, AC5–AC8 (pure) with stubs; red run on Codex; owner locks them
-- [ ] 2. Pure types: `EffortScore`, `EffortContext`, `EffortCalculation`
-- [ ] 3. Phone reads and send; watch store
-- [ ] 4. Watch summary Effort row and save path
+- [x] 2. Pure types: `EffortScore`, `EffortContext`, `EffortCalculation`
+- [x] 3. Phone reads and send; watch store
+- [x] 4. Watch summary Effort row and save path
 - [ ] 5. Device ride for AC10; evidence in `docs/diag/`
-- [ ] 6. Update ARCHITECTURE.md, decisions.md
+- [ ] 6. Update ARCHITECTURE.md (done), decisions.md
 
 ## Deviations
 - AC2: the 28 FITIV workouts aren't fixtures (their HR values are only in Health, which this work didn't read); the five spot checks from `effort-score-findings.md` stand in.

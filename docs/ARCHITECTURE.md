@@ -122,6 +122,9 @@ HealthKit ◄──samples── HealthKitManager ◄──── WorkoutManager
 | HealthKit (read, watch) | heartRate, activeEnergyBurned, basalEnergyBurned, cyclingPower | `HealthKitManager` | — |
 | HealthKit (iPhone) | read: workouts, cyclingPower, cyclingFunctionalThresholdPower (FTP, or 95% of best 20 min over 90 days); share: workouts | `CompanionSession`, `ZoneContextPublisher` | — |
 | WatchConnectivity | application context key `powerZoneContext` | iPhone → watch | JSON `PowerZoneContext` |
+| WatchConnectivity | application context key `effortContext` (same dictionary) | iPhone → watch | JSON `EffortContext` v1 (max HR over 12 months, latest resting HR) |
+| UserDefaults.standard (watch) | `effortContext` | `AppSettings.effortContext` | JSON `EffortContext` v1 |
+| HealthKit (watch, effort) | share `workoutEffortScore`, `estimatedWorkoutEffortScore`; zero-length samples related to the saved workout | `HealthKitManager` | HK samples (`appleEffortScore`) |
 | Workout mirroring | `LiveRideSnapshot` v1 | watch → iPhone, 1 Hz | JSON |
 | WatchConnectivity messages | `liveSnapshot` (`LiveRideSnapshot` v1), `rideEnded` | watch → iPhone, only while mirroring is down | JSON / Bool |
 | WatchConnectivity message or user info | `mirroringRequest` (`MirroringRequest` v1) | iPhone → watch, on foreground with no live ride | JSON |

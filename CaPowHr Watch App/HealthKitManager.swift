@@ -62,7 +62,9 @@ final class HealthKitManager: NSObject {
         .distanceWalkingRunning,
         .runningSpeed,
         .walkingSpeed,
-        .cyclingSpeed
+        .cyclingSpeed,
+        .workoutEffortScore,
+        .estimatedWorkoutEffortScore
     ]
 
     /// The Health quantity type for a speed sample (cycling-speed AC3, AC5).
@@ -262,8 +264,13 @@ final class HealthKitManager: NSObject {
         workoutSession?.resume()
     }
 
-    func finishWorkout(completion: @escaping (Bool, Error?) -> Void) {
+    /// Ends the builder and saves the workout, then relates any effort
+    /// samples to it (effort-score AC9). A failed effort save is logged only.
+    func finishWorkout(effortSamples: [EffortSample] = [], completion: @escaping (Bool, Error?) -> Void) {
         workoutBuilder?.finishWorkout { workout, error in
+            if let workout, !effortSamples.isEmpty {
+                self.relateEffort(effortSamples, to: workout)
+            }
             #if DEBUG
             let savedKcal = workout?.statistics(for: HKQuantityType(.activeEnergyBurned))?
                 .sumQuantity()?.doubleValue(for: .kilocalorie())
@@ -278,6 +285,28 @@ final class HealthKitManager: NSObject {
             self.workoutBuilder = nil
             self.workoutSession = nil
             self.liveDataSource = nil
+        }
+    }
+
+    /// Zero-length effort samples at the workout's start, related to it with
+    /// `relateWorkoutEffortSample` (effort-score AC7, AC9).
+    private func relateEffort(_ samples: [EffortSample], to workout: HKWorkout) {
+        for effort in samples {
+            let identifier: HKQuantityTypeIdentifier = effort.kind == .estimate ? .estimatedWorkoutEffortScore : .workoutEffortScore
+            let sample = HKQuantitySample(
+                type: HKQuantityType(identifier),
+                quantity: HKQuantity(unit: .appleEffortScore(), doubleValue: effort.value),
+                start: workout.startDate,
+                end: workout.startDate
+            )
+            healthStore.relateWorkoutEffortSample(sample, with: workout, activity: nil) { success, error in
+                if !success {
+                    print("Error saving effort \(effort.value): \(error?.localizedDescription ?? "unknown")")
+                }
+                #if DEBUG
+                EnergyDebugLog.logger.notice("effort \(effort.kind == .estimate ? "estimate" : "rating", privacy: .public) \(effort.value, privacy: .public): saved=\(success, privacy: .public)")
+                #endif
+            }
         }
     }
 

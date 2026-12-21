@@ -6,8 +6,6 @@
 //  in the application context next to `PowerZoneContext`
 //  (docs/specs/effort-score.md, AC3, AC4). Versioned with `v`.
 //
-//  RED-PHASE STUB: encoded() is empty and decode() returns nil.
-//
 
 import Foundation
 
@@ -25,8 +23,15 @@ struct EffortContext: Codable, Equatable {
     var restingHR: Double?
     var computedAt: Date
 
-    func encoded() -> Data { Data() }
+    func encoded() -> Data {
+        (try? JSONEncoder().encode(self)) ?? Data()
+    }
 
     /// nil for malformed data, another kind, or any version other than 1.
-    static func decode(_ data: Data) -> EffortContext? { nil }
+    static func decode(_ data: Data) -> EffortContext? {
+        guard let context = try? JSONDecoder().decode(EffortContext.self, from: data),
+              context.v == currentVersion,
+              context.kind == "effort" else { return nil }
+        return context
+    }
 }

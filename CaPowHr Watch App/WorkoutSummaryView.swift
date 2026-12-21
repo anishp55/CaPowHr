@@ -68,6 +68,8 @@ struct WorkoutSummaryView: View {
     @ObservedObject var stravaUploader: StravaUploader
     var onSave: () -> Void
     var onDiscard: () -> Void
+    /// The Effort value (effort-score AC6); nil hides the row.
+    var effortScore: Binding<Double?>? = nil
     @AppStorage(AppSettings.fitExportEnabledKey) private var fitExportEnabled: Bool = false
     @State private var fitExportURL: URL?
     @State private var exportError: String?
@@ -92,6 +94,10 @@ struct WorkoutSummaryView: View {
                 }
                 if !summary.laps.isEmpty {
                     summaryRow("Laps", "\(summary.laps.count)")
+                }
+
+                if let effortScore, !summary.isDisplayOnlyMode {
+                    EffortRow(value: effortScore)
                 }
 
                 if summary.isDisplayOnlyMode {
@@ -180,3 +186,39 @@ struct WorkoutSummaryView: View {
     )
 }
 #endif
+
+/// Effort on the summary screen: − and + move 0.5 within 1–10; "–" when
+/// there's no score, and the first tap gives 5 (effort-score AC6).
+struct EffortRow: View {
+    @Binding var value: Double?
+
+    var body: some View {
+        HStack {
+            Button {
+                value = EffortScore.adjusted(value, steps: -1)
+            } label: {
+                Image(systemName: "minus")
+            }
+            .buttonStyle(.bordered)
+            .frame(width: 40)
+
+            VStack(spacing: 0) {
+                Text("Effort")
+                    .font(.caption2)
+                    .foregroundColor(.secondary)
+                Text(value.map { $0.truncatingRemainder(dividingBy: 1) == 0 ? String(Int($0)) : String(format: "%.1f", $0) } ?? "–")
+                    .font(.title3)
+                    .monospacedDigit()
+            }
+            .frame(maxWidth: .infinity)
+
+            Button {
+                value = EffortScore.adjusted(value, steps: 1)
+            } label: {
+                Image(systemName: "plus")
+            }
+            .buttonStyle(.bordered)
+            .frame(width: 40)
+        }
+    }
+}
