@@ -55,6 +55,54 @@ struct RideZoneDisplayTests {
         #expect(timer.seconds(atElapsed: 60) == nil)
     }
 
+    @Test("AC1: a 15-minute ride through the zones, with a pause and a gap, never loses zone time")
+    func ac1_fifteenMinuteRide() {
+        // Each segment runs from `start` (wall second) to the next one.
+        let script: [(start: Int, hr: Int?, power: Int?)] = [
+            (0, 1, 1), (60, 1, 2), (95, 2, 2), (130, 2, 3), (150, 2, 2), (200, 3, 3),
+            (260, 3, 4), (290, 3, 3), (330, 2, 2), (400, 2, nil), (420, 2, 2), (480, 3, 5),
+            (510, 4, 6), (540, 4, 4), (600, 3, 3), (660, 2, 2), (720, 1, 1), (780, 2, 3),
+            (840, 1, 2)
+        ]
+        let end = 900
+        // Paused for wall seconds 600–659: ride time stays at 600, then runs 60 s behind.
+        func elapsed(_ wall: Int) -> Int {
+            if (600..<660).contains(wall) { return 600 }
+            return wall < 600 ? wall : wall - 60
+        }
+        func zones(at wall: Int) -> (hr: Int?, power: Int?) {
+            let segment = script.last { $0.start <= wall }!
+            return (segment.hr, segment.power)
+        }
+
+        for kind in ["heart rate", "power"] {
+            var timer = ZoneTimer()
+            var expected: [Int: Int] = [:]      // ride seconds counted independently
+            var highest: [Int: Double] = [:]    // the most each zone has shown
+            for wall in 0..<end {
+                let pair = zones(at: wall)
+                let zone = kind == "power" ? pair.power : pair.hr
+                let rideTime = elapsed(wall)
+                timer.update(zone: zone, atElapsed: Double(rideTime))
+                let shown = timer.seconds(atElapsed: Double(rideTime))
+                if let zone {
+                    let want = Double(expected[zone, default: 0])
+                    #expect(shown == want, "\(kind) zone \(zone) at \(wall) s")
+                    #expect((shown ?? -1) >= highest[zone, default: 0], "\(kind) zone \(zone) went back at \(wall) s")
+                    highest[zone] = shown
+                } else {
+                    #expect(shown == nil, "\(kind): no zone at \(wall) s")
+                }
+                if let zone, wall + 1 < end, elapsed(wall + 1) > rideTime {
+                    expected[zone, default: 0] += 1
+                }
+            }
+            // 839 ride seconds are counted (900 wall, less the 60 s pause and the last second); power has 20 s with no zone.
+            let total = expected.values.reduce(0, +)
+            #expect(total == (kind == "power" ? 819 : 839), "\(kind) total \(total)")
+        }
+    }
+
     // MARK: - AC2: the bars
 
     @Test("AC2: the power bar has 7 blocks in the power colours")

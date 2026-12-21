@@ -1,13 +1,13 @@
 # HANDOFF — ride-zone-bars: round 5 (Apple sizing, total time per zone, backlog skip) (Codex)
 
-## Round 5 (do this)
+## Round 5 (do this; branch head is the commit after d70facb)
 The owner rides again soon. In order, without asking:
 1. `git fetch origin`, `git switch feature/ride-zone-bars`, `git pull`. Clean status.
 2. Red check: `git switch --detach a512f35`, `scripts/verify.sh`. Expected to **fail**:
    unit tests **141 passed, 4 failed**; the failures are exactly
    `ac1_totalPerZone`, `ac1_noZone`, `ac8_backlog`, `ac8_newestOfBatch`.
    Save the log to `/tmp/ride-zone-bars-round5-red.log`. `git switch feature/ride-zone-bars`.
-3. `VERIFY_UI=1 scripts/verify.sh` at the branch head. Expect PASS: unit **145 passed**,
+3. `VERIFY_UI=1 scripts/verify.sh` at the branch head. Expect PASS: unit **146 passed** (round 5 plus the 15-minute ride test `ac1_fifteenMinuteRide`),
    watch UI 3, iOS UI 2. Compile-fix rules as in Part C below (add
    `CaPowHr/CompanionDemoFeed.swift`). If anything fails, don't install; report it.
 4. If it passes: install in place on iAKP14 and S12 and tell the owner right away.

@@ -9,7 +9,7 @@ The phone's ride screen shows 10-minute line graphs for power and heart rate. Th
 ## Acceptance criteria
 **Pure** (`Shared/`)
 
-1. AC1: `ZoneTimer` gives the total ride seconds (pauses excluded, because it is fed the ride's elapsed time) spent in the current zone over the whole ride: leaving a zone keeps its total and coming back continues it (owner, 2026-12-21, round 5). Time with no zone isn't counted. No zone gives nil; reset clears every total.
+1. AC1: `ZoneTimer` gives the total ride seconds (pauses excluded, because it is fed the ride's elapsed time) spent in the current zone over the whole ride: leaving a zone keeps its total and coming back continues it (owner, 2026-12-21, round 5). Time with no zone isn't counted. No zone gives nil; reset clears every total. A scripted 15-minute ride (zone changes both ways, a 60 s pause, a 20 s gap with no power zone) checks every second that each zone's shown time equals an independent count and never goes back (owner, 2026-12-21).
 2. AC2: `ZoneBarModel.power` has 7 blocks in `ZonePalette.power`, `heartRate` 5 in `ZonePalette.heartRate`. The current block is the zone's index − 1, clamped to the bar; no zone means no current block.
 3. AC3: `CompanionFormatter.zoneTime` reads like the ride timer ("4:12", "1:02:05"), "--" with none. `percentOfFTP` gives "87%" (rounded) and nil without watts or a positive FTP; `ftp` gives "FTP 210 W" or nil.
 
