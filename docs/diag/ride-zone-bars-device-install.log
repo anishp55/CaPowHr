@@ -1,0 +1,16 @@
+CaPowHr Debug device install
+Branch: feature/ride-zone-bars
+Source commit: 60e7bd014a18a566f39bd2a172e51241433bffd5
+Started: 2026-12-21 10:47:07 EST
+Xcode 27.3
+Build version 27C47
+
+iAKP14
+Installed com.anishp55.CaPowHr in place.
+Confirmed com.anishp55.CaPowHr, version 3.0 (build 1), with devicectl.
+
+S12
+Installed com.anishp55.CaPowHr.watchkitapp in place.
+Confirmed com.anishp55.CaPowHr.watchkitapp, version 3.0 (build 1), with devicectl.
+
+Used existing signing settings.
