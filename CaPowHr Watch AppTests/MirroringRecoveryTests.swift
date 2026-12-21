@@ -61,8 +61,10 @@ struct MirroringRecoveryTests {
     @Test("AC1: the first attempt starts when the session is running and mirroring was asked for")
     func ac1_firstAttempt() {
         var policy = MirroringRecoveryPolicy()
-        #expect(policy.requestMirroring(at: at(0)) == [])
-        #expect(policy.sessionRunning(at: at(0)) == [.startMirroring(attempt: 1)])
+        let r1 = policy.requestMirroring(at: at(0))
+        #expect(r1 == [])
+        let r2 = policy.sessionRunning(at: at(0))
+        #expect(r2 == [.startMirroring(attempt: 1)])
     }
 
     @Test("AC1: failed attempts retry after 2, 4, 8, 16, then 30 s each time")
@@ -72,8 +74,10 @@ struct MirroringRecoveryTests {
         let starts: [TimeInterval] = [0, 2, 6, 14, 30, 60, 90]
         for n in 1..<starts.count {
             policy.attemptFinished(attempt: n, success: false, at: at(starts[n - 1]))
-            #expect(policy.tick(at: at(starts[n] - 0.1)) == [], "attempt \(n + 1) early")
-            #expect(policy.tick(at: at(starts[n])) == [.startMirroring(attempt: n + 1)], "attempt \(n + 1)")
+            let r3 = policy.tick(at: at(starts[n] - 0.1))
+            #expect(r3 == [], "attempt \(n + 1) early")
+            let r4 = policy.tick(at: at(starts[n]))
+            #expect(r4 == [.startMirroring(attempt: n + 1)], "attempt \(n + 1)")
         }
     }
 
@@ -82,18 +86,22 @@ struct MirroringRecoveryTests {
         var policy = runningPolicy()
         policy.attemptFinished(attempt: 1, success: true, at: at(1))
         #expect(policy.isMirroring)
-        #expect(policy.tick(at: at(100)) == [])
+        let r5 = policy.tick(at: at(100))
+        #expect(r5 == [])
     }
 
     @Test("AC1: no attempts after the ride ends, or without a ride")
     func ac1_stopsWhenRideEnds() {
         var policy = runningPolicy()
         policy.attemptFinished(attempt: 1, success: false, at: at(0))
-        #expect(policy.tick(at: at(2)) == [.startMirroring(attempt: 2)])
+        let r6 = policy.tick(at: at(2))
+        #expect(r6 == [.startMirroring(attempt: 2)])
         policy.attemptFinished(attempt: 2, success: false, at: at(2))
         policy.rideEnded()
-        #expect(policy.tick(at: at(100)) == [])
-        #expect(policy.requestMirroring(at: at(101)) == [])
+        let r7 = policy.tick(at: at(100))
+        #expect(r7 == [])
+        let r8 = policy.requestMirroring(at: at(101))
+        #expect(r8 == [])
         #expect(!policy.isMirroring)
     }
 
@@ -102,10 +110,14 @@ struct MirroringRecoveryTests {
     @Test("AC2: an attempt with no completion after 5 s counts as failed")
     func ac2_timeout() {
         var policy = runningPolicy()
-        #expect(policy.tick(at: at(4.9)) == [])
-        #expect(policy.tick(at: at(5)) == [])       // timed out; retry 2 s later
-        #expect(policy.tick(at: at(6.9)) == [])
-        #expect(policy.tick(at: at(7)) == [.startMirroring(attempt: 2)])
+        let r9 = policy.tick(at: at(4.9))
+        #expect(r9 == [])
+        let r10 = policy.tick(at: at(5))
+        #expect(r10 == [])       // timed out; retry 2 s later
+        let r11 = policy.tick(at: at(6.9))
+        #expect(r11 == [])
+        let r12 = policy.tick(at: at(7))
+        #expect(r12 == [.startMirroring(attempt: 2)])
     }
 
     @Test("AC2: a late failure from a timed-out attempt changes nothing")
@@ -114,17 +126,20 @@ struct MirroringRecoveryTests {
         policy.tick(at: at(5))
         policy.attemptFinished(attempt: 1, success: false, at: at(6))
         #expect(!policy.isMirroring)
-        #expect(policy.tick(at: at(7)) == [.startMirroring(attempt: 2)])
+        let r13 = policy.tick(at: at(7))
+        #expect(r13 == [.startMirroring(attempt: 2)])
     }
 
     @Test("AC2: a late success from a timed-out attempt counts")
     func ac2_lateSuccessCounts() {
         var policy = runningPolicy()
         policy.tick(at: at(5))
-        #expect(policy.tick(at: at(7)) == [.startMirroring(attempt: 2)])
+        let r14 = policy.tick(at: at(7))
+        #expect(r14 == [.startMirroring(attempt: 2)])
         policy.attemptFinished(attempt: 1, success: true, at: at(8))
         #expect(policy.isMirroring)
-        #expect(policy.tick(at: at(100)) == [])
+        let r15 = policy.tick(at: at(100))
+        #expect(r15 == [])
     }
 
     // MARK: - AC3: one attempt at a time
@@ -145,38 +160,52 @@ struct MirroringRecoveryTests {
     @Test("AC4: after a disconnect, one probe send every 3 s and a retry 2 s later")
     func ac4_probesAfterDisconnect() {
         var policy = mirroringPolicy()
-        #expect(policy.snapshotSendDue(at: at(1)))
-        #expect(policy.snapshotSendDue(at: at(2)))
+        let r16 = policy.snapshotSendDue(at: at(1))
+        #expect(r16)
+        let r17 = policy.snapshotSendDue(at: at(2))
+        #expect(r17)
         policy.remoteDisconnected(at: at(10))
         #expect(!policy.isMirroring)
-        #expect(policy.snapshotSendDue(at: at(10)))
-        #expect(!policy.snapshotSendDue(at: at(11)))
-        #expect(policy.tick(at: at(11.9)) == [])
-        #expect(policy.tick(at: at(12)) == [.startMirroring(attempt: 2)])
-        #expect(!policy.snapshotSendDue(at: at(12.9)))
-        #expect(policy.snapshotSendDue(at: at(13)))
+        let r18 = policy.snapshotSendDue(at: at(10))
+        #expect(r18)
+        let r19 = policy.snapshotSendDue(at: at(11))
+        #expect(!r19)
+        let r20 = policy.tick(at: at(11.9))
+        #expect(r20 == [])
+        let r21 = policy.tick(at: at(12))
+        #expect(r21 == [.startMirroring(attempt: 2)])
+        let r22 = policy.snapshotSendDue(at: at(12.9))
+        #expect(!r22)
+        let r23 = policy.snapshotSendDue(at: at(13))
+        #expect(r23)
     }
 
     @Test("AC4: a probe that succeeds brings back the 1 Hz sends")
     func ac4_probeRestores() {
         var policy = mirroringPolicy()
         policy.remoteDisconnected(at: at(10))
-        #expect(policy.snapshotSendDue(at: at(10)))
+        let r24 = policy.snapshotSendDue(at: at(10))
+        #expect(r24)
         policy.sendFinished(success: true, at: at(10.5))
         #expect(policy.isMirroring)
-        #expect(policy.snapshotSendDue(at: at(11)))
-        #expect(policy.snapshotSendDue(at: at(12)))
+        let r25 = policy.snapshotSendDue(at: at(11))
+        #expect(r25)
+        let r26 = policy.snapshotSendDue(at: at(12))
+        #expect(r26)
     }
 
     @Test("AC4: a probe that fails changes nothing else")
     func ac4_failedProbe() {
         var policy = mirroringPolicy()
         policy.remoteDisconnected(at: at(10))
-        #expect(policy.snapshotSendDue(at: at(10)))
+        let r27 = policy.snapshotSendDue(at: at(10))
+        #expect(r27)
         policy.sendFinished(success: false, at: at(10.5))
         #expect(!policy.isMirroring)
-        #expect(!policy.snapshotSendDue(at: at(11)))
-        #expect(policy.tick(at: at(12)) == [.startMirroring(attempt: 2)])
+        let r28 = policy.snapshotSendDue(at: at(11))
+        #expect(!r28)
+        let r29 = policy.tick(at: at(12))
+        #expect(r29 == [.startMirroring(attempt: 2)])
     }
 
     // MARK: - AC6: WatchConnectivity fallback
@@ -185,7 +214,8 @@ struct MirroringRecoveryTests {
     func ac6_fallbackAtStart() {
         var policy = runningPolicy()
         policy.attemptFinished(attempt: 1, success: false, at: at(0))
-        #expect(policy.tick(at: at(2)) == [.startMirroring(attempt: 2)])
+        let r30 = policy.tick(at: at(2))
+        #expect(r30 == [.startMirroring(attempt: 2)])
         #expect(!policy.usesFallback(at: at(9.9)))
         #expect(policy.usesFallback(at: at(10)))
         policy.attemptFinished(attempt: 2, success: true, at: at(11))
@@ -273,20 +303,25 @@ struct MirroringRecoveryTests {
         policy.attemptFinished(attempt: 2, success: false, at: at(2))
         policy.tick(at: at(6))
         policy.attemptFinished(attempt: 3, success: false, at: at(6))
-        #expect(policy.tick(at: at(8)) == [])
-        #expect(policy.phoneRequested(at: at(8)) == [.startMirroring(attempt: 4)])
+        let r31 = policy.tick(at: at(8))
+        #expect(r31 == [])
+        let r32 = policy.phoneRequested(at: at(8))
+        #expect(r32 == [.startMirroring(attempt: 4)])
         #expect(policy.usesFallback(at: at(8)))
         policy.attemptFinished(attempt: 4, success: false, at: at(9))
-        #expect(policy.tick(at: at(11)) == [.startMirroring(attempt: 5)])   // backoff restarted at 2 s
+        let r33 = policy.tick(at: at(11))
+        #expect(r33 == [.startMirroring(attempt: 5)])   // backoff restarted at 2 s
     }
 
     @Test("AC7a: a phone request while the watch thinks it's mirroring still recovers")
     func ac7a_phoneRequestWhileMirroring() {
         var policy = mirroringPolicy()
-        #expect(policy.phoneRequested(at: at(20)) == [.startMirroring(attempt: 2)])
+        let r34 = policy.phoneRequested(at: at(20))
+        #expect(r34 == [.startMirroring(attempt: 2)])
         #expect(!policy.isMirroring)
         #expect(policy.usesFallback(at: at(20)))
-        #expect(policy.snapshotSendDue(at: at(20)))
+        let r35 = policy.snapshotSendDue(at: at(20))
+        #expect(r35)
         policy.sendFinished(success: true, at: at(21))
         #expect(policy.isMirroring)
         #expect(!policy.usesFallback(at: at(22)))
@@ -295,7 +330,8 @@ struct MirroringRecoveryTests {
     @Test("AC7a: a phone request with no ride is ignored")
     func ac7a_phoneRequestWithoutRide() {
         var policy = MirroringRecoveryPolicy()
-        #expect(policy.phoneRequested(at: at(0)) == [])
+        let r36 = policy.phoneRequested(at: at(0))
+        #expect(r36 == [])
         #expect(!policy.usesFallback(at: at(0)))
         #expect(!policy.isMirroring)
     }
