@@ -24,6 +24,8 @@ final class CompanionSession: NSObject, ObservableObject {
     @Published private(set) var state = CompanionRideState()
     /// Shown on the start screen when the watch couldn't be started (AC22).
     @Published var startError: String?
+    /// The FTP in the last zone context sent to the watch (ride-zone-bars AC4).
+    @Published var ftpWatts: Double?
 
     /// Called on the main thread when a mirrored ride ends (AC13 refresh).
     var onRideEnded: (() -> Void)?

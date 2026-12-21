@@ -699,7 +699,7 @@
 				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "CaPowHr uses Bluetooth to connect to indoor bikes, treadmills, rowers, and cycling power and cadence sensors for accurate workout tracking.";
 				INFOPLIST_KEY_NSHealthShareUsageDescription = "CaPowHr reads your heart rate, energy and cycling power during indoor workouts to show them, your training zones and your calories.";
 				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "CaPowHr saves your indoor workouts, with heart rate, power, cadence, speed, distance, and calories.";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_WKBackgroundModes = "workout-processing";
 				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = "$(CAPOWHR_BUNDLE_PREFIX).CaPowHr";
 				INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp = YES;
@@ -744,7 +744,7 @@
 				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "CaPowHr uses Bluetooth to connect to indoor bikes, treadmills, rowers, and cycling power and cadence sensors for accurate workout tracking.";
 				INFOPLIST_KEY_NSHealthShareUsageDescription = "CaPowHr reads your heart rate, energy and cycling power during indoor workouts to show them, your training zones and your calories.";
 				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "CaPowHr saves your indoor workouts, with heart rate, power, cadence, speed, distance, and calories.";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_WKBackgroundModes = "workout-processing";
 				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = "$(CAPOWHR_BUNDLE_PREFIX).CaPowHr";
 				INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp = YES;

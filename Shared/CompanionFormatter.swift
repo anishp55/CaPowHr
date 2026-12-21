@@ -80,20 +80,22 @@ enum CompanionFormatter {
     }
 
     /// Time in the current zone, "4:12" (as `elapsed`); "--" with none
-    /// (ride-zone-bars). RED-PHASE STUB.
+    /// (ride-zone-bars AC3).
     static func zoneTime(_ seconds: Double?) -> String {
-        ""
+        guard let seconds, seconds.isFinite else { return missing }
+        return elapsed(seconds)
     }
 
-    /// Watts as a share of FTP, "87%"; nil without both (ride-zone-bars).
-    /// RED-PHASE STUB.
+    /// Watts as a share of FTP, "87%"; nil without both (ride-zone-bars AC3).
     static func percentOfFTP(watts: Double?, ftp: Double?) -> String? {
-        nil
+        guard let watts, watts.isFinite, let ftp, ftp.isFinite, ftp > 0 else { return nil }
+        return "\(Int((watts / ftp * 100).rounded()))%"
     }
 
-    /// "FTP 210 W"; nil without an FTP (ride-zone-bars). RED-PHASE STUB.
+    /// "FTP 210 W"; nil without an FTP (ride-zone-bars AC3).
     static func ftp(_ watts: Double?) -> String? {
-        nil
+        guard let watts, watts.isFinite, watts > 0 else { return nil }
+        return "FTP \(Int(watts.rounded())) W"
     }
 
     private static func whole(_ value: Double?, unit: String) -> String {

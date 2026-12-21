@@ -65,7 +65,10 @@ extension WorkoutManager {
             activeKcal: activeEnergyKcal,
             hrZone: heartRateZone,
             powerZone: showsPowerZone ? powerZone : nil,
-            powerZoneStatus: status
+            powerZoneStatus: status,
+            averageHeartRateBpm: averageHeartRateSoFar,
+            hrZoneSeconds: heartRateZone == nil ? nil : heartRateZoneTimer.seconds(atElapsed: workoutDuration),
+            powerZoneSeconds: showsPowerZone && powerZone != nil ? powerZoneTimer.seconds(atElapsed: workoutDuration) : nil
         )
     }
 

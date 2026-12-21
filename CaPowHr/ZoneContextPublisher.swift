@@ -23,6 +23,8 @@ final class ZoneContextPublisher: NSObject, WCSessionDelegate {
     /// WatchConnectivity messages from the watch: the device fallback
     /// (mirroring-recovery AC6) and, in the simulator, the AC33 stand-in.
     var onWatchMessage: (([String: Any]) -> Void)?
+    /// Called on the main thread with each context sent (ride-zone-bars AC4).
+    var onContextSent: ((PowerZoneContext) -> Void)?
 
     init(healthStore: HKHealthStore) {
         self.healthStore = healthStore
@@ -163,6 +165,7 @@ final class ZoneContextPublisher: NSObject, WCSessionDelegate {
     /// Both contexts go in one dictionary: each `updateApplicationContext`
     /// replaces the whole previous one (effort-score AC4).
     private func send(_ context: PowerZoneContext, effort: EffortContext) {
+        onContextSent?(context)
         let session = WCSession.default
         guard WCSession.isSupported(), session.activationState == .activated else {
             #if DEBUG

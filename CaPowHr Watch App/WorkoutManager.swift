@@ -90,6 +90,11 @@ class WorkoutManager: NSObject, ObservableObject {
     // MARK: - Health Services
     private let hkManager = HealthKitManager()
     private let statsTracker = WorkoutStatsTracker()
+    /// Ride time in the current zones, for the iPhone (ride-zone-bars AC6).
+    private(set) var heartRateZoneTimer = ZoneTimer()
+    private(set) var powerZoneTimer = ZoneTimer()
+    /// The ride's average heart rate so far, for the iPhone.
+    var averageHeartRateSoFar: Double? { statsTracker.averageHeartRate }
     
     // MARK: - CoreBluetooth
     private let bluetoothManager = BluetoothManager()
@@ -573,6 +578,8 @@ class WorkoutManager: NSObject, ObservableObject {
         lastStrokeUpdateAt = nil
         heartRateZone = nil
         powerZone = nil
+        heartRateZoneTimer.reset()
+        powerZoneTimer.reset()
         powerZoneStatus = .unavailable
     }
 
@@ -1257,8 +1264,12 @@ extension WorkoutManager: HealthKitManagerDelegate {
 
     func hkDidUpdateZone(_ reading: ZoneReading, kind: WorkoutZoneKind) {
         switch kind {
-        case .heartRate: heartRateZone = reading
-        case .cyclingPower: powerZone = reading
+        case .heartRate:
+            heartRateZone = reading
+            heartRateZoneTimer.update(zone: reading.index, atElapsed: workoutDuration)
+        case .cyclingPower:
+            powerZone = reading
+            powerZoneTimer.update(zone: reading.index, atElapsed: workoutDuration)
         }
     }
 

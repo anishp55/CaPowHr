@@ -17,6 +17,9 @@ final class PhoneAppDelegate: NSObject, UIApplicationDelegate {
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
         session.activate()
         session.onRideEnded = { [weak self] in self?.zonePublisher.publish() }
+        zonePublisher.onContextSent = { [weak self] context in
+            self?.session.ftpWatts = context.ftpWatts
+        }
         zonePublisher.onWatchMessage = { [weak self] message in
             DispatchQueue.main.async { self?.session.receiveWatchMessage(message) }
         }

@@ -100,6 +100,9 @@ final class WorkoutStatsTracker {
         )
     }
 
+    /// The ride's average heart rate so far (ride-zone-bars AC6).
+    var averageHeartRate: Double? { average(of: heartRateSamples) }
+
     private func average(of samples: [Double]) -> Double? {
         guard !samples.isEmpty else { return nil }
         return samples.reduce(0, +) / Double(samples.count)

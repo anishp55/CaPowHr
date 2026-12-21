@@ -5,8 +5,6 @@
 //  The blocks of a zone bar on the iPhone ride screen
 //  (docs/specs/ride-zone-bars.md, AC2). Pure.
 //
-//  RED-PHASE STUB: no blocks.
-//
 
 import Foundation
 
@@ -18,11 +16,16 @@ struct ZoneBarModel: Equatable {
 
     /// 7 blocks in the power palette.
     static func power(_ zone: ZoneReading?) -> ZoneBarModel {
-        ZoneBarModel(colors: [], currentIndex: nil)
+        make(zone, palette: ZonePalette.power)
     }
 
     /// 5 blocks in Apple Fitness's heart-rate palette.
     static func heartRate(_ zone: ZoneReading?) -> ZoneBarModel {
-        ZoneBarModel(colors: [], currentIndex: nil)
+        make(zone, palette: ZonePalette.heartRate)
+    }
+
+    private static func make(_ zone: ZoneReading?, palette: [ZoneColor]) -> ZoneBarModel {
+        let current = zone.map { min(max($0.index, 1), palette.count) - 1 }
+        return ZoneBarModel(colors: palette, currentIndex: current)
     }
 }

@@ -19,7 +19,7 @@ struct PhoneRootView: View {
             if case .idle = session.state.phase {
                 StartView(session: session)
             } else {
-                RideView(state: session.state, onDone: session.dismissEndedRide)
+                RideView(state: session.state, ftpWatts: session.ftpWatts, onDone: session.dismissEndedRide)
             }
         }
         .task {
@@ -88,7 +88,10 @@ struct StartView: View {
 
 struct RideView: View {
     let state: CompanionRideState
+    /// The FTP in the last zone context the phone sent (ride-zone-bars AC4).
+    let ftpWatts: Double?
     let onDone: () -> Void
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
 
     private var snapshot: LiveRideSnapshot? { state.lastSnapshot }
     private var isStale: Bool { if case .stale = state.phase { return true } else { return false } }
@@ -126,37 +129,23 @@ struct RideView: View {
         }
     }
 
+    @ViewBuilder
     private func content(_ snapshot: LiveRideSnapshot) -> some View {
+        if verticalSizeClass == .compact {
+            landscape(snapshot)
+        } else {
+            portrait(snapshot)
+        }
+    }
+
+    /// Portrait (ride-zone-bars AC4): lead block, heart-rate block, grid.
+    private func portrait(_ snapshot: LiveRideSnapshot) -> some View {
         let kind = PhoneWorkoutKind(snapshotRaw: snapshot.workoutType)
         let unit = snapshot.distanceUnit
-        return VStack(spacing: 12) {
-            if kind.leadsWithPower {
-                HeroMetric(
-                    value: CompanionFormatter.power(snapshot.powerWatts),
-                    zoneLabel: CompanionFormatter.powerZone(snapshot.powerZone, status: snapshot.powerZoneStatus),
-                    zoneColor: ZonePalette.powerColor(snapshot.powerZone),
-                    graph: state.history.power,
-                    graphColor: ZonePalette.powerColor,
-                    idPrefix: "hero"
-                )
-            } else {
-                HeroMetric(
-                    value: CompanionFormatter.speed(snapshot.speedMps, unitRaw: unit),
-                    zoneLabel: nil,
-                    zoneColor: .gray,
-                    graph: nil,
-                    graphColor: ZonePalette.powerColor,
-                    idPrefix: "hero"
-                )
-            }
-            HeroMetric(
-                value: CompanionFormatter.heartRate(snapshot.heartRateBpm),
-                zoneLabel: CompanionFormatter.zone(snapshot.hrZone),
-                zoneColor: ZonePalette.heartRateColor(snapshot.hrZone),
-                graph: state.history.heartRate,
-                graphColor: ZonePalette.heartRateColor,
-                idPrefix: "hr"
-            )
+        return VStack(spacing: 16) {
+            leadBlock(snapshot, kind: kind, compact: false)
+            Divider()
+            heartRateBlock(snapshot, compact: false)
             LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible()), GridItem(.flexible())], spacing: 12) {
                 GridMetric(title: "Time", value: CompanionFormatter.elapsed(snapshot.elapsedSeconds), identifier: "grid.time")
                 GridMetric(title: "Cadence", value: CompanionFormatter.cadence(snapshot.cadenceRpm), identifier: "grid.cadence")
@@ -169,6 +158,77 @@ struct RideView: View {
                 GridMetric(title: "Calories", value: CompanionFormatter.calories(snapshot.activeKcal), identifier: "grid.calories")
             }
         }
+    }
+
+    /// Landscape (ride-zone-bars AC5): lead, heart rate, then a metrics box.
+    private func landscape(_ snapshot: LiveRideSnapshot) -> some View {
+        let kind = PhoneWorkoutKind(snapshotRaw: snapshot.workoutType)
+        let unit = snapshot.distanceUnit
+        return HStack(alignment: .top, spacing: 16) {
+            leadBlock(snapshot, kind: kind, compact: true)
+            heartRateBlock(snapshot, compact: true)
+            VStack(spacing: 6) {
+                ListMetric(title: "Time", value: CompanionFormatter.elapsed(snapshot.elapsedSeconds), identifier: "grid.time")
+                ListMetric(title: "Cadence", value: CompanionFormatter.cadence(snapshot.cadenceRpm), identifier: "grid.cadence")
+                if kind.leadsWithPower {
+                    ListMetric(title: "Speed", value: CompanionFormatter.speed(snapshot.speedMps, unitRaw: unit), identifier: "grid.speed")
+                } else {
+                    ListMetric(title: "Power", value: CompanionFormatter.power(snapshot.powerWatts), identifier: "grid.power")
+                }
+                ListMetric(title: "Distance", value: CompanionFormatter.distance(snapshot.distanceMeters, unitRaw: unit), identifier: "grid.distance")
+                ListMetric(title: "Calories", value: CompanionFormatter.calories(snapshot.activeKcal), identifier: "grid.calories")
+            }
+            .padding(10)
+            .frame(width: 170)
+            .overlay(RoundedRectangle(cornerRadius: 12).stroke(Color.secondary.opacity(0.35), lineWidth: 1))
+        }
+    }
+
+    /// Power with its zone bar on bike rides; speed with no bar otherwise.
+    @ViewBuilder
+    private func leadBlock(_ snapshot: LiveRideSnapshot, kind: PhoneWorkoutKind, compact: Bool) -> some View {
+        if kind.leadsWithPower {
+            ZoneBlock(
+                value: CompanionFormatter.power(snapshot.powerWatts),
+                bar: ZoneBarModel.power(snapshot.powerZone),
+                zoneLabel: CompanionFormatter.powerZone(snapshot.powerZone, status: snapshot.powerZoneStatus),
+                symbol: "bolt.fill",
+                timeInZone: CompanionFormatter.zoneTime(snapshot.powerZoneSeconds),
+                trailingValue: CompanionFormatter.percentOfFTP(watts: snapshot.powerWatts, ftp: ftpWatts),
+                trailingTitle: CompanionFormatter.ftp(ftpWatts).map { compact ? "OF FTP" : "OF \($0)" },
+                compact: compact,
+                idPrefix: "hero",
+                graphLabel: "Power zones"
+            )
+        } else {
+            ZoneBlock(
+                value: CompanionFormatter.speed(snapshot.speedMps, unitRaw: snapshot.distanceUnit),
+                bar: nil,
+                zoneLabel: nil,
+                symbol: "",
+                timeInZone: nil,
+                trailingValue: nil,
+                trailingTitle: nil,
+                compact: compact,
+                idPrefix: "hero",
+                graphLabel: ""
+            )
+        }
+    }
+
+    private func heartRateBlock(_ snapshot: LiveRideSnapshot, compact: Bool) -> some View {
+        ZoneBlock(
+            value: CompanionFormatter.heartRate(snapshot.heartRateBpm),
+            bar: ZoneBarModel.heartRate(snapshot.hrZone),
+            zoneLabel: CompanionFormatter.zone(snapshot.hrZone),
+            symbol: "heart.fill",
+            timeInZone: CompanionFormatter.zoneTime(snapshot.hrZoneSeconds),
+            trailingValue: snapshot.averageHeartRateBpm.map { "\(Int($0.rounded()))" },
+            trailingTitle: snapshot.averageHeartRateBpm == nil ? nil : (compact ? "AVG" : "AVERAGE"),
+            compact: compact,
+            idPrefix: "hr",
+            graphLabel: "Heart rate zones"
+        )
     }
 }
 
@@ -186,117 +246,162 @@ private struct BannerText: View {
     }
 }
 
-/// A big value with its zone label, and a 10-minute line graph (AC36).
-private struct HeroMetric: View {
+/// A big value, its zone bar and the numbers under it (ride-zone-bars AC4,
+/// AC5). Keeps the identifiers the locked UI test reads (AC7): `.value`
+/// ("182 W"), `.zone` ("Z4") and `.graph` (the bar).
+private struct ZoneBlock: View {
     let value: String
+    /// nil: no bar (the speed lead).
+    let bar: ZoneBarModel?
     let zoneLabel: String?
-    let zoneColor: ZoneColor
-    /// nil: no graph (the speed hero).
-    let graph: [ChartPoint]?
-    let graphColor: (ZoneReading?) -> ZoneColor
+    let symbol: String
+    let timeInZone: String?
+    let trailingValue: String?
+    let trailingTitle: String?
+    let compact: Bool
     let idPrefix: String
+    let graphLabel: String
 
     var body: some View {
-        VStack(spacing: 4) {
-            HStack(alignment: .firstTextBaseline, spacing: 10) {
-                Text(value)
-                    .font(.system(size: 64, weight: .bold, design: .rounded))
-                    .monospacedDigit()
-                    .minimumScaleFactor(0.5)
-                    .lineLimit(1)
-                    .accessibilityIdentifier("\(idPrefix).value")
-                if let zoneLabel {
-                    Text(zoneLabel)
-                        .font(.title2.bold())
-                        .foregroundStyle(Color(zoneColor))
-                        .accessibilityIdentifier("\(idPrefix).zone")
-                }
-            }
-            if let graph {
-                ZoneLineGraph(points: graph, color: graphColor)
-                    .frame(height: 72)
-                    .accessibilityElement(children: .ignore)
-                    .accessibilityLabel(idPrefix == "hr" ? "Heart rate graph" : "Power graph")
+        VStack(spacing: compact ? 4 : 6) {
+            bigValue
+            if let bar {
+                ZoneBar(model: bar, symbol: symbol, zoneLabel: zoneLabel ?? CompanionFormatter.missing,
+                        compact: compact, idPrefix: idPrefix)
+                    .frame(height: compact ? 56 : 80)
+                    .accessibilityElement(children: .contain)
+                    .accessibilityLabel(graphLabel)
                     .accessibilityIdentifier("\(idPrefix).graph")
+                HStack(alignment: .top) {
+                    VStack(alignment: .leading, spacing: 0) {
+                        Text(timeInZone ?? CompanionFormatter.missing)
+                            .font(compact ? .headline : .title2.bold())
+                            .monospacedDigit()
+                        Text("TIME IN ZONE")
+                            .font(.caption2)
+                            .foregroundStyle(.secondary)
+                    }
+                    Spacer()
+                    if let trailingValue, let trailingTitle {
+                        VStack(alignment: .trailing, spacing: 0) {
+                            Text(trailingValue)
+                                .font(compact ? .headline : .title2.bold())
+                                .monospacedDigit()
+                            Text(trailingTitle)
+                                .font(.caption2)
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                }
             }
         }
         .frame(maxWidth: .infinity)
     }
-}
 
-/// The last 10 minutes as a line, each stretch coloured by its zone, with a
-/// break at gaps over 5 s (AC35, AC36). Fills left to right, then scrolls.
-private struct ZoneLineGraph: View {
-    let points: [ChartPoint]
-    let color: (ZoneReading?) -> ZoneColor
-
-    /// Consecutive points that share a colour; each run starts at the last
-    /// point of the run before it, so the line stays joined.
-    private struct Run: Identifiable {
-        let id: Int
-        let color: ZoneColor
-        let points: [ChartPoint]
-    }
-
-    private var runs: [Run] {
-        var runs: [Run] = []
-        for segment in RideHistory.segments(points) {
-            var current: [ChartPoint] = []
-            var currentColor: ZoneColor?
-            for point in segment {
-                let pointColor = color(point.zone)
-                if let currentColor, pointColor != currentColor {
-                    runs.append(Run(id: runs.count, color: currentColor, points: current))
-                    current = [current.last!]
-                }
-                current.append(point)
-                currentColor = pointColor
-            }
-            if let currentColor {
-                runs.append(Run(id: runs.count, color: currentColor, points: current))
+    /// "182" large and "W" small; read out whole as "182 W".
+    private var bigValue: some View {
+        let parts = Self.split(value)
+        return HStack(alignment: .firstTextBaseline, spacing: 6) {
+            Text(parts.number)
+                .font(.system(size: compact ? 40 : 60, weight: .bold, design: .rounded))
+                .monospacedDigit()
+                .minimumScaleFactor(0.5)
+                .lineLimit(1)
+            if !parts.unit.isEmpty {
+                Text(parts.unit.uppercased())
+                    .font(compact ? .subheadline : .title3)
+                    .foregroundStyle(.secondary)
             }
         }
-        return runs
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(value)
+        .accessibilityIdentifier("\(idPrefix).value")
     }
 
+    private static func split(_ text: String) -> (number: String, unit: String) {
+        guard let space = text.firstIndex(of: " ") else { return (text, "") }
+        return (String(text[..<space]), String(text[text.index(after: space)...]))
+    }
+}
+
+/// Zone blocks: the current one tall and labelled, the others short and dimmed
+/// (ride-zone-bars AC2, AC4). With no current zone every block is dimmed and
+/// the label (e.g. "--" or "FTP pending") sits above them.
+private struct ZoneBar: View {
+    let model: ZoneBarModel
+    let symbol: String
+    let zoneLabel: String
+    let compact: Bool
+    let idPrefix: String
+
     var body: some View {
-        GeometryReader { proxy in
-            if let first = points.first, let last = points.last {
-                let start = max(first.elapsed, last.elapsed - RideHistory.window)
-                let values = points.map(\.value)
-                let low = values.min() ?? 0
-                let high = values.max() ?? 0
-                let pad = max((high - low) * 0.15, 5)
-                let yMin = low - pad
-                let yMax = high + pad
-                let place = { (point: ChartPoint) -> CGPoint in
-                    CGPoint(
-                        x: (point.elapsed - start) / RideHistory.window * proxy.size.width,
-                        y: (1 - (point.value - yMin) / (yMax - yMin)) * proxy.size.height
-                    )
-                }
-                ZStack {
-                    RoundedRectangle(cornerRadius: 8).fill(.gray.opacity(0.12))
-                    ForEach(runs) { run in
-                        if run.points.count == 1 {
-                            Circle()
-                                .fill(Color(run.color))
-                                .frame(width: 4, height: 4)
-                                .position(place(run.points[0]))
-                        } else {
-                            Path { path in
-                                path.move(to: place(run.points[0]))
-                                for point in run.points.dropFirst() {
-                                    path.addLine(to: place(point))
-                                }
-                            }
-                            .stroke(Color(run.color), style: StrokeStyle(lineWidth: 3, lineCap: .round, lineJoin: .round))
-                        }
+        GeometryReader { geometry in
+            let short = geometry.size.height * 0.34
+            HStack(alignment: .bottom, spacing: 4) {
+                ForEach(Array(model.colors.enumerated()), id: \.offset) { index, color in
+                    if index == model.currentIndex {
+                        currentBlock(color: color, zone: index + 1)
+                            .frame(height: geometry.size.height)
+                            .layoutPriority(1)
+                    } else {
+                        RoundedRectangle(cornerRadius: 6)
+                            .fill(Color(color).opacity(0.38))
+                            .frame(height: short)
                     }
                 }
-            } else {
-                RoundedRectangle(cornerRadius: 8).fill(.gray.opacity(0.12))
             }
+            .overlay(alignment: .top) {
+                if model.currentIndex == nil {
+                    zoneText(zoneLabel)
+                        .font(.caption.bold())
+                        .foregroundStyle(.secondary)
+                }
+            }
+        }
+    }
+
+    private func currentBlock(color: ZoneColor, zone: Int) -> some View {
+        RoundedRectangle(cornerRadius: 8)
+            .fill(Color(color))
+            .frame(minWidth: compact ? 44 : 96)
+            .overlay(alignment: .bottomLeading) {
+                HStack(spacing: 3) {
+                    Image(systemName: symbol)
+                    Text(compact ? "Z\(zone)" : "ZONE \(zone)")
+                }
+                .font((compact ? Font.caption : Font.subheadline).bold())
+                .foregroundStyle(.black)
+                .padding(6)
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(zoneLabel)
+                .accessibilityIdentifier("\(idPrefix).zone")
+            }
+    }
+
+    private func zoneText(_ text: String) -> some View {
+        Text(text)
+            .accessibilityIdentifier("\(idPrefix).zone")
+    }
+}
+
+/// One row of the landscape metrics box (ride-zone-bars AC5).
+private struct ListMetric: View {
+    let title: String
+    let value: String
+    let identifier: String
+
+    var body: some View {
+        HStack {
+            Text(title.uppercased())
+                .font(.caption2)
+                .foregroundStyle(.secondary)
+            Spacer()
+            Text(value)
+                .font(.subheadline.bold())
+                .monospacedDigit()
+                .lineLimit(1)
+                .minimumScaleFactor(0.6)
+                .accessibilityIdentifier(identifier)
         }
     }
 }

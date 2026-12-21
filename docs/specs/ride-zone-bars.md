@@ -34,11 +34,11 @@ The phone's ride screen shows 10-minute line graphs for power and heart rate. Th
 
 ## Plan
 - [ ] 1. Failing tests for AC1–AC3, AC6 with stubs; red run on Codex; owner locks them
-- [ ] 2. Pure types and formatter
-- [ ] 3. Watch: timers, average HR, snapshot fields
-- [ ] 4. Phone: portrait and landscape screens, FTP, orientation setting
+- [x] 2. Pure types and formatter
+- [x] 3. Watch: timers, average HR, snapshot fields
+- [x] 4. Phone: portrait and landscape screens, FTP, orientation setting
 - [ ] 5. Device check (portrait and landscape, a ride with zone changes)
-- [ ] 6. ARCHITECTURE.md (snapshot fields)
+- [x] 6. ARCHITECTURE.md (snapshot fields)
 
 ## Deviations
 - Red tests and stubs pushed red, implementation before the lock (same overnight pattern as mirroring-recovery and effort-score).
