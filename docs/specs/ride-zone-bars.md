@@ -1,0 +1,46 @@
+# Ride zone bars
+
+**Status:** approved (owner, 2026-12-21, from the mockups shown in chat)
+**Spec file:** `docs/specs/ride-zone-bars.md`  ·  **Tests:** `CaPowHr Watch AppTests/RideZoneDisplayTests.swift`; the screens by the locked `CaPowHr iOS UITests/CompanionUITests.swift`
+
+## Problem / goal
+The phone's ride screen shows 10-minute line graphs for power and heart rate. The owner wants a zone bar like Apple Fitness's instead: the current zone as a tall labelled block next to the other zones, with time in the current zone. Same for cycling power. The screen also gets a landscape layout.
+
+## Acceptance criteria
+**Pure** (`Shared/`)
+
+1. AC1: `ZoneTimer` counts ride seconds (pauses excluded, because it is fed the ride's elapsed time) since the zone was entered. A different zone, or none, restarts it; the same zone keeps it. No zone gives nil.
+2. AC2: `ZoneBarModel.power` has 7 blocks in `ZonePalette.power`, `heartRate` 5 in `ZonePalette.heartRate`. The current block is the zone's index − 1, clamped to the bar; no zone means no current block.
+3. AC3: `CompanionFormatter.zoneTime` reads like the ride timer ("4:12", "1:02:05"), "--" with none. `percentOfFTP` gives "87%" (rounded) and nil without watts or a positive FTP; `ftp` gives "FTP 210 W" or nil.
+
+**Watch → phone**
+
+4. AC6: `LiveRideSnapshot` gains optional `averageHeartRateBpm`, `hrZoneSeconds`, `powerZoneSeconds`, sent by the watch every second. `v` stays 1; a message without them still decodes; with them it round-trips. The watch keeps one `ZoneTimer` per kind, updated on each HealthKit zone change with the ride's elapsed time, reset at ride start.
+
+**Phone screen** (`CaPowHr/PhoneViews.swift`)
+
+5. AC4 (portrait, mockup 1): power block on bike rides (big watts; 7-block bar, current block tall with a bolt and "ZONE n", others dimmed; time in zone left; "FTP n W" and "% of FTP" right, left out without an FTP), then the heart-rate block (big bpm; 5-block bar with a heart and "ZONE n"; time in zone left; ride average HR right), then the existing grid. Rows, runs and walks keep speed as the big number with no bar. The line graphs are removed.
+6. AC5 (landscape, mockup 3): three columns: power (or speed), heart rate, and a box listing Time, cadence, speed (or power), distance and kcal. The iOS app allows landscape.
+7. AC7: The locked iOS UI test passes unchanged: the bars carry the graphs' identifiers (`hero.graph`, `hr.graph`), and `hero.zone`/`hr.zone` and the value labels keep their text ("Z4", "182 W", "148 bpm").
+
+## Out of scope
+- The watch's own screens.
+- Storing zone history (`RideHistory` stays, unused by the screen).
+
+## Design
+- **Affected files:** `Shared/ZoneTimer.swift`, `Shared/ZoneBarModel.swift` (new); `Shared/LiveRideSnapshot.swift`, `Shared/CompanionFormatter.swift`; watch `WorkoutManager.swift` (timers), `CompanionSender.swift` (snapshot fields), `WorkoutStatsTracker.swift` (live average); phone `PhoneViews.swift`, `CompanionSession.swift` (FTP), `ZoneContextPublisher.swift` (reports the FTP it sends), `CaPowHrPhoneApp.swift`; `CaPowHr.xcodeproj` (iOS landscape orientations).
+- **FTP on the phone:** the FTP in the last `PowerZoneContext` the phone sent.
+- **Risk paths touched:** `CaPowHr.xcodeproj/` (orientation build setting), `WorkoutManager.swift` (no persistence change).
+
+## Plan
+- [ ] 1. Failing tests for AC1–AC3, AC6 with stubs; red run on Codex; owner locks them
+- [ ] 2. Pure types and formatter
+- [ ] 3. Watch: timers, average HR, snapshot fields
+- [ ] 4. Phone: portrait and landscape screens, FTP, orientation setting
+- [ ] 5. Device check (portrait and landscape, a ride with zone changes)
+- [ ] 6. ARCHITECTURE.md (snapshot fields)
+
+## Deviations
+- Red tests and stubs pushed red, implementation before the lock (same overnight pattern as mirroring-recovery and effort-score).
+- No zone time shows "--" (the app's existing missing-value text), not "–".
+- Branched from `feature/effort-score`.

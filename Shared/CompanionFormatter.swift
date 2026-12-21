@@ -79,6 +79,23 @@ enum CompanionFormatter {
         return self.zone(zone)
     }
 
+    /// Time in the current zone, "4:12" (as `elapsed`); "--" with none
+    /// (ride-zone-bars). RED-PHASE STUB.
+    static func zoneTime(_ seconds: Double?) -> String {
+        ""
+    }
+
+    /// Watts as a share of FTP, "87%"; nil without both (ride-zone-bars).
+    /// RED-PHASE STUB.
+    static func percentOfFTP(watts: Double?, ftp: Double?) -> String? {
+        nil
+    }
+
+    /// "FTP 210 W"; nil without an FTP (ride-zone-bars). RED-PHASE STUB.
+    static func ftp(_ watts: Double?) -> String? {
+        nil
+    }
+
     private static func whole(_ value: Double?, unit: String) -> String {
         guard let value, value.isFinite else { return missing }
         return "\(Int(value.rounded())) \(unit)"

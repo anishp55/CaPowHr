@@ -1,0 +1,120 @@
+//
+//  RideZoneDisplayTests.swift
+//  CaPowHr Watch AppTests
+//
+//  Acceptance tests for docs/specs/ride-zone-bars.md (pure parts). The
+//  screens (AC4, AC5) are checked by the existing locked iOS UI test and on
+//  the device.
+//
+
+import Testing
+import Foundation
+@testable import CaPowHr_Watch_App
+
+struct RideZoneDisplayTests {
+
+    // MARK: - AC1: time in zone
+
+    @Test("AC1: counts ride time since entering the zone")
+    func ac1_countsRideTime() {
+        var timer = ZoneTimer()
+        timer.update(zone: 3, atElapsed: 100)
+        #expect(timer.zoneIndex == 3)
+        #expect(timer.seconds(atElapsed: 160) == 60)
+    }
+
+    @Test("AC1: a new zone restarts the count; the same zone keeps it")
+    func ac1_resetsOnZoneChange() {
+        var timer = ZoneTimer()
+        timer.update(zone: 3, atElapsed: 100)
+        timer.update(zone: 3, atElapsed: 130)
+        #expect(timer.seconds(atElapsed: 140) == 40)
+        timer.update(zone: 4, atElapsed: 150)
+        #expect(timer.seconds(atElapsed: 170) == 20)
+    }
+
+    @Test("AC1: no zone gives no time; reset clears it")
+    func ac1_noZone() {
+        var timer = ZoneTimer()
+        #expect(timer.seconds(atElapsed: 10) == nil)
+        timer.update(zone: 2, atElapsed: 10)
+        #expect(timer.seconds(atElapsed: 20) == 10)
+        timer.update(zone: nil, atElapsed: 30)
+        #expect(timer.seconds(atElapsed: 40) == nil)
+        timer.update(zone: 2, atElapsed: 50)
+        #expect(timer.seconds(atElapsed: 55) == 5)
+        timer.reset()
+        #expect(timer.zoneIndex == nil)
+        #expect(timer.seconds(atElapsed: 60) == nil)
+    }
+
+    // MARK: - AC2: the bars
+
+    @Test("AC2: the power bar has 7 blocks in the power colours")
+    func ac2_powerBar() {
+        let bar = ZoneBarModel.power(ZoneReading(index: 4, count: 7))
+        #expect(bar.colors == ZonePalette.power)
+        #expect(bar.colors.count == 7)
+        #expect(bar.currentIndex == 3)
+    }
+
+    @Test("AC2: the heart-rate bar has 5 blocks in Fitness colours")
+    func ac2_heartRateBar() {
+        let bar = ZoneBarModel.heartRate(ZoneReading(index: 3, count: 5))
+        #expect(bar.colors == ZonePalette.heartRate)
+        #expect(bar.colors.count == 5)
+        #expect(bar.currentIndex == 2)
+    }
+
+    @Test("AC2: no zone dims every block; out-of-range zones clamp")
+    func ac2_noZoneAndClamping() {
+        #expect(ZoneBarModel.power(nil).currentIndex == nil)
+        #expect(ZoneBarModel.power(nil).colors.count == 7)
+        #expect(ZoneBarModel.heartRate(nil).currentIndex == nil)
+        #expect(ZoneBarModel.heartRate(ZoneReading(index: 9, count: 5)).currentIndex == 4)
+        #expect(ZoneBarModel.power(ZoneReading(index: 0, count: 7)).currentIndex == 0)
+    }
+
+    // MARK: - AC3: text under the bars
+
+    @Test("AC3: time in zone reads like the ride timer, -- with none")
+    func ac3_zoneTime() {
+        #expect(CompanionFormatter.zoneTime(252) == "4:12")
+        #expect(CompanionFormatter.zoneTime(3725) == "1:02:05")
+        #expect(CompanionFormatter.zoneTime(0) == "0:00")
+        #expect(CompanionFormatter.zoneTime(nil) == "--")
+    }
+
+    @Test("AC3: % of FTP and the FTP label, left out without an FTP")
+    func ac3_ftp() {
+        #expect(CompanionFormatter.percentOfFTP(watts: 182, ftp: 210) == "87%")
+        #expect(CompanionFormatter.percentOfFTP(watts: 182, ftp: nil) == nil)
+        #expect(CompanionFormatter.percentOfFTP(watts: 182, ftp: 0) == nil)
+        #expect(CompanionFormatter.percentOfFTP(watts: nil, ftp: 210) == nil)
+        #expect(CompanionFormatter.ftp(210) == "FTP 210 W")
+        #expect(CompanionFormatter.ftp(nil) == nil)
+    }
+
+    // MARK: - AC6: the message stays compatible
+
+    @Test("AC6: a message without the new values still decodes; with them it round-trips")
+    func ac6_snapshotCompatible() throws {
+        // A version-1 message as older builds send it (no new keys).
+        let old = """
+        {"v":1,"sentAt":800000000,"workoutType":"indoorCycle","distanceUnit":"miles",
+         "isPaused":false,"elapsedSeconds":60,"powerZoneStatus":"custom"}
+        """
+        let decoded = try #require(LiveRideSnapshot.decode(Data(old.utf8)))
+        #expect(decoded.averageHeartRateBpm == nil)
+        #expect(decoded.hrZoneSeconds == nil)
+        #expect(decoded.powerZoneSeconds == nil)
+
+        var full = decoded
+        full.averageHeartRateBpm = 141
+        full.hrZoneSeconds = 587
+        full.powerZoneSeconds = 252
+        let roundTrip = try #require(LiveRideSnapshot.decode(full.encoded()))
+        #expect(roundTrip == full)
+        #expect(roundTrip.v == 1)
+    }
+}

@@ -43,6 +43,13 @@ struct LiveRideSnapshot: Codable, Equatable {
     var hrZone: ZoneReading?
     var powerZone: ZoneReading?
     var powerZoneStatus: PowerZoneStatus
+    /// Ride average heart rate so far (ride-zone-bars). Optional: older
+    /// builds neither send nor read it, and `v` stays 1.
+    var averageHeartRateBpm: Double?
+    /// Ride seconds (pauses excluded) in the current heart-rate zone.
+    var hrZoneSeconds: Double?
+    /// Ride seconds (pauses excluded) in the current power zone.
+    var powerZoneSeconds: Double?
 
     /// JSON encoding of the snapshot.
     func encoded() -> Data {
