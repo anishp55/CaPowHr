@@ -55,3 +55,39 @@ S12 retry at 2026-12-21 11:09:30 EST
 Connection before retry: paired, disconnected, localNetwork.
 Installed com.anishp55.CaPowHr.watchkitapp in place on retry.
 Confirmed com.anishp55.CaPowHr.watchkitapp, version 3.0 (build 1), with devicectl.
+
+=== Round 5 ===
+CaPowHr Debug device install
+Branch: feature/ride-zone-bars
+Source commit: 2c1fcced2309716132ff49272e6acb6c3d5f2ff0
+Started: 2026-12-21 13:49:55 EST
+Xcode 27.3
+Build version 27C47
+
+iAKP14
+Installed com.anishp55.CaPowHr in place.
+Confirmed com.anishp55.CaPowHr, version 3.0 (build 1), with devicectl.
+
+S12
+In-place install failed for com.anishp55.CaPowHr.watchkitapp, version 3.0 (build 1).
+ERROR: Failed to install the app on the device. (com.apple.dt.CoreDeviceError error 3002 (0xBBA))
+       NSURL = file:///tmp/capowhr-mirroring-recovery/build/DerivedData-device-watch/Build/Products/Debug-watchos/CaPowHr%20Watch%20App.app/
+       ----------------------------------------
+           Failed to get remote_device_t from AMDeviceRef using AMDeviceCopyRemoteDeviceWithError() : kAMDRemoteConnectError (IXRemoteErrorDomain error 5 (0x05))
+           FunctionName = _DiscoverRemoteDevice
+           NSLocalizedFailureReason = Unhandled error domain IXRemoteErrorDomain, code 5
+           SourceFileLine = 68
+       ----------------------------------------
+               Failed to connect to remote device (device UUID omitted) (com.apple.mobiledevice error -402652910 (0xE8000112))
+               FunctionName = _AMDeviceCopyRemoteDeviceWithError
+               LineNumber = 710
+
+Used existing signing settings.
+
+S12 retry at 2026-12-21 13:50:59 EST
+Connection before retry: paired, disconnected, localNetwork.
+ERROR: A connection to this device could not be established. (com.apple.dt.CoreDeviceError error 4000 (0xFA0))
+       AssertableDeviceState = com.apple.coredevice.remoteServiceDiscoveryTrustedConnectivityAvailable
+       ----------------------------------------
+           Timed out while attempting to establish tunnel using negotiated network parameters. (com.apple.dt.RemotePairingError error 1001 (0x3E9))
+           NSLocalizedRecoverySuggestion = Ensure the device is accessible from this machine over an infrastructure network, or ensure WiFi is enabled on both machines.
