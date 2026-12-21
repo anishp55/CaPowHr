@@ -46,3 +46,4 @@ The phone's ride screen shows 10-minute line graphs for power and heart rate. Th
 - Branched from `feature/effort-score`.
 - Round 2 (owner, 2026-12-21, from the round-1 screenshots): the current block took the whole bar, so block widths are now set explicitly (current 2.6× the others); the landscape metrics box is wider with larger text. The demo feed now sends zone times, average HR and an FTP of 200 so simulator screenshots show them.
 - Round 3 (owner, 2026-12-21): blocks step up like stairs, zone 1 at 35% of the bar's height rising evenly to 100% for the top zone; the current block keeps its step height, wider and in full colour.
+- Round 4 (owner, 2026-12-21: "replicate Apple Fitness's sizing"): replaces round 3's stairs. Measured from the owner's Apple Watch screenshot: current zone full height and 2.5× as wide as the others; the others equal, 23% of its height. Apple's view doesn't step.

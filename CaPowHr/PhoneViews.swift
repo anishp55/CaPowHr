@@ -324,9 +324,10 @@ private struct ZoneBlock: View {
     }
 }
 
-/// Zone blocks stepping up like stairs, zone 1 lowest and the top zone full
-/// height. The current one is wider, full colour and labelled; the others are
-/// dimmed (ride-zone-bars AC2, AC4). With no current zone every block is
+/// Zone blocks sized like Apple Fitness's Heart Rate Zone view (measured from
+/// the owner's screenshot): the current zone full height and 2.5× as wide,
+/// full colour and labelled; the others equal, 23% of that height, dimmed
+/// (ride-zone-bars AC2, AC4). With no current zone every block is
 /// dimmed and the label (e.g. "--" or "FTP pending") sits above them.
 private struct ZoneBar: View {
     let model: ZoneBarModel
@@ -336,7 +337,9 @@ private struct ZoneBar: View {
     let idPrefix: String
 
     /// The current block is this many times as wide as the others.
-    private static let currentWidthFactor: CGFloat = 2.6
+    private static let currentWidthFactor: CGFloat = 2.5
+    /// Other zones' height as a share of the current zone's.
+    private static let otherHeightFactor: CGFloat = 0.23
     private static let spacing: CGFloat = 4
 
     var body: some View {
@@ -350,11 +353,11 @@ private struct ZoneBar: View {
                 ForEach(Array(model.colors.enumerated()), id: \.offset) { index, color in
                     if index == model.currentIndex {
                         currentBlock(color: color, zone: index + 1)
-                            .frame(width: unit * Self.currentWidthFactor, height: Self.stepHeight(index, of: count, in: height))
+                            .frame(width: unit * Self.currentWidthFactor, height: height)
                     } else {
                         RoundedRectangle(cornerRadius: 6)
                             .fill(Color(color).opacity(0.38))
-                            .frame(width: unit, height: Self.stepHeight(index, of: count, in: height))
+                            .frame(width: unit, height: height * Self.otherHeightFactor)
                     }
                 }
             }
@@ -367,13 +370,6 @@ private struct ZoneBar: View {
                 }
             }
         }
-    }
-
-    /// Zone 1 at 35% of the bar's height, rising evenly to 100% for the top zone.
-    private static func stepHeight(_ index: Int, of count: Int, in height: CGFloat) -> CGFloat {
-        let lowest: CGFloat = 0.35
-        guard count > 1 else { return height }
-        return height * (lowest + (1 - lowest) * CGFloat(index) / CGFloat(count - 1))
     }
 
     private func currentBlock(color: ZoneColor, zone: Int) -> some View {

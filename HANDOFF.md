@@ -1,7 +1,9 @@
-# HANDOFF — ride-zone-bars: round 3 (stair-step bars) (Codex)
+# HANDOFF — ride-zone-bars: round 4 (Apple Fitness sizing) (Codex)
 
-## Round 3 (do this; same steps as round 2, logs as `ride-zone-bars-round3.log`)
-The bars now step up like stairs (zone 1 lowest). Repeat the round-2 steps below at the branch head.
+## Round 4 (do this; same steps as round 2, logs as `ride-zone-bars-round4.log`)
+The bars now match Apple Fitness's sizing (current zone big, the others equal and short). Repeat the round-2 steps below at the branch head.
+
+## Round 3 (done)
 
 ## Round 2 (done)
 The owner rides soon. In order, without asking:
