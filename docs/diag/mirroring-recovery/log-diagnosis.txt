@@ -1,0 +1,172 @@
+CaPowHr mirroring log diagnosis
+Ride window: December 20, 2026, 18:30–20:30 EST
+Branch: dev
+
+Findings
+
+The phone archive covers the full ride window. Its only two capowhr subsystem
+events across the entire archive were both at about 18:32 EST. The first was a
+zone context send at 18:32:01.820. The second was startWatchApp indoorCycle:
+success=true at 18:32:02.325. No mirrored session received message appeared.
+
+The phone HealthKit log records a mirrored workout recovery request at
+19:56:49.915 and a timeout at 20:17:03.693 with Remote device is unreachable.
+The entries do not identify the workout or explain why the watch did not respond.
+
+The watch sysdiagnose spans the ride. It contains CaPowHr process activity
+during the window, but no capowhr subsystem events anywhere in the archive.
+Removing the time filter or adding info and debug levels did not recover
+watch-side mirroring messages. The archive does not establish why those
+messages are absent.
+
+Method
+
+Every log show query in this diagnosis used --archive with an explicit
+absolute path. The earlier exports used the same saved archives as positional
+arguments. The line counts below include the compact output header. The samples
+are the first and last three lines of the unfiltered queries and the first
+20 lines of the ride-window process query.
+
+Base command:
+  /usr/bin/log show --archive <absolute path> --style compact
+
+Ride-window arguments:
+  --start "2026-12-20 18:30:00" --end "2026-12-20 20:30:00"
+
+Predicate arguments used independently:
+  --predicate 'subsystem == "capowhr"'
+  --predicate 'process CONTAINS[c] "CaPowHr"'
+
+Phone collection
+
+iAKP14. The successful direct USB collection exited 0. Size from du -sh: 876M.
+Last output line:
+Archive successfully written to /Users/anish.patel/Desktop/phone.logarchive
+
+The archive was moved to bundles/phone.logarchive before these queries.
+
+Archive: /Users/anish.patel/src/CaPowHr/bundles/phone.logarchive
+
+=== Ride window ===
+exit=0; stdout_lines=4612459
+first 3 lines:
+Timestamp               Ty Process[PID:TID]
+2026-12-20 18:30:00.000 Ts [0:0] === log class: persist begins
+2026-12-20 18:30:00.006 Df kernel[0:5870a8] () IO80211PeerMonitor::checkForDPS()  Enter
+last 3 lines:
+2026-12-20 20:29:59.999 Df SpringBoard[28530:5a09ff] [com.apple.corehaptics:hcln]         AVHapticClient.mm:404   -[AVHapticClient finish:]_block_invoke: completionCallback set to 0x7d58d8ce40
+2026-12-20 20:29:59.999 Df SpringBoard[28530:5a09ff] [com.apple.corehaptics:hcln]         AVHapticClient.mm:431   -[AVHapticClient finish:]: Client 0x2006f72 done with finish
+2026-12-20 20:29:59.999 Df SpringBoard[28530:502511] [com.apple.UIKit:Feedback] played feedback <_UICustomDiscreteFeedback: 0x7d583e6c60> with engine <_UIFeedbackCoreHapticsIgnoreCaptureHapticsOnlyEngine: 0x7d47807080> at time 434846.596717
+
+=== All times ===
+exit=0; stdout_lines=18945482
+first 3 lines:
+Timestamp               Ty Process[PID:TID]
+2026-12-20 18:30:00.000 Ts [0:0] === log class: persist begins
+2026-12-20 18:30:00.006 Df kernel[0:5870a8] () IO80211PeerMonitor::checkForDPS()  Enter
+last 3 lines:
+2026-12-21 01:10:16.992 Df audioaccessoryd[28582:5d1543] [com.apple.AudioAccessory:AABatteryMonitorDaemon] Expiration check running
+2026-12-21 01:10:16.992 Df audioaccessoryd[28582:5d1793] [com.apple.bluetooth:BTSmartRoutingDaemon] anySmartRouting yes _powerMonitor.firstUnlocked yes _sleeping no, _powerMonitor.screenOn yes, _powerMonitor.screenState ActiveOn, _powerMonitor.screenActive yes, _powerMonitor.screenLocked no, _screenLockedLingerTimer no
+2026-12-21 01:10:16.992 Df audioaccessoryd[28582:5d1793] [com.apple.SmartRouting:SRConnectionManager] EvaluateNearbyDevicesForConnection paired 21 connectedWx 0 nearbyWx 0 srDisDeviceCount 1 nearbySource 0 btState PoweredOn audioRoute Speaker tipiScore High sourceSRcapable yes audioCategory 100 callStarted no OD Invalid
+
+=== capowhr subsystem, all times ===
+exit=0; stdout_lines=3
+
+=== CaPowHr process, all times ===
+exit=0; stdout_lines=481
+
+=== CaPowHr process, ride window ===
+exit=0; stdout_lines=481
+first 20 lines:
+Timestamp               Ty Process[PID:TID]
+2026-12-20 18:32:00.540 Df CaPowHr[33363:58bf6a] [com.apple.BackBoard:EventDelivery] will update observations for 0 observers
+2026-12-20 18:32:00.540 A  CaPowHr[33363:58bf66] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:32:00.540 Df CaPowHr[33363:58bf66] [com.apple.runningboard:monitor] Received state update for 33363 (app<com.anishp55.CaPowHr(1130E01F-F5AE-4806-906A-53B2F269EB5D)>, unknown-NotVisible
+2026-12-20 18:32:00.540 Df CaPowHr[33363:58bf6d] [com.apple.xpc:connection] [0x15451cb40] Re-initialization successful; calling out to event handler with XPC_ERROR_CONNECTION_INTERRUPTED
+2026-12-20 18:32:00.540 A  CaPowHr[33363:58bf66] (RunningBoardServices) didChangeInheritances
+2026-12-20 18:32:00.540 Df CaPowHr[33363:58bf6d] [com.apple.wcd:WC] -[WCSession xpcConnectionInterrupted]
+2026-12-20 18:32:00.540 Df CaPowHr[33363:58bf6d] [com.apple.wcd:WC] -[WCXPCManager onqueue_reconnect]
+2026-12-20 18:32:00.540 Df CaPowHr[33363:58bf6a] [com.apple.BackBoard:EventDelivery] will update observations for 0 observers
+2026-12-20 18:32:00.542 Df CaPowHr[33363:58bf64] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.anishp55.CaPowHr-default  persistentID: DB0FFA69-A22C-46A4-8CEE-6DAA2598DD96
+2026-12-20 18:32:00.542 Df CaPowHr[33363:58bf64] [com.apple.UIKit:Application] Deactivation reason added: 5; deactivation reasons: 6144 -> 6176; animating application lifecycle event: 1
+2026-12-20 18:32:00.542 Df CaPowHr[33363:58bf64] [com.apple.UIKit:Application] Ignoring already applied deactivation reason: 12; deactivation reasons: 6176
+2026-12-20 18:32:00.542 Df CaPowHr[33363:58bf64] [com.apple.UIKit:Application] Deactivation reason removed: 11; deactivation reasons: 6176 -> 4128; animating application lifecycle event: 1
+2026-12-20 18:32:00.542 Df CaPowHr[33363:58bf6b] [com.apple.UIIntelligenceSupport:xpc] establishing connection to agent
+2026-12-20 18:32:00.542 Df CaPowHr[33363:58bf6b] [com.apple.xpc:session] [0x15471dcc0] Session created.
+2026-12-20 18:32:00.542 Df CaPowHr[33363:58bf6b] [com.apple.xpc:session] [0x15471dcc0] Session created from connection [0x1550f0c80]
+2026-12-20 18:32:00.542 Df CaPowHr[33363:58bf6b] [com.apple.xpc:connection] [0x1550f0c80] activating connection: mach=true listener=false peer=false name=com.apple.uiintelligencesupport.agent
+2026-12-20 18:32:00.542 Df CaPowHr[33363:58bf6b] [com.apple.xpc:session] [0x15471dcc0] Session activated
+2026-12-20 18:32:00.542 Df CaPowHr[33363:58bf64] [com.apple.UIKit:EventDeferring] [0x1545e3100] [keyboardFocus] Recreation of event deferring records requested: removing recreation reason: detachedContext; for reason: _UIEventDeferringManager: 0x1545e3100: recreating keyboardFocus: context attached for window: 0x102e7d920; contextID: 0x185DF642
+2026-12-20 18:32:00.543 Df CaPowHr[33363:58bf6b] [com.apple.UIIntelligenceSupport:xpc] Connection established with agent PID: 30426
+
+Watch collection
+
+S12. No direct watch.logarchive was created. The initial non-interactive
+attempt returned:
+sudo: a password is required
+
+The authenticated Terminal retry was reported as:
+device not configured
+
+The checks below use the watch-only sysdiagnose fallback, specifically
+system_logs.logarchive from the following bundle:
+bundles/sysdiagnose_2026.12.21_01-20-30-0500_Watch-OS_Watch_24S132.tar.gz
+
+The extracted unified archive size from du -sh was 206M. Its unfiltered
+output spans December 18 at 01:21:50.000 to December 21 at 01:21:49.997.
+In the ride window, the first and last records were 18:30:00.006 and
+20:28:48.964. The capowhr query returned only the header.
+
+Archive: /private/tmp/capowhr-phone-collection.7avrohvV/sysdiagnose_2026.12.21_01-20-30-0500_Watch-OS_Watch_24S132/system_logs.logarchive
+
+=== Ride window ===
+exit=0; stdout_lines=417943
+first 3 lines:
+Timestamp               Ty Process[PID:TID]
+2026-12-20 18:30:00.006 A  runningboardd[36:446a] (RunningBoard) invalidateAssertionWithIdentifier
+2026-12-20 18:30:00.079 A  bluetoothd[102:449e] (SPOwner) SPLocalBeaconManager: timerFired
+last 3 lines:
+2026-12-20 20:28:48.955 A  locationd[81:aa7d] CL: Incoming message
+2026-12-20 20:28:48.957 A  locationd[81:aa7d] CL: Incoming message
+2026-12-20 20:28:48.964 A  seld[64:9c08] (libnfshared.dylib) system will sleep
+
+=== All times ===
+exit=0; stdout_lines=1940503
+first 3 lines:
+Timestamp               Ty Process[PID:TID]
+2026-12-18 01:21:50.000 Ts [0:0] === log class: TTL less than 3 days begins
+2026-12-18 01:21:50.000 Ts [0:0] === log class: persist begins
+last 3 lines:
+2026-12-21 01:21:49.997 Df kernel[0:f99] (IO80211Family) com.apple.p2p.awdl0: monitorAWDLState[10275] : Active Sockets false ValidSvc 2 NumAirplay 0 AFHandlePending 0 TimeOfLastAFHandleRequest 1203002 ms
+2026-12-21 01:21:49.997 Df kernel[0:f99] (IO80211Family) com.apple.p2p.awdl0: monitorAWDLState[10377]: BonJourTrig 1 ValidSvc 2 RTApp 0 TSReq 0 HasActAirDrop 0 SocketsActive 0
+2026-12-21 01:21:49.997 Df kernel[0:f99] (IO80211Family) com.apple.p2p.awdl0: setScheduleState[11201]: reason:UserTriggered sc:Infra Priority and force:NO, AWDL-restore:No
+
+=== capowhr subsystem, all times ===
+exit=0; stdout_lines=1
+
+=== CaPowHr process, all times ===
+exit=0; stdout_lines=30852
+
+=== CaPowHr process, ride window ===
+exit=0; stdout_lines=28623
+first 20 lines:
+Timestamp               Ty Process[PID:TID]
+2026-12-20 18:30:00.120 A  CaPowHr Watch App[544:422c] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:30:00.179 A  CaPowHr Watch App[544:4223] (PepperUICore) Scene handleEvent
+2026-12-20 18:30:00.192 A  CaPowHr Watch App[544:4223] (PepperUICore) Scene handleEvent
+2026-12-20 18:30:00.220 A  CaPowHr Watch App[544:46bd] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:30:00.291 A  CaPowHr Watch App[544:4a78] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:30:01.225 A  CaPowHr Watch App[544:4223] (PepperUICore) Scene handleEvent
+2026-12-20 18:30:01.231 A  CaPowHr Watch App[544:4a78] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:30:01.246 A  CaPowHr Watch App[544:46bd] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:30:01.262 A  CaPowHr Watch App[544:4223] (PepperUICore) Scene handleEvent
+2026-12-20 18:30:01.338 A  CaPowHr Watch App[544:4a78] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:30:02.212 A  CaPowHr Watch App[544:4223] (PepperUICore) Scene handleEvent
+2026-12-20 18:30:02.218 A  CaPowHr Watch App[544:4223] (PepperUICore) Scene handleEvent
+2026-12-20 18:30:02.239 A  CaPowHr Watch App[544:4a78] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:30:02.241 A  CaPowHr Watch App[544:46bd] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:30:02.326 A  CaPowHr Watch App[544:4a78] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:30:02.745 A  CaPowHr Watch App[544:4223] (PepperUICore) Scene handleEvent
+2026-12-20 18:30:02.751 A  CaPowHr Watch App[544:4223] (PepperUICore) Scene handleEvent
+2026-12-20 18:30:02.763 A  CaPowHr Watch App[544:4a78] (RunningBoardServices) observedProcessStatesDidChange
+2026-12-20 18:30:02.765 A  CaPowHr Watch App[544:422c] (RunningBoardServices) observedProcessStatesDidChange
